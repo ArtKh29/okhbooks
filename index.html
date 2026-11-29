@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e9e9ec'/%3E%3Cstop offset='1' stop-color='%23cf3a2f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 44V18a4 4 0 0 1 4-4h28v26a6 6 0 0 1-6 6H18a2 2 0 0 0 2 2h28v6H22a6 6 0 0 1-6-6z' fill='%23fdfbf6'/%3E%3C/svg%3E">
 <title>LECTORIA — твой личный мир книг</title>
+<!-- LECTORIA 3.3.1: community activity feed -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/exo-2@latest/cyrillic-400-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/exo-2@latest/cyrillic-600-normal.css" rel="stylesheet">
@@ -91,6 +92,8 @@ html[data-theme="light"] .hero p{color:#c9ccd1}
 .rv-form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:18px;display:grid;gap:10px}
 .rv-form textarea{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);min-height:90px}
 .rv-item{border-bottom:1px solid var(--line);padding:14px 0}.rv-head{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+.home-activity{margin:28px 0 8px;border-top:1px solid var(--line);padding-top:4px}.activity-list{display:grid;gap:0}.activity-entry{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.activity-entry:last-child{border-bottom:0}.activity-avatar{width:34px;height:34px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--panel2);color:var(--muted);font-size:13px;font-weight:600}.activity-avatar img{width:100%;height:100%;object-fit:cover}.activity-copy{min-width:0;font-size:13.5px;color:var(--muted);line-height:1.45}.activity-copy strong{color:var(--ink);font-weight:600}.activity-copy a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}.activity-copy a:hover{color:var(--accent-hover)}.activity-meta{display:block;margin-top:4px;color:var(--dim);font-size:11.5px}.activity-review{margin-top:5px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.activity-empty{padding:14px 0;color:var(--dim);font-size:13px}.activity-scope{font-size:11.5px;color:var(--dim);font-weight:400}.home-activity .section-head{padding-bottom:8px}
+.profile-reviews{margin-top:24px}.profile-review{padding:14px 0;border-bottom:1px solid var(--line)}.profile-review:last-child{border-bottom:0}.profile-review-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}.profile-review-title{font-weight:600;color:var(--ink)}.profile-review-text{margin-top:6px;color:var(--muted);font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}.profile-review-actions{margin-top:8px}
 .rv-head b{color:var(--ink)}.rv-star{color:var(--warn);letter-spacing:1px}.rv-text{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmeta .rate{color:var(--warn)}
 @media (max-width:560px){.bk-row{grid-template-columns:1fr}.bk-act{justify-content:flex-start}}
@@ -306,6 +309,16 @@ html[data-theme="light"] .hero p{color:#e9e9ee}
 .reader{position:relative}
 .reader-content{max-width:var(--rw,720px);margin-left:auto;margin-right:auto}
 .rfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;font-size:12px;color:var(--dim)}
+.book-rating{display:inline-flex;align-items:center;margin-left:10px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:12px;font-weight:650;vertical-align:middle}
+.chapter[role="button"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chapter-context{display:flex;gap:8px;align-items:center;margin:14px 0 -12px;font-size:12px;color:var(--dim)}
+.nav2{align-items:stretch}
+.nav2 .chapter-nav-btn{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:auto;min-height:54px;padding:9px 14px;text-align:left}
+.nav2 .chapter-nav-btn.next{text-align:right;align-items:flex-end}
+.nav2 .chapter-nav-btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--dim)}
+.nav2 .chapter-nav-index{align-self:center;white-space:nowrap;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:none;padding:8px 4px}
+.nav2 .chapter-nav-index:hover{color:var(--ink)}
+@media(max-width:560px){.nav2{gap:6px}.nav2 .chapter-nav-btn{padding:8px 10px}.nav2 .chapter-nav-index{font-size:11px}}
 /* защита от горизонтальной прокрутки */
 html,body{max-width:100%;overflow-x:clip}
 img,video{max-width:100%}
@@ -368,6 +381,17 @@ img,video{max-width:100%}
 .tabs{display:flex;gap:6px;margin-bottom:18px}
 .tab{height:36px;padding:0 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13.5px;cursor:pointer}
 .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.library-tools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,220px);gap:10px;margin:0 0 18px}
+.library-tools input,.library-tools select{width:100%;height:42px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
+.library-item{min-width:0}
+.library-progress{margin-top:8px;display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px}
+.library-progress-track{height:5px;flex:1;background:var(--panel2);border-radius:99px;overflow:hidden}
+.library-progress-track i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.library-continue{display:inline-flex;margin-top:7px;color:var(--accent-hover);font-size:12.5px;font-weight:600;cursor:pointer}
+.library-continue:hover{text-decoration:underline}
+.library-count{color:var(--dim);font-size:13px;margin:-8px 0 14px}
+@media(max-width:560px){.library-tools{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.tab{padding:0 12px}}
+
 .form-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px;margin-bottom:18px}
 .form-card h3{margin:0 0 14px;font-size:16px}
 .field{margin-bottom:12px}
@@ -533,6 +557,35 @@ img,video{max-width:100%}
 .onote-foot{display:flex;gap:8px;margin-top:6px}
 @media(max-width:760px){ .obeat-row{padding-left:10px} .obeat-note,.onote{padding-left:14px} }
 
+
+/* secfix-3.2.3 — homepage visual layer (guest / reader); no auth or data-policy changes */
+.home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);gap:24px;align-items:center;min-height:290px;margin:20px 0 28px;padding:34px 38px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(163,59,67,.23),transparent 42%),linear-gradient(125deg,#211d22 0%,#17171b 68%);}
+.home-hero-copy{position:relative;z-index:2;max-width:620px}.home-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;color:#d98b91;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.home-eyebrow:before{content:'';width:22px;height:1px;background:var(--accent)}
+.home-hero h1{max-width:650px;margin:0 0 12px;color:#f1ece5;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.035em}.home-hero p{max-width:520px;margin:0;color:#c1b9b2;font-size:15px;line-height:1.7}.home-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.home-hero-actions .btn-primary,.home-hero-actions .btn-ghost{min-height:42px;padding:0 18px}.home-hero-art{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center;isolation:isolate}.home-cover-stack{position:relative;width:min(100%,360px);height:235px}.home-stack-cover{position:absolute;width:136px;aspect-ratio:2/3;border:1px solid rgba(255,255,255,.18);border-radius:9px;overflow:hidden;background:var(--cover,#35272b);box-shadow:0 18px 42px rgba(0,0,0,.42)}.home-stack-cover img{width:100%;height:100%;object-fit:cover}.home-stack-cover span{position:absolute;inset:auto 8px 9px;color:#fff;font-size:12px;font-weight:650;line-height:1.25;text-shadow:0 2px 6px #000}.home-stack-cover:nth-child(1){left:16px;top:34px;transform:rotate(-12deg)}.home-stack-cover:nth-child(2){left:112px;top:5px;z-index:2;transform:rotate(2deg)}.home-stack-cover:nth-child(3){right:8px;top:35px;transform:rotate(12deg)}
+.home-section{margin:28px 0}.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 14px}.home-section-head h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em}.home-section-head a,.home-section-head button{border:0;background:none;color:var(--muted);font:500 13px var(--f-ui);cursor:pointer}.home-section-head a:hover,.home-section-head button:hover{color:var(--ink)}
+.home-chapter-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.home-chapter{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;transition:border-color .18s,transform .18s}.home-chapter:hover{border-color:rgba(163,59,67,.7);transform:translateY(-2px)}.home-chapter .hc-book{display:block;margin-bottom:7px;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.home-chapter b{display:block;overflow:hidden;color:var(--ink);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.home-chapter small{display:block;margin-top:5px;color:var(--dim);font-size:11px}
+.home-shelf{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.home-shelf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}.home-shelf-stat{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-align:center;cursor:pointer}.home-shelf-stat b{display:block;font-size:21px;line-height:1.2}.home-shelf-stat span{display:block;margin-top:4px;color:var(--dim);font-size:11px}.home-shelf-stat:hover{border-color:var(--accent)}.home-shelf-empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:13px}
+.home-bookmarks{display:grid;gap:9px}.home-bookmark{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.home-bookmark strong{display:block;font-size:13px}.home-bookmark small{display:block;margin-top:3px;color:var(--dim);font-size:11px}.home-bookmark button{flex:0 0 auto}.home-catalog{scroll-margin-top:82px}.home-catalog .section-head{padding-top:10px}
+@media(max-width:760px){.home-hero{grid-template-columns:1fr;padding:26px 24px;gap:8px}.home-hero-art{min-height:190px}.home-cover-stack{height:190px;transform:scale(.88)}.home-chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.home-hero{margin:12px 0 20px;padding:22px 18px}.home-hero h1{font-size:30px}.home-hero p{font-size:14px}.home-hero-art{min-height:160px}.home-cover-stack{transform:scale(.72);transform-origin:center top;height:160px}.home-chapter-list{grid-template-columns:1fr}.home-shelf{padding:12px}.home-shelf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-bookmark{align-items:flex-start}.home-bookmark button{white-space:nowrap}}
+
+
+/* ===== LECTORIA home design 3.2.6 ===== */
+.home-shelf-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.home-shelf-tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;min-height:36px;padding:0 14px;font:600 13px var(--f-ui);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.home-shelf-tab:hover{color:var(--ink);border-color:var(--accent)}
+.home-shelf-tab[aria-pressed="true"]{background:var(--panel2);border-color:var(--accent);color:var(--ink)}
+.home-shelf-progress{height:4px;margin-top:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.home-shelf-progress i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.home-shelf-pct{display:block;margin-top:4px;color:var(--dim);font-size:11px}
+.home-rated{display:flex;align-items:center;gap:5px;margin-top:5px;color:var(--warn);font-size:12px;font-weight:600}
+.home-chapter small{white-space:nowrap}
+#app.home-enter .home-section,#app.home-enter .home-catalog{animation:homeFadeIn .32s ease both}
+#app.home-enter .home-section:nth-of-type(2){animation-delay:45ms}
+#app.home-enter .home-section:nth-of-type(3){animation-delay:90ms}
+@keyframes homeFadeIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#app.home-enter .home-section,#app.home-enter .home-catalog{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -562,7 +615,7 @@ img,video{max-width:100%}
 <div class="modal" id="photoModal">
   <div class="modal-bg" onclick="closePhoto()"></div>
   <div class="close" onclick="closePhoto()">✕</div>
-  <img id="modalImg" src="" alt="" onclick="event.stopPropagation()">
+  <img id="modalImg" src="" alt="">
 </div>
 
 <div class="toast-box" id="toasts"></div>
@@ -573,10 +626,10 @@ img,video{max-width:100%}
 // LECTORIA — приложение на Supabase
 // ============================================================
 const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
-const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H';
+const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-11-19-lectoria-secfix-1';
+const APP_VERSION = 'v2026-11-29-lectoria-secfix-3.2.8-book-page-polish-r1';
 
 async function checkVersion() {
   try {
@@ -605,6 +658,8 @@ let session = null;
 let profile = null;
 let data = { books: [], chapters: [], outlines: {} };
 let loading = true;
+// Не даём ответам запросов старой сессии перезаписать данные новой.
+let authTransitionSeq = 0;
 
 // ---------- утилиты ----------
 function esc(v) {
@@ -660,6 +715,16 @@ const authed = () => !!(session && session.user);
 const isAdmin = () => !!(profile && profile.is_admin === true);
 const myId = () => (session && session.user ? session.user.id : null);
 
+// secfix-3-author: отдельный кабинет только для владельца конкретной неопубликованной рукописи.
+const OWNER_MANUSCRIPT_ID = '3af6bf97-4c9f-4293-8cfb-d9b2fa8a6dcf';
+function ownerManuscript() {
+  return (data.books || []).find(b => b.id === OWNER_MANUSCRIPT_ID) || null;
+}
+function canEditManuscript() {
+  const b = ownerManuscript();
+  return !!(authed() && b && b.ownerId === myId() && b.status === 'draft');
+}
+
 const COVERS = ['#5a2730', '#1d1d1b', '#3b2a2e', '#2b2b28', '#5a1f18', '#141412'];
 // у books в БД нет колонки cover — вариант подложки считаем от id, иначе все обложки одинаковые
 function coverIndex(b) {
@@ -680,6 +745,7 @@ const mediaOf = c => Array.isArray(c && c.media) ? c.media : [];
 // ---------- загрузка данных ----------
 async function loadData() {
   loading = true;
+  const requestUserId = myId();
   const [b, c, m, o, pg, ar, bm, fr, pr, rp, cb, rv] = await Promise.all([
     sb.from('books').select('*').order('created_at', { ascending: false }),
     sb.from('chapters').select('*').order('num', { ascending: true }),
@@ -694,7 +760,20 @@ async function loadData() {
     authed() ? sb.from('chapter_bookmarks').select('*').eq('user_id', myId()).order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
     sb.from('reviews').select('id,book_id,user_id,rating,text,created_at,updated_at').order('created_at', { ascending: false })
   ]);
-  if (b.error) toast('Не удалось загрузить книги: ' + b.error.message, 'err');
+  // Если за время запросов пользователь сменился, результат старой сессии выбрасываем.
+  if (requestUserId !== myId()) return;
+  const queryErrors = [
+    ['книги', b], ['главы', c], ['медиа', m], ['планы книг', o],
+    ['страницу сайта', pg], ['заявки', ar], ['статусы книг', bm],
+    ['друзей', fr], ['профили', pr], ['прогресс чтения', rp],
+    ['закладки глав', cb], ['отзывы', rv]
+  ];
+  queryErrors.forEach(function (item) {
+    if (item[1] && item[1].error) {
+      console.warn('loadData ' + item[0] + ':', item[1].error.message);
+      toast('Не удалось загрузить ' + item[0] + ': ' + item[1].error.message, 'err');
+    }
+  });
   const books = (b.data || []).map(x => ({
     id: x.id, ownerId: x.owner_id, title: x.title, author: x.author, genre: x.genre,
     desc: x.description, cover_url: x.cover_url, status: x.status, stage: x.stage || 'writing',
@@ -740,6 +819,10 @@ function friendRecord(uid) {
   return (data.friends || []).find(f =>
     (f.requester_id === me && f.addressee_id === uid) ||
     (f.addressee_id === me && f.requester_id === uid)) || null;
+}
+
+function isAcceptedFriend(uid) {
+  return !!uid && !!(data.friends || []).some(f => f.status === 'accepted' && ((f.requester_id === myId() && f.addressee_id === uid) || (f.addressee_id === myId() && f.requester_id === uid)));
 }
 
 function friendState(uid) {
@@ -845,6 +928,49 @@ function frSearch(v) {
 
 // ---------- закладки читателя ----------
 const MARK_LABELS = { planned: 'В планах', reading: 'Читаю', read: 'Прочитано', dropped: 'Брошено' };
+let marksQuery = '';
+let marksSort = 'updated';
+
+function libraryProgressPercent(book) {
+  const progress = myProgressMap()[book.id];
+  if (!progress || !progress.chapterId) return 0;
+  const list = chaptersOf(book.id);
+  const index = list.findIndex(ch => ch.id === progress.chapterId);
+  if (index < 0 || !list.length) return 0;
+  const within = Math.max(0, Math.min(100, Number(progress.percent) || 0));
+  return Math.max(0, Math.min(100, Math.round(((index + within / 100) / list.length) * 100)));
+}
+
+function libraryBookItem(book, status) {
+  const progress = myProgressMap()[book.id];
+  const pct = libraryProgressPercent(book);
+  const chapter = progress && progress.chapterId ? getChapter(progress.chapterId) : null;
+  const canContinue = status === 'reading' && chapter && chapter.bookId === book.id;
+  return '<div class="library-item">' + bookCard(book)
+    + (status === 'reading'
+      ? '<div class="library-progress" aria-label="Прогресс чтения: ' + pct + '%"><span>' + pct + '%</span><span class="library-progress-track"><i style="width:' + pct + '%"></i></span></div>'
+      : '')
+    + (canContinue
+      ? '<a class="library-continue" href="#/chapter/' + encodeURIComponent(chapter.id) + '">Продолжить с главы «' + esc(chapter.title || ('Глава ' + chapter.num)) + '» →</a>'
+      : '')
+    + '</div>';
+}
+
+function marksSearch(value) {
+  marksQuery = String(value || '');
+  render();
+  const field = document.getElementById('marks-search');
+  if (field) {
+    field.focus();
+    field.setSelectionRange(marksQuery.length, marksQuery.length);
+  }
+}
+
+function marksChangeSort(value) {
+  marksSort = ['updated', 'title', 'progress'].includes(value) ? value : 'updated';
+  render();
+}
+
 
 function markOf(bookId) {
   const mm = (data.marks && data.marks[myId()]) || {};
@@ -915,40 +1041,111 @@ function renderMarks() {
   const cur = route.status === 'places' ? 'places' : (route.status && MARK_LABELS[route.status] ? route.status : 'reading');
   const places = (data.bookmarks || []).filter(b => getBook(b.book_id));
   const cnt = k => Object.keys(mm).filter(id => mm[id] === k && getBook(id)).length;
-  const tab = (k, label, n) => '<button class="tab ' + (cur === k ? 'active' : '') + '" onclick="navigate(\'marks\',{status:\'' + k + '\'})">' + label + (n ? ' · ' + n : '') + '</button>';
+  const tab = (k, label, n) => '<button class="tab ' + (cur === k ? 'active' : '') + '" onclick="navigate(\'marks\',{status:\'' + k + '\'})">' + label + ' · ' + n + '</button>';
   let body;
   if (cur === 'places') {
     body = places.length ? places.map(bookmarkRowHtml).join('')
       : '<div class="empty"><p>Закладок на место пока нет. Во время чтения нажми 🔖 вверху экрана — сохранится место в главе и заметка.</p></div>';
   } else {
-    const books = data.books.filter(b => mm[b.id] === cur);
-    body = books.length ? '<div class="grid">' + books.map(bookCard).join('') + '</div>'
-      : '<div class="empty"><p>Тут пока пусто. Отмечай книги на их страницах — «Читаю», «Прочитано» и так далее.</p></div>';
+    const query = marksQuery.trim().toLocaleLowerCase('ru');
+    let books = data.books.filter(b => mm[b.id] === cur);
+    if (query) books = books.filter(b => [b.title, b.author, b.genre].some(v => String(v || '').toLocaleLowerCase('ru').includes(query)));
+    books.sort((a, b) => {
+      if (marksSort === 'title') return String(a.title || '').localeCompare(String(b.title || ''), 'ru');
+      if (marksSort === 'progress') return libraryProgressPercent(b) - libraryProgressPercent(a);
+      const ap = myProgressMap()[a.id], bp = myProgressMap()[b.id];
+      return new Date((bp && bp.updatedAt) || b.createdAt || 0) - new Date((ap && ap.updatedAt) || a.createdAt || 0);
+    });
+    body = books.length
+      ? '<div class="library-count">Показано: ' + books.length + ' из ' + cnt(cur) + '</div><div class="grid">' + books.map(b => libraryBookItem(b, cur)).join('') + '</div>'
+      : '<div class="empty"><h3>' + (query ? 'Ничего не найдено' : 'Пока нет книг') + '</h3><p>' + (query ? 'Попробуй изменить поисковый запрос.' : 'Отмечай книги на их страницах — «Читаю», «В планах», «Прочитано» или «Брошено».') + '</p></div>';
   }
   return '<div class="wrap"><div class="admin" style="padding-top:26px">'
-    + '<h2 style="margin:0 0 16px;font-size:22px">Закладки</h2>'
+    + '<h2 style="margin:0 0 16px;font-size:22px">Моя библиотека</h2>'
     + '<div class="tabs">' + keys.map(k => tab(k, MARK_LABELS[k], cnt(k))).join('') + tab('places', 'Места в тексте', places.length) + '</div>'
+    + (cur === 'places' ? '' : '<div class="library-tools"><input id="marks-search" type="search" placeholder="Найти книгу, автора или жанр" value="' + esc(marksQuery) + '" oninput="marksSearch(this.value)" aria-label="Поиск по моей библиотеке">'
+      + '<select aria-label="Сортировка книг" onchange="marksChangeSort(this.value)">'
+      + '<option value="updated" ' + (marksSort === 'updated' ? 'selected' : '') + '>Сначала недавно открытые</option>'
+      + '<option value="title" ' + (marksSort === 'title' ? 'selected' : '') + '>По названию</option>'
+      + '<option value="progress" ' + (marksSort === 'progress' ? 'selected' : '') + '>По прогрессу</option></select></div>')
     + body + '</div></div>';
 }
 
 async function loadProfile() {
   if (!authed()) { profile = null; return; }
-  const { data: p, error: profileError } = await sb.from('profiles')
-    .select('id,display_name,avatar_url,created_at').eq('id', myId()).maybeSingle();
-  if (profileError) toast('Не удалось загрузить профиль: ' + profileError.message, 'err');
+  const requestUserId = myId();
   const u = session.user;
+  const { data: p, error: profileError } = await sb.from('profiles')
+    .select('id,display_name,avatar_url,created_at,is_public').eq('id', requestUserId).maybeSingle();
+  if (requestUserId !== myId()) return;
+  if (profileError) toast('Не удалось загрузить профиль: ' + profileError.message, 'err');
   profile = p || {
     id: u.id,
     display_name: (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || '').split('@')[0],
-    avatar_url: (u.user_metadata && u.user_metadata.avatar_url) || null
+    avatar_url: (u.user_metadata && u.user_metadata.avatar_url) || null,
+    is_public: true
   };
   // is_admin нельзя читать из публичного списка профилей: статус выдаёт RPC только самому вошедшему пользователю.
   const { data: adminStatus, error: adminStatusError } = await sb.rpc('get_my_admin_status');
+  if (requestUserId !== myId()) return;
   profile.is_admin = !adminStatusError && adminStatus === true;
 }
 
 // ---------- роутер ----------
+// URL-схема: #/book/<id>, #/chapter/<id>?jumpTo=42, #/marks?status=reading.
+// Сегменты кодируются отдельно; неизвестные маршруты безопасно возвращаются домой.
+const ROUTE_PAGES = new Set(['home', 'book', 'chapter', 'demo', 'login', 'profile', 'settings', 'marks', 'friends', 'admin', 'author']);
+function parseRouteHash(hash) {
+  try {
+    const raw = String(hash || '').replace(/^#/, '');
+    if (!raw || raw === '/' || raw === '') return { page: 'home' };
+    const qAt = raw.indexOf('?');
+    const path = qAt >= 0 ? raw.slice(0, qAt) : raw;
+    const query = new URLSearchParams(qAt >= 0 ? raw.slice(qAt + 1) : '');
+    const parts = path.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean).map(decodeURIComponent);
+    const page = parts[0] || 'home';
+    if (!ROUTE_PAGES.has(page)) return { page: 'home' };
+    const result = { page };
+    if (page === 'book' && parts[1]) result.bookId = parts[1];
+    if (page === 'profile' && parts[1]) result.userId = parts[1];
+    if (page === 'chapter' && parts[1]) result.chapterId = parts[1];
+    if (page === 'marks') {
+      const status = query.get('status');
+      if (status && (['reading', 'planned', 'read', 'dropped', 'places'].includes(status))) result.status = status;
+    }
+    if (page === 'chapter' && query.has('jumpTo')) {
+      const jump = Number(query.get('jumpTo'));
+      if (Number.isFinite(jump)) result.jumpTo = Math.max(0, Math.min(100, jump));
+    }
+    if ((page === 'book' && !result.bookId) || (page === 'chapter' && !result.chapterId)) return { page: 'home' };
+    return result;
+  } catch (e) { return { page: 'home' }; }
+}
+function routeHash(r) {
+  const page = ROUTE_PAGES.has(r && r.page) ? r.page : 'home';
+  let path = '#/' + page;
+  if (page === 'book' && r.bookId) path += '/' + encodeURIComponent(String(r.bookId));
+  if (page === 'chapter' && r.chapterId) path += '/' + encodeURIComponent(String(r.chapterId));
+  if (page === 'profile' && r.userId) path += '/' + encodeURIComponent(String(r.userId));
+  const query = new URLSearchParams();
+  if (page === 'marks' && ['reading', 'planned', 'read', 'dropped', 'places'].includes(r.status)) query.set('status', r.status);
+  if (page === 'chapter' && Number.isFinite(Number(r.jumpTo)) && r.jumpTo !== null && r.jumpTo !== undefined) query.set('jumpTo', String(Math.max(0, Math.min(100, Number(r.jumpTo)))));
+  const suffix = query.toString();
+  return path + (suffix ? '?' + suffix : '');
+}
 let route = { page: 'home' };
+let lastAppliedRouteHash = '';
+// Гейт для auth-событий: до первого применения маршрута (boot) сессию нельзя трактовать
+// как смену пользователя, иначе cold load с сохранённой сессией сбрасывает deep link на #/home.
+let bootApplied = false;
+function syncRouteHash(nextRoute, replace) {
+  const hash = routeHash(nextRoute);
+  if (location.hash === hash) { lastAppliedRouteHash = hash; return; }
+  const url = location.pathname + location.search + hash;
+  if (replace) history.replaceState({ lectoria: true }, '', url);
+  else history.pushState({ lectoria: true }, '', url);
+  lastAppliedRouteHash = hash;
+}
 function stopAllAudio() {
   try {
     players.forEach(p => { if (p) p.pause(); });
@@ -956,18 +1153,58 @@ function stopAllAudio() {
     document.querySelectorAll('.ma-player').forEach(box => { const a = MA.get(box); if (a) a.pause(); });
   } catch (e) {}
 }
-function navigate(page, params = {}) {
+function navigate(page, params = {}, options = {}) {
+  // Ролевые проверки остаются на клиенте для UX; RLS на сервере — обязательная граница доступа.
+  if (page === 'admin' && !isAdmin()) {
+    toast('Раздел доступен только администратору', 'err');
+    if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true);
+    return;
+  }
+  if (page === 'author' && !canEditManuscript()) {
+    toast('Кабинет рукописи недоступен', 'err');
+    if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true);
+    return;
+  }
+  if (!ROUTE_PAGES.has(page)) page = 'home';
   if (route.page === 'chapter') stopAllAudio();
-  // уходя со страницы демо, гасим её звук
   if (route.page === 'demo' && page !== 'demo') demoStop();
   if (route.page === 'chapter' && page !== 'chapter') dropReaderScroll();
   route = { page, ...params };
+  if (!options.fromHistory) syncRouteHash(route, !!options.replace);
+  else lastAppliedRouteHash = location.hash;
   render();
-  scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'home') {
+    const app = document.getElementById('app');
+    if (app) {
+      app.classList.remove('home-enter');
+      void app.offsetWidth;
+      app.classList.add('home-enter');
+      if (reduced) app.classList.remove('home-enter');
+    }
+  }
+  if (!options.fromHistory || options.scroll !== false) scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   updateNav();
 }
+function restoreRouteFromUrl() {
+  const hash = location.hash || '#/';
+  if (hash === lastAppliedRouteHash) return;
+  const next = parseRouteHash(hash);
+  const same = routeHash(route) === routeHash(next);
+  lastAppliedRouteHash = hash;
+  if (!same) navigate(next.page, Object.fromEntries(Object.entries(next).filter(([k]) => k !== 'page')), { fromHistory: true, scroll: true });
+}
+addEventListener('popstate', restoreRouteFromUrl);
+addEventListener('hashchange', restoreRouteFromUrl);
+document.addEventListener('keydown', function (event) {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const target = event.target && event.target.closest ? event.target.closest('.home-chapter[role="button"]') : null;
+  if (!target) return;
+  event.preventDefault();
+  target.click();
+});
+
 function updateNav() {
-  const map = { home: 'nav-home', book: 'nav-home', chapter: 'nav-home', admin: 'nav-admin', profile: 'nav-admin' };
+  const map = { home: 'nav-home', book: 'nav-home', chapter: 'nav-home', admin: 'nav-admin', author: 'nav-author', profile: 'nav-admin' };
   $$('.hnav .pill').forEach(p => p.classList.remove('on'));
   const id = map[route.page];
   const el = id ? document.getElementById(id) : null;
@@ -993,7 +1230,17 @@ function render() {
     case 'settings': app.innerHTML = renderSettings(); break;
     case 'marks': app.innerHTML = renderMarks(); break;
     case 'friends': app.innerHTML = renderFriends(); break;
-    case 'admin': app.innerHTML = renderAdmin(); break;
+    case 'admin':
+      // secfix-2: defense in depth — даже если гейт в navigate() обойдут,
+      // панель «Мои книги» не отрисуется не-администратору.
+      if (!isAdmin()) { route = { page: 'home' }; app.innerHTML = renderHome(); }
+      else app.innerHTML = renderAdmin();
+      break;
+    case 'author':
+      // secfix-3-author: отдельный маршрут владельца, не административная панель.
+      if (!canEditManuscript()) { route = { page: 'home' }; app.innerHTML = renderHome(); }
+      else app.innerHTML = renderAuthor();
+      break;
     default: app.innerHTML = renderHome();
   }
   if (route.page === 'chapter') { initAudio(); initReader(); }
@@ -1012,8 +1259,14 @@ function renderAuthBar() {
     ? '<img class="avatar" src="' + esc(profile.avatar_url) + '" alt="">'
     : '<span class="avatar avatar-empty">' + esc(name.slice(0, 1).toUpperCase()) + '</span>';
   const av = isAdmin() ? '<span class="av-admin">' + avInner + '</span>' : avInner;
-  const adminPill = '<span class="pill" onclick="navigate(\'admin\')" id="nav-admin">Мои книги</span>';
-  box.innerHTML = adminPill
+  // secfix-2 (A2/A4): пункт «Мои книги» в верхней панели — только администратору.
+  const adminPill = isAdmin()
+    ? '<span class="pill" onclick="navigate(\'admin\')" id="nav-admin">Мои книги</span>'
+    : '';
+  const authorPill = !isAdmin() && canEditManuscript()
+    ? '<span class="pill" onclick="navigate(\'author\')" id="nav-author">Моя рукопись</span>'
+    : '';
+  box.innerHTML = authorPill + adminPill
     + '<span class="userchip" onclick="toggleUserMenu(event)">' + av + '<span>' + esc(name) + '</span></span>';
 }
 
@@ -1031,7 +1284,8 @@ function toggleUserMenu(e) {
   m.style.top = (r.bottom + 8) + 'px';
   m.innerHTML = '<div class="um-head"><b>' + esc(name) + '</b><small>' + esc(email) + '</small></div>'
     + '<button onclick="closeUserMenu();navigate(\'profile\')">Профиль</button>'
-    + '<button onclick="closeUserMenu();navigate(\'admin\')">Мои книги</button>'
+    + (isAdmin() ? '<button onclick="closeUserMenu();navigate(\'admin\')">Мои книги</button>' : '')
+    + (!isAdmin() && canEditManuscript() ? '<button onclick="closeUserMenu();navigate(\'author\')">Моя рукопись</button>' : '')
     + '<button onclick="closeUserMenu();navigate(\'marks\',{status:\'reading\'})">Закладки</button>'
     + '<button onclick="closeUserMenu();navigate(\'friends\')">Друзья</button>'
     + '<button onclick="closeUserMenu();navigate(\'settings\')">Настройки</button>'
@@ -1043,12 +1297,12 @@ function closeUserMenu() { const m = document.getElementById('usermenu'); if (m)
 document.addEventListener('click', closeUserMenu);
 
 function homePageOwner() {
-  if (isAdmin() && data.pages && data.pages[myId()]) return myId();
-  const owners = [];
-  (data.books || []).forEach(b => { if (b.ownerId && owners.indexOf(b.ownerId) === -1) owners.push(b.ownerId); });
-  for (let i = 0; i < owners.length; i++) if (data.pages && data.pages[owners[i]]) return owners[i];
-  const keys = data.pages ? Object.keys(data.pages) : [];
-  return keys.length ? keys[0] : null;
+  // Не выбираем произвольную страницу из site_pages: это могло показывать
+  // страницу администратора гостям/читателям при доступной им публичной выборке.
+  // Администратор видит свою страницу; вошедший автор — только собственную.
+  if (!authed() || !data.pages) return null;
+  const uid = myId();
+  return data.pages[uid] ? uid : null;
 }
 
 function pageBlockHasContent(b) {
@@ -1125,6 +1379,165 @@ function filterBooks() {
   if (cnt) cnt.textContent = books.length ? books.length + ' книг' : 'ничего не найдено';
 }
 
+function homeHeroArt() {
+  const books = pubBooks().slice(0, 3);
+  if (!books.length) return '<div class="home-hero-art" aria-hidden="true"><div class="home-cover-stack"></div></div>';
+  return '<div class="home-hero-art" aria-hidden="true"><div class="home-cover-stack">'
+    + books.map(b => '<div class="home-stack-cover" style="--cover:' + esc(coverOf(b)) + '">'
+      + (coverImg(b) ? '<img src="' + esc(coverImg(b)) + '" alt="" loading="lazy">' : '')
+      + '<span>' + esc(b.title) + '</span></div>').join('')
+    + '</div></div>';
+}
+
+function homeGuestHero() {
+  return '<section class="home-hero"><div class="home-hero-copy">'
+    + '<div class="home-eyebrow">LECTORIA · библиотека историй</div>'
+    + '<h1>Библиотека, где у каждой главы есть голос</h1>'
+    + '<p>Читай истории, возвращайся к любимым главам и открывай книги, в которых текст встречается с музыкой, фотографиями и видео.</p>'
+    + '<div class="home-hero-actions"><button class="btn-primary" onclick="homeScrollCatalog()">Открыть библиотеку</button>'
+    + '<button class="btn-ghost" onclick="navigate(\'login\')">Войти или зарегистрироваться</button></div>'
+    + '</div>' + homeHeroArt() + '</section>';
+}
+
+function homeReaderHero() {
+  const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
+  const h = new Date().getHours();
+  const hi = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+  const reading = Object.keys((data.marks && data.marks[myId()]) || {}).filter(id => myMark(id) === 'reading' && pubBooks().some(b => b.id === id)).length;
+  return '<section class="home-hero"><div class="home-hero-copy">'
+    + '<div class="home-eyebrow">ТВОЯ ЛИЧНАЯ БИБЛИОТЕКА</div>'
+    + '<h1>' + esc(hi) + ', ' + esc(name) + '</h1>'
+    + '<p>' + (reading ? 'У тебя ' + reading + ' ' + pluralRu(reading, 'книга', 'книги', 'книг') + ' в процессе чтения. Продолжим с того места, где ты остановился?' : 'Твоя полка начинается с первой истории. Выбери книгу и добавь её в свою библиотеку.') + '</p>'
+    + '<div class="home-hero-actions"><button class="btn-primary" onclick="homeScrollCatalog()">Найти следующую историю</button>'
+    + '<button class="btn-ghost" onclick="navigate(\'marks\',{status:\'reading\'})">Моя полка</button></div>'
+    + '</div>' + homeHeroArt() + '</section>';
+}
+
+function homeScrollCatalog() {
+  const el = document.getElementById('homeCatalog');
+  if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+}
+
+function homeLatestChapters(bookIds, limit) {
+  const allowed = bookIds ? new Set(bookIds) : null;
+  const books = pubBooks();
+  const bookMap = {};
+  books.forEach(b => { bookMap[b.id] = b; });
+  const list = (data.chapters || []).filter(ch => bookMap[ch.bookId] && (!allowed || allowed.has(ch.bookId)))
+    .slice().sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, limit || 6);
+  if (!list.length) return '<div class="home-shelf-empty">' + (allowed ? 'В выбранных книгах пока нет новых глав.' : 'Новые главы появятся здесь после публикации.') + '</div>';
+  return '<div class="home-chapter-list">' + list.map(ch => {
+    const book = bookMap[ch.bookId];
+    return '<article class="home-chapter" role="button" tabindex="0" onclick="navigate(\'chapter\',{chapterId:\'' + ch.id + '\'})">'
+      + '<span class="hc-book">' + esc(book.title) + '</span><b>' + esc(ch.title || ('Глава ' + ch.num)) + '</b>'
+      + '<small>' + (ch.createdAt ? homeRelativeTime(ch.createdAt) : ('Глава ' + ch.num)) + '</small></article>';
+  }).join('') + '</div>';
+}
+
+let homeShelfTab = 'reading';
+const HOME_SHELF_STATUSES = [['reading','Читаю'],['planned','В планах'],['read','Прочитано'],['dropped','Брошено']];
+function homeShelfProgress(book) {
+  const progress = myProgressMap()[book.id];
+  if (!progress || !progress.chapterId) return 0;
+  const chapters = chaptersOf(book.id);
+  const index = chapters.findIndex(ch => ch.id === progress.chapterId);
+  if (index < 0 || !chapters.length) return 0;
+  const inChapter = Math.max(0, Math.min(100, Number(progress.percent) || 0));
+  return Math.max(0, Math.min(100, Math.round(((index + inChapter / 100) / chapters.length) * 100)));
+}
+function homeShelfContent() {
+  const mm = (data.marks && data.marks[myId()]) || {};
+  const pub = pubBooks();
+  const list = pub.filter(book => mm[book.id] === homeShelfTab).sort((a,b) => {
+    const ap = myProgressMap()[a.id], bp = myProgressMap()[b.id];
+    return new Date((bp && bp.updatedAt) || b.createdAt || 0) - new Date((ap && ap.updatedAt) || a.createdAt || 0);
+  }).slice(0, 8);
+  if (!list.length) return '<div class="home-shelf-empty">В этом разделе пока нет книг. Измени статус книги на её странице, и она появится здесь.</div>';
+  return '<div class="hrow">' + list.map(book => {
+    const pct = homeShelfTab === 'reading' ? homeShelfProgress(book) : 0;
+    const extra = homeShelfTab === 'reading'
+      ? '<div class="home-shelf-progress" aria-label="Прогресс чтения: ' + pct + '%"><i style="width:' + pct + '%"></i></div><small class="home-shelf-pct">' + pct + '% прочитано</small>'
+      : '';
+    return homeCard(book, false, extra);
+  }).join('') + '</div>';
+}
+function setHomeShelfTab(status) {
+  if (!HOME_SHELF_STATUSES.some(item => item[0] === status)) return;
+  homeShelfTab = status;
+  const tabs = document.getElementById('homeShelfTabs');
+  const content = document.getElementById('homeShelfContent');
+  if (!tabs || !content) return;
+  tabs.querySelectorAll('.home-shelf-tab').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.textContent.trim().startsWith(HOME_SHELF_STATUSES.find(item => item[0] === homeShelfTab)[1])));
+  });
+  content.innerHTML = homeShelfContent();
+}
+function homeReaderShelf() {
+  if (!authed()) return '';
+  return '<section class="home-section"><div class="home-section-head"><h2>Моя полка</h2><a onclick="navigate(\'marks\',{status:\'reading\'})">Открыть полку →</a></div>'
+    + '<div id="homeShelfTabs" class="home-shelf-tabs">' + HOME_SHELF_STATUSES.map(([key,label]) => {
+      const count = pubBooks().filter(book => myMark(book.id) === key).length;
+      return '<button class="home-shelf-tab" type="button" aria-pressed="' + (homeShelfTab === key) + '" onclick="setHomeShelfTab(\'' + key + '\')">' + label + ' · ' + count + '</button>';
+    }).join('') + '</div><div id="homeShelfContent">' + homeShelfContent() + '</div></section>';
+}
+
+function homeReaderUpdates() {
+  const mm = (data.marks && data.marks[myId()]) || {};
+  const ids = pubBooks().filter(b => mm[b.id] && mm[b.id] !== 'dropped').map(b => b.id);
+  return '<section class="home-section"><div class="home-section-head"><h2>Новое в твоих книгах</h2><a onclick="homeScrollCatalog()">Каталог →</a></div>'
+    + homeLatestChapters(ids, 6) + '</section>';
+}
+
+function homeReaderBookmarks() {
+  const list = (data.bookmarks || []).filter(bm => getBook(bm.book_id)).slice(0,3);
+  if (!list.length) return '';
+  return '<section class="home-section"><div class="home-section-head"><h2>Недавние закладки</h2><a onclick="navigate(\'marks\',{status:\'places\'})">Все закладки →</a></div><div class="home-bookmarks">'
+    + list.map(bm => {
+      const book = getBook(bm.book_id), ch = chapterById(bm.chapter_id);
+      return '<div class="home-bookmark"><div><strong>' + esc(book.title) + '</strong><small>' + (ch ? 'Глава ' + ch.num + ' · ' + esc(ch.title) : 'Глава недоступна') + ' · ' + Math.round(Number(bm.position_percent) || 0) + '%</small></div>'
+        + (ch ? '<button class="btn-ghost btn-sm" onclick="openBookmark(\'' + bm.id + '\')">Продолжить</button>' : '') + '</div>';
+    }).join('') + '</div></section>';
+}
+
+function publishedReviewActivity() {
+  return (data.reviews || []).filter(r => {
+    const book = getBook(r.book_id);
+    return book && book.status === 'published' && (r.rating || (r.text && r.text.trim()));
+  }).slice().sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
+}
+
+function activityAvatar(id) {
+  const p = profileOf(id);
+  const name = friendName(id);
+  return '<span class="activity-avatar">' + (p && p.avatar_url ? '<img src="' + esc(httpsUrl(p.avatar_url)) + '" alt="">' : esc(name.slice(0, 1).toUpperCase())) + '</span>';
+}
+
+function reviewActivityEntry(r) {
+  const book = getBook(r.book_id);
+  if (!book || book.status !== 'published') return '';
+  const who = r.user_id === myId() ? 'Ты' : (isAcceptedFriend(r.user_id) ? '<a onclick="navigate(\'profile\',{userId:\'' + esc(r.user_id) + '\'})">' + esc(friendName(r.user_id)) + '</a>' : esc(friendName(r.user_id)));
+  const kind = r.text ? (r.rating ? 'оставил отзыв' : 'написал отзыв') : 'поставил оценку';
+  const rating = r.rating ? ' · ' + '★'.repeat(Math.max(0, Math.min(5, Number(r.rating)))) : '';
+  const body = r.text ? '<div class="activity-review">' + esc(r.text.length > 220 ? r.text.slice(0, 220).trimEnd() + '…' : r.text) + '</div>' : '';
+  return `<article class="activity-entry">${activityAvatar(r.user_id)}<div class="activity-copy"><strong>${who}</strong> ${kind} к книге <a onclick="navigate('book',{bookId:'${esc(book.id)}'})">${esc(book.title)}</a>${rating}${body}<span class="activity-meta">${homeRelativeTime(r.updated_at || r.created_at)}</span></div></article>`;
+}
+
+function homePublishedReviews() {
+  const list = publishedReviewActivity().slice(0, 5);
+  if (!list.length) return '';
+  return '<section class="home-section home-activity"><div class="section-head"><h2>Последние отзывы</h2><span class="activity-scope">публичные отзывы к опубликованным книгам</span></div><div class="activity-list">' + list.map(reviewActivityEntry).join('') + '</div></section>';
+}
+
+function homeFriendsActivity() {
+  if (!authed()) return '';
+  const friendIds = (data.friends || []).filter(f => f.status === 'accepted').map(f => f.requester_id === myId() ? f.addressee_id : f.requester_id);
+  if (!friendIds.length) return '';
+  const list = publishedReviewActivity().filter(r => friendIds.includes(r.user_id)).slice(0, 8);
+  return '<section class="home-section home-activity"><div class="section-head"><h2>Активность друзей</h2><span class="activity-scope">только опубликованные отзывы</span></div>'
+    + (list.length ? '<div class="activity-list">' + list.map(reviewActivityEntry).join('') + '</div>' : '<div class="activity-empty">Пока нет новых публичных отзывов от друзей.</div>')
+    + '</section>';
+}
+
 function renderHome() {
   const books = visibleBooks();
   const owner = homePageOwner();
@@ -1132,28 +1545,23 @@ function renderHome() {
   const pd = page && page.data ? page.data : null;
   const custom = pd && Array.isArray(pd.blocks) && pd.blocks.some(pageBlockHasContent);
   const bg = pd && pd.background ? pd.background : '';
-
-  const hero = '<section class="hero"><div class="hero-art"></div>'
-    + '<div class="hero-inner">'
-    + '<div class="hero-tag">Твой личный мир книг</div>'
-    + '<h1>Место, где истории обретают жизнь</h1>'
-    + '<p>Текст, музыка, снимки и видео внутри глав. Читай, слушай и смотри.</p>'
-    + '</div></section>';
-
+  const customBlock = custom
+    ? '<div class="pb-page" style="' + (bg ? 'background:' + esc(safeCssBg(bg)) + ';border-radius:16px;padding:24px 22px;margin-top:16px' : '') + '">' + renderPageBlocks(pd) + '</div>'
+    : '';
+  const isReader = authed();
   return '<div class="wrap">'
-    + homeGreeting()
-    + (custom
-      ? '<div class="pb-page" style="' + (bg ? 'background:' + esc(safeCssBg(bg)) + ';border-radius:16px;padding:24px 22px;margin-top:16px' : '') + '">' + renderPageBlocks(pd) + '</div>'
-      : hero)
-    + homeContinue()
-    + homeRecent()
+    + (isReader ? homeReaderHero() : homeGuestHero())
+    + customBlock
+    + (isReader ? homeContinue() + homeReaderShelf() + homeReaderUpdates() + homeReaderBookmarks()
+      : '<section class="home-section"><div class="home-section-head"><h2>Новые главы</h2></div>' + homeLatestChapters(null, 6) + '</section>' + homeTopRated() + homeRecent())
+    + homePublishedReviews()
+    + homeFriendsActivity()
     + homeRecommend()
-    + '<div class="section-head" style="margin-top:26px"><h2>Все книги</h2>' + (books.length ? '<span class="count">' + books.length + '</span>' : '<span class="count">пока пусто</span>') + '</div>'
+    + '<div class="home-catalog" id="homeCatalog"><div class="section-head"><h2>' + (isReader ? 'Открыть каталог' : 'Все книги') + '</h2>' + (books.length ? '<span class="count">' + books.length + '</span>' : '<span class="count">пока пусто</span>') + '</div>'
     + (pubBooks().length ? libTools() + genreBar() : '')
-    + '<div id="booksGrid">' + renderBooks(books) + '</div>'
+    + '<div id="booksGrid">' + renderBooks(books) + '</div></div>'
     + '</div>';
 }
-
 // ---------- демо-сцена: звук без единого файла ----------
 const DEMO = {
   title: 'Сцена у моря',
@@ -1244,6 +1652,7 @@ function renderBook() {
   const book = getBook(route.bookId);
   if (!book) return '<div class="wrap"><div class="empty"><h3>Книга не найдена</h3></div></div>';
   const ch = chaptersOf(book.id);
+  const bookRating = ratingOf(book.id);
   const words = ch.reduce((s, c) => s + wc(c.content), 0);
   const na = ch.reduce((s, c) => s + mediaOf(c).filter(m => m.type === 'audio').length, 0);
   const np = ch.reduce((s, c) => s + mediaOf(c).filter(m => m.type === 'photo').length, 0);
@@ -1257,6 +1666,7 @@ function renderBook() {
     + '<h1>' + esc(book.title) + '</h1>'
     + '<span class="genre">' + esc(book.genre || 'Без жанра') + '</span>'
     + '<span class="badge" style="margin-left:8px">' + (book.stage === 'finished' ? 'закончена' : 'пишется') + '</span>'
+    + (bookRating ? '<span class="book-rating" aria-label="Рейтинг ' + bookRating.avg.toFixed(1).replace('.', ',') + ', ' + bookRating.count + ' оценок">★ ' + bookRating.avg.toFixed(1).replace('.', ',') + ' · ' + bookRating.count + '</span>' : '')
     + (book.author ? '<div class="author">Автор: <b>' + esc(book.author) + '</b></div>' : '')
     + '<p class="desc">' + esc(book.desc || 'Описание не добавлено.') + '</p>'
     + (authed()
@@ -1275,7 +1685,7 @@ function renderBook() {
     + (ch.length ? ch.map((c, i) => {
       const m = mediaOf(c);
       const has = t => m.some(x => x.type === t);
-      return '<div class="chapter" role="button" tabindex="0" onclick="navigate(\'chapter\',{chapterId:\'' + c.id + '\'})">'
+      return '<div class="chapter" role="button" tabindex="0" aria-label="Открыть главу: ' + esc(c.title) + '" onclick="navigate(\'chapter\',{chapterId:\'' + c.id + '\'})" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();navigate(\'chapter\',{chapterId:\'' + c.id + '\'})}">'
         + '<div class="num">' + (c.num || i + 1) + '</div>'
         + '<div><div class="ch-title">' + esc(c.title) + '</div><div class="ch-sub">' + fmtDate(c.createdAt) + '</div></div>'
         + '<div class="badges">'
@@ -1345,6 +1755,7 @@ function renderChapter() {
 
   return '<div class="wrap"><div class="rprog" id="rprog"></div><div class="reader" id="readerEl">'
     + '<a class="back" onclick="navigate(\'book\',{bookId:\'' + chapter.bookId + '\'})">← К книге</a>'
+    + '<div class="chapter-context"><span>Глава ' + (idx + 1) + ' из ' + all.length + '</span><span>·</span><span>' + esc(book ? book.title : 'Книга') + '</span></div>'
     + '<div class="rtools"><span id="rposLabel" style="font-size:12px;color:var(--dim);margin-right:auto">0%</span>'
     + '<button title="Поставить закладку" aria-label="Поставить закладку" onclick="addBookmark()">🔖</button>'
     + '<button title="Настройки чтения" onclick="toggleReaderPanel(event)">Аа</button>'
@@ -1374,8 +1785,9 @@ function renderChapter() {
         + '</div>').join('')
       + '</div></div>' : '')
     + '<div class="nav2">'
-    + '<button ' + (prev ? 'onclick="navigate(\'chapter\',{chapterId:\'' + prev.id + '\'})"' : 'disabled') + '>← Предыдущая</button>'
-    + '<button ' + (next ? 'onclick="navigate(\'chapter\',{chapterId:\'' + next.id + '\'})"' : 'disabled') + '>Следующая →</button>'
+    + '<button class="chapter-nav-btn prev" ' + (prev ? 'onclick="navigate(\'chapter\',{chapterId:\'' + prev.id + '\'})" aria-label="Предыдущая глава: ' + esc(prev.title) + '"' : 'disabled aria-label="Это первая глава"') + '><span>← Предыдущая</span>' + (prev ? '<small>' + esc(prev.title) + '</small>' : '<small>Начало книги</small>') + '</button>'
+    + '<a class="chapter-nav-index" onclick="navigate(\'book\',{bookId:\'' + chapter.bookId + '\'})">Оглавление</a>'
+    + '<button class="chapter-nav-btn next" ' + (next ? 'onclick="navigate(\'chapter\',{chapterId:\'' + next.id + '\'})" aria-label="Следующая глава: ' + esc(next.title) + '"' : 'disabled aria-label="Это последняя глава"') + '><span>Следующая →</span>' + (next ? '<small>' + esc(next.title) + '</small>' : '<small>Конец книги</small>') + '</button>'
     + '</div></div></div>';
 }
 
@@ -1667,8 +2079,39 @@ async function resetPassword() {
   if (hint) hint.textContent = 'Ссылка для смены пароля отправлена на почту.';
 }
 
+function renderProfileReviews() {
+  const mine = (data.reviews || []).filter(r => r.user_id === myId())
+    .sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
+  const shown = mine.slice(0, 8);
+  return '<section class="profile-reviews"><div class="section-head" style="padding:0 0 8px"><h2>Мои оценки и отзывы</h2><span class="count">' + mine.length + '</span></div>'
+    + (shown.length ? shown.map(r => {
+      const book = getBook(r.book_id);
+      const title = book ? book.title : 'Книга больше недоступна';
+      const kind = r.text ? (r.rating ? 'Рецензия' : 'Отзыв') : 'Оценка';
+      return '<article class="profile-review"><div class="profile-review-head"><span>' + kind + '</span>'
+        + (r.rating ? '<span class="rv-star">' + starsText(r.rating) + '</span>' : '')
+        + '<span>' + fmtDate(r.updated_at || r.created_at) + '</span></div>'
+        + '<div class="profile-review-title">' + esc(title) + '</div>'
+        + (r.text ? '<div class="profile-review-text">' + esc(r.text.length > 420 ? r.text.slice(0, 420).trimEnd() + '…' : r.text) + '</div>' : '')
+        + (book && book.status === 'published' ? '<div class="profile-review-actions"><button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\'' + book.id + '\'})">Открыть книгу</button></div>' : '')
+        + '</article>';
+    }).join('') : '<div class="empty" style="padding:12px 0"><p>Ты пока не оставлял оценок или отзывов.</p></div>')
+    + '</section>';
+}
+
+function renderFriendProfile(uid) {
+  if (!authed() || !isAcceptedFriend(uid)) return '<div class="wrap"><div class="empty"><h3>Профиль недоступен</h3><p>Публичные профили друзей доступны только при взаимной дружбе.</p><button class="btn-ghost btn-sm" onclick="navigate(\'friends\')">К друзьям</button></div></div>';
+  const p = profileOf(uid);
+  if (!p) return '<div class="wrap"><div class="empty"><h3>Профиль не найден</h3></div></div>';
+  const name = p.display_name || 'Читатель';
+  const avatar = p.avatar_url ? '<img class="avatar avatar-lg" src="' + esc(httpsUrl(p.avatar_url)) + '" alt="">' : '<span class="avatar avatar-lg avatar-empty">' + esc(name.slice(0,1).toUpperCase()) + '</span>';
+  const mine = publishedReviewActivity().filter(r => r.user_id === uid).slice(0, 8);
+  return '<div class="wrap"><div class="reader" style="max-width:620px"><a class="back" onclick="navigate(\'friends\')">← Друзья</a><h1 style="margin-top:20px">Профиль читателя</h1><div class="profile-card">' + avatar + '<div><strong>' + esc(name) + '</strong><div class="pmeta">Друг</div></div></div><section class="profile-reviews"><div class="section-head"><h2>Публичные отзывы</h2><span class="count">' + mine.length + '</span></div>' + (mine.length ? mine.map(r => { const b=getBook(r.book_id); return '<article class="profile-review"><div class="profile-review-head">' + (r.rating ? '★ ' + Number(r.rating) + '/5 · ' : '') + esc(homeRelativeTime(r.updated_at || r.created_at)) + '</div><div class="profile-review-title">' + esc(b.title) + '</div>' + (r.text ? '<div class="profile-review-text">' + esc(r.text.length > 420 ? r.text.slice(0,420).trimEnd() + '…' : r.text) + '</div>' : '') + '<div class="profile-review-actions"><button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\'' + esc(b.id) + '\'})">Открыть книгу</button></div></article>'; }).join('') : '<div class="empty"><p>Пока нет публичных отзывов.</p></div>') + '</section></div></div>';
+}
+
 function renderProfile() {
   if (!authed()) return renderLogin();
+  if (route.userId && route.userId !== myId()) return renderFriendProfile(route.userId);
   const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
   const avUrl = (profile && profile.avatar_url) || '';
   const avInner = avUrl
@@ -1683,7 +2126,7 @@ function renderProfile() {
     + '<div class="pemail">' + esc(session.user.email || '') + '</div>'
     + '<div class="pmeta">книг: ' + mine.length + '</div>'
     + '<label class="btn-ghost btn-sm" style="cursor:pointer;display:inline-flex;margin-top:8px">Сменить аватар'
-    + '<input type="file" accept="image/*" style="display:none" onchange="uploadAvatar(this)"></label>'
+      + '<input type="file" accept="image/*" style="display:none" onchange="uploadAvatar(this)"></label>'
     + '</div></div>'
     + '<div class="field" style="margin-top:16px"><label>Ник</label>'
     + '<input id="p-name" value="' + esc(name) + '" placeholder="Как тебя показывать"></div>'
@@ -1691,18 +2134,30 @@ function renderProfile() {
     + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
     + '<button class="btn-primary" onclick="saveProfile()">Сохранить</button>'
     + '<button class="btn-ghost" onclick="navigate(\'settings\')">Настройки</button>'
-    + '<button class="btn-ghost" onclick="navigate(\'admin\')">Мои книги</button>'
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Мои книги</button>' : '')
+    + (!isAdmin() && canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\'author\')">Моя рукопись</button>' : '')
     + '<button class="btn-ghost" onclick="signOut()">Выйти</button>'
-    + '</div></div></div>';
+    + '</div>' + renderProfileReviews() + '</div></div>';
 }
 
 async function uploadAvatar(input) {
   const f = input.files && input.files[0];
   if (!f) return;
-  const url = await uploadFile(f);
-  if (!url) return;
-  const res = await sb.from('profiles').update({ avatar_url: url }).eq('id', myId());
-  if (res.error) { toast(res.error.message, 'err'); return; }
+  if (!authed()) { toast('Нужно войти', 'err'); return; }
+  if (!/^image\//i.test(f.type || '')) { toast('Выбери файл изображения', 'err'); input.value = ''; return; }
+  if (f.size > 10 * 1024 * 1024) { toast('Изображение больше 10 МБ', 'err'); input.value = ''; return; }
+  const uid = myId();
+  const safe = (f.name || 'avatar').replace(/[^\w.\-]+/g, '_').slice(-100);
+  const path = uid + '/avatars/' + Date.now() + '-' + safe;
+  toast('Загружаю аватар…');
+  const up = await sb.storage.from('media').upload(path, f, {
+    upsert: false, cacheControl: '3600', contentType: f.type
+  });
+  if (up.error) { toast('Не удалось загрузить аватар: ' + up.error.message, 'err'); input.value = ''; return; }
+  const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  const res = await sb.from('profiles').update({ avatar_url: url }).eq('id', uid).select();
+  if (res.error) { toast('Файл загружен, но профиль не обновлён: ' + res.error.message, 'err'); input.value = ''; return; }
+  if (!res.data || !res.data.length) { toast('Файл загружен, но строка профиля не обновлена', 'err'); input.value = ''; return; }
   await loadProfile();
   render();
   toast('Аватар обновлён');
@@ -1723,6 +2178,24 @@ async function saveProfile() {
   await loadProfile();
   render();
   toast('Профиль сохранён');
+}
+
+async function saveProfileVisibility(isPublic) {
+  if (!authed()) return;
+  const toggle = document.getElementById('p-public');
+  if (toggle) toggle.disabled = true;
+  const { data, error } = await sb.from('profiles')
+    .update({ is_public: !!isPublic })
+    .eq('id', myId())
+    .select('id,is_public');
+  if (error || !data || !data.length) {
+    if (toggle) { toggle.checked = !(!!isPublic); toggle.disabled = false; }
+    toast('Не удалось изменить публичность профиля' + (error ? ': ' + error.message : ''), 'err');
+    return;
+  }
+  if (profile) profile.is_public = data[0].is_public;
+  if (toggle) toggle.disabled = false;
+  toast(isPublic ? 'Профиль теперь публичный' : 'Профиль теперь закрытый');
 }
 
 async function signInGoogle() {
@@ -1752,9 +2225,17 @@ function renderSettings() {
     + '<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">' + av
     + '<div><div class="pemail">' + esc(session.user.email || '') + '</div>'
     + '<label class="btn-ghost btn-sm" style="cursor:pointer;display:inline-flex;margin-top:6px">Сменить аватар'
-    + '<input type="file" accept="image/*" style="display:none" onchange="uploadAvatar(this)"></label></div></div>'
+    + '<input type="file" accept="image/*" style="display:none" onchange="uploadAvatar(this)"></label>'
+    + '<div class="hint" style="margin-top:6px">Можно загрузить любое изображение до 10 МБ. Файл будет сохранён в твоей личной папке.</div>'
+    + '</div></div>'
     + '<div class="field"><label>Ник</label><input id="p-name" value="' + esc(name) + '" placeholder="Как тебя показывать"></div>'
     + '<button class="btn-primary" onclick="saveProfile()">Сохранить</button>'
+    + '<div class="field" style="margin-top:16px">'
+    + '<label style="display:flex;align-items:center;gap:10px;cursor:pointer">'
+    + '<input id="p-public" type="checkbox" ' + ((profile && profile.is_public !== false) ? 'checked' : '') + ' onchange="saveProfileVisibility(this.checked)">'
+    + '<span>Публичный профиль</span></label>'
+    + '<div class="hint">Если выключить, профиль будет виден только тебе и принятым друзьям. Незнакомые пользователи не смогут найти его в поиске друзей.</div>'
+    + '</div>'
     + '</div>'
     + '<div class="settings-sec"><h3>Безопасность</h3>'
     + '<div class="field"><label>Новый пароль</label><input id="sec-pass" type="password" placeholder="Минимум 6 символов" autocomplete="new-password"></div>'
@@ -1836,13 +2317,160 @@ const OUTLINE_STATUSES = ['идея', 'надо', 'пишу', 'готово', '�
 const OUTLINE_KINDS = ['сюжет', 'сцена', 'герой', 'мир', 'реплика', 'вопрос'];
 const ouid = () => 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
+
+// ---------- кабинет владельца рукописи (secfix-3-author) ----------
+let authorTab = 'book';
+let authorChapterId = null;
+let authorChapterDraft = null;
+
+function renderAuthor() {
+  if (!canEditManuscript()) return renderHome();
+  const book = ownerManuscript();
+  if (!book) return renderHome();
+  outlineBookId = book.id;
+  const tabs = [
+    ['book', 'Книга'], ['chapters', 'Главы'], ['outline', 'Сюжет']
+  ];
+  return '<div class="wrap"><section style="padding-top:30px"><div class="admin">'
+    + '<div class="admin-head"><div><h2 style="margin:0;font-size:22px">Моя рукопись</h2>'
+    + '<p class="fnote" style="margin-top:4px">' + esc(book.title) + ' · личный черновик</p></div></div>'
+    + '<div class="tabs">' + tabs.map(t =>
+      '<button class="tab ' + (authorTab === t[0] ? 'active' : '') + '" onclick="setAuthorTab(\'' + t[0] + '\')">' + t[1] + '</button>'
+    ).join('') + '</div>'
+    + (authorTab === 'book' ? renderAuthorBook(book)
+      : authorTab === 'chapters' ? renderAuthorChapters(book)
+      : renderAdminOutline([book]))
+    + '</div></section></div>';
+}
+
+function setAuthorTab(t) {
+  if (!['book', 'chapters', 'outline'].includes(t) || !canEditManuscript()) return;
+  authorTab = t;
+  render();
+}
+
+function renderAuthorBook(book) {
+  const cur = bookDraftOf(book);
+  return '<div class="form-card"><h3>Данные рукописи</h3>'
+    + '<div class="row2">'
+    + '<div class="field"><label>Название</label><input id="a-b-title" value="' + esc(cur.title) + '"></div>'
+    + '<div class="field"><label>Автор</label><input id="a-b-author" value="' + esc(cur.author || '') + '"></div>'
+    + '</div>'
+    + '<div class="row2">'
+    + '<div class="field"><label>Жанр</label><input id="a-b-genre" value="' + esc(cur.genre || '') + '"></div>'
+    + '<div class="field"><label>Состояние</label><select id="a-b-stage">'
+    + '<option value="writing" ' + (cur.stage !== 'finished' ? 'selected' : '') + '>пишется</option>'
+    + '<option value="finished" ' + (cur.stage === 'finished' ? 'selected' : '') + '>закончена</option>'
+    + '</select></div></div>'
+    + '<div class="field"><label>Описание</label><textarea id="a-b-desc">' + esc(cur.desc || '') + '</textarea></div>'
+    + '<div class="field"><label>Ссылка на обложку</label><input id="a-b-cover" value="' + esc(cur.cover_url || '') + '" placeholder="https://…/cover.jpg"></div>'
+    + '<p class="fnote">Книга остаётся черновиком. Публикация, удаление и загрузка файлов из этого кабинета недоступны.</p>'
+    + '<button class="btn-primary" onclick="saveOwnerBook()">Сохранить изменения</button></div>';
+}
+async function saveOwnerBook() {
+  if (!canEditManuscript()) { toast('Нет доступа к рукописи', 'err'); return; }
+  const title = ($('#a-b-title').value || '').trim();
+  if (!title) { toast('Введите название', 'err'); return; }
+  const payload = {
+    title,
+    author: ($('#a-b-author').value || '').trim() || null,
+    genre: ($('#a-b-genre').value || '').trim() || null,
+    description: ($('#a-b-desc').value || '').trim() || null,
+    cover_url: ($('#a-b-cover').value || '').trim() || null,
+    stage: $('#a-b-stage').value,
+    status: 'draft'
+  };
+  const res = await sb.from('books').update(payload)
+    .eq('id', OWNER_MANUSCRIPT_ID).eq('owner_id', myId()).eq('status', 'draft').select();
+  if (res.error) { toast('Не удалось сохранить: ' + res.error.message, 'err'); return; }
+  if (!res.data || !res.data.length) { toast('Черновик не сохранён: проверь права доступа', 'err'); return; }
+  await loadData();
+  render();
+  toast('Рукопись сохранена');
+}
+
+function authorStartChapterEdit(id) {
+  if (!canEditManuscript()) return;
+  const c = id ? getChapter(id) : null;
+  if (id && (!c || c.bookId !== OWNER_MANUSCRIPT_ID)) {
+    toast('Глава не найдена в этой рукописи', 'err'); return;
+  }
+  authorChapterId = id || null;
+  authorChapterDraft = chapterDraftOf(c);
+  if (!authorChapterDraft.bookId) authorChapterDraft.bookId = OWNER_MANUSCRIPT_ID;
+  render();
+}
+
+function authorChapterField(k, v) {
+  if (!authorChapterDraft) authorChapterDraft = chapterDraftOf(null);
+  authorChapterDraft[k] = v;
+}
+
+function renderAuthorChapters(book) {
+  const ch = authorChapterId ? getChapter(authorChapterId) : null;
+  const cur = authorChapterDraft || chapterDraftOf(ch);
+  const chapters = chaptersOf(book.id);
+  return '<div class="form-card"><h3>' + (ch ? 'Редактировать главу' : 'Новая глава') + '</h3>'
+    + '<div class="field"><label>Номер главы</label><input id="a-c-num" type="number" min="1" value="' + (cur.num || 1) + '"></div>'
+    + '<div class="field"><label>Название главы</label><input id="a-c-title" value="' + esc(cur.title || '') + '" placeholder="Название главы"></div>'
+    + '<div class="field"><label>Текст</label><textarea id="a-c-content" style="min-height:220px" placeholder="Текст главы">' + esc(cur.content || '') + '</textarea></div>'
+    + '<p class="fnote">В этом кабинете можно создавать и редактировать главы. Удаление глав и операции с медиа недоступны.</p>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" onclick="saveOwnerChapter()">' + (ch ? 'Сохранить главу' : 'Добавить главу') + '</button>'
+    + (ch ? '<button class="btn-ghost" onclick="authorStartChapterEdit(null)">Отмена</button>' : '') + '</div></div>'
+    + '<div class="list">' + (chapters.length ? chapters.map(c =>
+      '<div class="item"><div style="min-width:0"><div class="t">Гл. ' + c.num + ' · ' + esc(c.title) + '</div>'
+      + '<div class="s">' + (c.content || '').length + ' символов</div></div><div class="acts">'
+      + '<button class="btn-ghost btn-sm" onclick="navigate(\'chapter\',{chapterId:\'' + c.id + '\'})">Открыть</button>'
+      + '<button class="btn-ghost btn-sm" onclick="authorStartChapterEdit(\'' + c.id + '\')">Правка</button>'
+      + '</div></div>').join('') : '<div class="empty"><p>Глав пока нет. Можно создать первую выше.</p></div>')
+    + '</div>';
+}
+
+async function saveOwnerChapter() {
+  if (!canEditManuscript()) { toast('Нет доступа к рукописи', 'err'); return; }
+  const title = ($('#a-c-title').value || '').trim();
+  if (!title) { toast('Введите название главы', 'err'); return; }
+  const payload = {
+    book_id: OWNER_MANUSCRIPT_ID,
+    num: Math.max(1, parseInt($('#a-c-num').value, 10) || 1),
+    title,
+    content: $('#a-c-content').value || ''
+  };
+  let res;
+  if (authorChapterId) {
+    const current = getChapter(authorChapterId);
+    if (!current || current.bookId !== OWNER_MANUSCRIPT_ID) {
+      toast('Глава больше не принадлежит этой рукописи', 'err'); return;
+    }
+    res = await sb.from('chapters').update(payload)
+      .eq('id', authorChapterId).eq('book_id', OWNER_MANUSCRIPT_ID).select();
+  } else {
+    const siblings = chaptersOf(OWNER_MANUSCRIPT_ID);
+    if (siblings.some(c => c.sortOrder)) payload.sort_order = Math.max(0, ...siblings.map(c => c.sortOrder || 0)) + 1;
+    res = await sb.from('chapters').insert(payload).select();
+  }
+  if (res.error) { toast('Глава не сохранена: ' + res.error.message, 'err'); return; }
+  if (!res.data || !res.data.length) { toast('Глава не сохранена: нет прав или запись не найдена', 'err'); return; }
+  authorChapterId = null;
+  authorChapterDraft = null;
+  await loadData();
+  render();
+  toast('Глава сохранена');
+}
+
 function renderAdmin() {
   if (!authed()) return renderLogin();
 
-  const mine = data.books.filter(b => b.ownerId === myId()).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+  const ownBooks = data.books.filter(b => b.ownerId === myId()).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+  // Книга X принадлежит обычному пользователю, но SQL v3.7.2 разрешает админу
+  // управлять ею без смены owner_id. Показываем её отдельной строкой только админу.
+  const managedManuscript = isAdmin()
+    ? data.books.filter(b => b.id === OWNER_MANUSCRIPT_ID && b.ownerId !== myId())
+    : [];
+  const mine = ownBooks.concat(managedManuscript);
   return '<div class="wrap"><section style="padding-top:30px"><div class="admin">'
     + '<div class="admin-head">'
-    + '<div><h2 style="margin:0;font-size:22px">Мои книги</h2><p class="fnote" style="margin-top:4px">Видно только тебе. Опубликуешь — появится в каталоге.</p></div>'
+    + '<div><h2 style="margin:0;font-size:22px">Книги и рукописи</h2><p class="fnote" style="margin-top:4px">Свои книги и отдельная рукопись, доступная администратору для управления. Владелец рукописи не меняется.</p></div>'
     + '</div>'
     + '<div class="tabs">'
     + '<button class="tab ' + (tab === 'books' ? 'active' : '') + '" onclick="setTab(\'books\')">Книги</button>'
@@ -1859,6 +2487,9 @@ function setTab(t) { tab = t; outlineNoteFor = null; render(); }
 
 function renderAdminBooks(mine) {
   const b = editBookId ? getBook(editBookId) : null;
+  // Локальный список собственных книг нужен для расчёта кнопок сортировки.
+  // Чужая рукопись X остаётся в mine, но не участвует в reorder.
+  const ownBooks = mine.filter(x => x.ownerId === myId());
   const cur = bookDraft || bookDraftOf(b);
   return '<div class="form-card">'
     + '<h3>' + (b ? 'Редактировать книгу' : 'Новая книга') + '</h3>'
@@ -1893,14 +2524,22 @@ function renderAdminBooks(mine) {
     + (b ? '<button class="btn-ghost" onclick="startBookEdit(null)">Отмена</button>' : '')
     + '</div></div>'
     + (mine.length > 1 ? '<p class="fnote" style="margin:14px 0 6px">Порядок книг: стрелки или перетащи строку.</p>' : '')
-    + '<div class="list">' + (mine.length ? mine.map(x =>
-      '<div class="item"' + dragAttrs('book', x.id) + '>' + reorderBtns('book', x.id, mine.indexOf(x), mine.length) + '<div style="min-width:0"><div class="t">' + esc(x.title) + '</div>'
-      + '<div class="s">' + esc(x.genre || 'без жанра') + ' · ' + chaptersOf(x.id).length + ' гл. · ' + (x.status === 'published' ? 'опубликована' : 'черновик') + '</div></div>'
-      + '<div class="acts">'
-      + '<button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\'' + x.id + '\'})">Открыть</button>'
-      + '<button class="btn-ghost btn-sm" onclick="startBookEdit(\'' + x.id + '\')">Правка</button>'
-      + '<button class="btn-danger btn-sm" onclick="deleteBook(\'' + x.id + '\')">Удалить</button>'
-      + '</div></div>').join('') : '<div class="empty"><p>Книг пока нет</p></div>')
+    + '<div class="list">' + (mine.length ? mine.map(x => {
+      const managedX = x.id === OWNER_MANUSCRIPT_ID && x.ownerId !== myId();
+      return '<div class="item"' + (managedX ? '' : dragAttrs('book', x.id)) + '>'
+        + (managedX
+          ? '<span class="fnote" style="min-width:74px;color:var(--accent)">Особый доступ</span>'
+          : reorderBtns('book', x.id, mine.indexOf(x), ownBooks.length))
+        + '<div style="min-width:0"><div class="t">' + esc(x.title) + '</div>'
+        + '<div class="s">' + (managedX ? 'Чужая рукопись · владелец сохраняется · ' : '')
+        + esc(x.genre || 'без жанра') + ' · ' + chaptersOf(x.id).length + ' гл. · '
+        + (x.status === 'published' ? 'опубликована' : 'черновик') + '</div></div>'
+        + '<div class="acts">'
+        + '<button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\'' + x.id + '\'})">Открыть</button>'
+        + '<button class="btn-ghost btn-sm" onclick="startBookEdit(\'' + x.id + '\')">Правка</button>'
+        + (managedX ? '' : '<button class="btn-danger btn-sm" onclick="deleteBook(\'' + x.id + '\')">Удалить</button>')
+        + '</div></div>';
+    }).join('') : '<div class="empty"><p>Книг пока нет</p></div>')
     + '</div>';
 }
 
@@ -1919,6 +2558,9 @@ async function uploadCover(input) {
 
 async function uploadFile(file) {
   if (!authed()) { toast('Нужно войти', 'err'); return null; }
+  // SQL v3.7.2 разрешает запись в media только администратору.
+  // Не отправляем заведомо запрещённый запрос от обычного пользователя.
+  if (!isAdmin()) { toast('Загрузка файлов доступна только администратору', 'err'); return null; }
   if (!/^(image|audio|video)\//i.test(file.type || '')) { toast('Можно загружать только изображения, аудио и видео', 'err'); return null; }
   if (file.size > 60 * 1024 * 1024) { toast('Файл больше 60 МБ', 'err'); return null; }
   const safe = file.name.replace(/[^\w.\-]+/g, '_');
@@ -2413,6 +3055,9 @@ function outlineCount(n) { let k = (n.children || []).length; (n.children || [])
 
 async function outlineSave() {
   if (!authed()) { toast('Нужно войти', 'err'); return; }
+  if (route.page === 'author' && (!canEditManuscript() || outlineBookId !== OWNER_MANUSCRIPT_ID)) {
+    toast('Нет доступа к сюжету этой рукописи', 'err'); return;
+  }
   const res = await sb.from('book_outline').upsert({
     book_id: outlineBookId, data: outlineOf(outlineBookId), updated_at: new Date().toISOString()
   });
@@ -2531,6 +3176,9 @@ async function outlineDelete(id) {
 }
 
 async function outlineToChapter(id) {
+  if (route.page === 'author' && (!canEditManuscript() || outlineBookId !== OWNER_MANUSCRIPT_ID)) {
+    toast('Нет доступа к рукописи', 'err'); return;
+  }
   const n = outlineFindNode(outlineOf(outlineBookId), id);
   if (!n) return;
   if (n.chapter_id) { outlineOpenChapter(n.chapter_id); return; }
@@ -2713,7 +3361,7 @@ function homeGreeting() {
     + '</div></section>';
 }
 
-function homeCard(b, withGo) {
+function homeCard(b, withGo, extra) {
   return '<div class="hcard" role="button" tabindex="0" onclick="navigate(\'book\',{bookId:\'' + b.id + '\'})">'
     + '<div class="cover" style="--cover:' + esc(coverOf(b)) + '">'
     + (coverImg(b) ? '<img class="covimg" src="' + esc(coverImg(b)) + '" alt="" loading="lazy">' : '<h3>' + esc(b.title) + '</h3>')
@@ -2721,6 +3369,7 @@ function homeCard(b, withGo) {
     + '<div class="t">' + esc(b.title) + '</div>'
     + '<div class="a">' + esc(b.author || 'без автора') + '</div>'
     + (withGo ? '<div class="go">Читать →</div>' : '')
+    + (extra || '')
     + '</div>';
 }
 
@@ -2768,6 +3417,32 @@ function homeRecommend() {
   return '<div class="row-head"><h2>Рекомендации</h2>'
     + '<span class="count">' + (fresh.length ? 'ещё не отмеченные' : 'из каталога') + '</span></div>'
     + '<div class="hrow">' + list.map(b => homeCard(b, false)).join('') + '</div>';
+}
+
+function homeTopRated() {
+  const list = pubBooks().map(b => ({ book: b, rating: ratingOf(b.id) }))
+    .filter(x => x.rating && x.rating.count > 0)
+    .sort((a, b) => (b.rating.avg - a.rating.avg) || (b.rating.count - a.rating.count))
+    .slice(0, 8);
+  if (!list.length) return '';
+  return '<section class="home-section"><div class="home-section-head"><h2>Высокие оценки</h2><span class="count">по отзывам читателей</span></div>'
+    + '<div class="hrow">' + list.map(x => homeCard(x.book, false,
+      '<div class="home-rated">★ ' + x.rating.avg.toFixed(1).replace('.', ',') + ' · ' + x.rating.count + ' ' + pluralRu(x.rating.count, 'оценка', 'оценки', 'оценок') + '</div>')).join('')
+    + '</div></section>';
+}
+
+function homeRelativeTime(value) {
+  if (!value) return '';
+  const stamp = new Date(value).getTime();
+  if (!Number.isFinite(stamp)) return '';
+  const minutes = Math.max(0, Math.floor((Date.now() - stamp) / 60000));
+  if (minutes < 1) return 'только что';
+  if (minutes < 60) return minutes + ' ' + pluralRu(minutes, 'минуту', 'минуты', 'минут') + ' назад';
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours + ' ' + pluralRu(hours, 'час', 'часа', 'часов') + ' назад';
+  const days = Math.floor(hours / 24);
+  if (days < 7) return days + ' ' + pluralRu(days, 'день', 'дня', 'дней') + ' назад';
+  return fmtDate(value);
 }
 
 function homeRecent() {
@@ -2841,7 +3516,8 @@ function initReader() {
   applyReadPrefs();
   const chId = route.chapterId;
   if (!chId) return;
-  const key = 'okh_pos_' + chId;
+  const readerUserId = myId();
+  const key = 'okh_pos_' + (readerUserId || 'guest') + '_' + chId;
   // позиция: localStorage этого браузера, иначе — из базы (другое устройство)
   let saved = 0;
   const jump = route.jumpTo;
@@ -2871,7 +3547,7 @@ function initReader() {
     clearTimeout(readerLsTimer);
     readerLsTimer = setTimeout(function () { try { localStorage.setItem(key, String(pct)); } catch (e) {} }, 220);
     clearTimeout(readerDbTimer);
-    readerDbTimer = setTimeout(function () { saveProgressToDb(chId, pct); }, 1500);
+    readerDbTimer = setTimeout(function () { saveProgressToDb(chId, pct, readerUserId); }, 1500);
   };
   addEventListener('scroll', readerScrollHandler, { passive: true });
   readerScrollHandler();
@@ -2886,23 +3562,35 @@ function chapterById(id) {
   return (data.chapters || []).find(c => c.id === id) || null;
 }
 
-function saveProgressToDb(chapterId, pct) {
-  if (!authed() || !chapterId) return;
+async function saveProgressToDb(chapterId, pct, expectedUserId) {
+  const userId = expectedUserId || myId();
+  if (!userId || !chapterId || !authed() || myId() !== userId) return false;
   const ch = chapterById(chapterId);
-  if (!ch) return;
+  if (!ch) return false;
   const value = Math.round(Math.max(0, Math.min(100, pct)) * 100) / 100;
-  if (!data.progress) data.progress = {};
-  if (!data.progress[myId()]) data.progress[myId()] = {};
-  data.progress[myId()][ch.bookId] = { chapterId: chapterId, percent: value, updatedAt: new Date().toISOString() };
-  sb.from('reading_progress').upsert({
-    user_id: myId(),
+  const updatedAt = new Date().toISOString();
+  // Снимок UID используется и в payload; перед отправкой повторно сверяем сессии.
+  if (!authed() || myId() !== userId) return false;
+  const res = await sb.from('reading_progress').upsert({
+    user_id: userId,
     book_id: ch.bookId,
     chapter_id: chapterId,
     scroll_percent: value,
-    updated_at: new Date().toISOString()
-  }, { onConflict: 'user_id,book_id' }).then(function (res) {
-    if (res && res.error) console.warn('progress:', res.error.message);
-  });
+    updated_at: updatedAt
+  }, { onConflict: 'user_id,book_id' });
+  if (res && res.error) {
+    console.warn('progress:', res.error.message);
+    if (myId() === userId) toast('Не удалось сохранить прогресс чтения. Проверь соединение.', 'err');
+    return false;
+  }
+  // Не обновляем UI-кэш, если пользователь успел переключиться во время запроса.
+  if (myId() !== userId) return false;
+  if (!data.progress) data.progress = {};
+  if (!data.progress[userId]) data.progress[userId] = {};
+  data.progress[userId][ch.bookId] = {
+    chapterId: chapterId, percent: value, updatedAt: updatedAt
+  };
+  return true;
 }
 
 function myProgressMap() {
@@ -3064,7 +3752,8 @@ function reviewsHtml(book) {
     + (rt ? '<div class="rv-sum"><b>' + rt.avg.toFixed(1).replace('.', ',') + '</b><span class="rv-star">' + starsText(Math.round(rt.avg)) + '</span><span>' + rt.count + ' ' + pluralRu(rt.count, 'оценка', 'оценки', 'оценок') + '</span></div>' : '')
     + form
     + (all.length ? all.map(r => '<div class="rv-item"><div class="rv-head"><b>' + esc(friendName(r.user_id)) + '</b>'
-        + (r.rating ? '<span class="rv-star">' + starsText(r.rating) + '</span>' : '') + '<span>' + fmtDate(r.created_at) + '</span></div>'
+        + (r.rating ? '<span class="rv-star">' + starsText(r.rating) + '</span>' : '')
+        + '<span>' + (r.text ? (r.rating ? 'Рецензия' : 'Отзыв') : 'Оценка') + '</span><span>' + fmtDate(r.updated_at || r.created_at) + '</span></div>'
         + (r.text ? '<div class="rv-text">' + esc(r.text) + '</div>' : '') + '</div>').join('')
       : '<div class="empty" style="padding:10px 0"><p>Отзывов пока нет. Можно стать первым.</p></div>')
     + '</div>';
@@ -3100,7 +3789,10 @@ async function boot(fromLogin) {
   session = s.session || null;
   await loadProfile();
   await loadData();
-  if (fromLogin) { navigate('home'); return; }
+  if (fromLogin) { navigate('home', {}, { replace: true }); bootApplied = true; return; }
+  const initial = parseRouteHash(location.hash);
+  navigate(initial.page, Object.fromEntries(Object.entries(initial).filter(([k]) => k !== 'page')), { replace: true });
+  bootApplied = true;
   render();
   updateNav();
 }
@@ -3116,8 +3808,32 @@ sb.auth.onAuthStateChange((event, sess) => {
     return;
   }
   if ((event === 'SIGNED_IN' || event === 'SIGNED_OUT') && newId !== oldId) {
+    // Cold load: supabase отдаёт восстановленную сессию событием раньше, чем boot применил
+    // маршрут из URL. Это не смена пользователя — иначе deep link терялся бы при refresh.
+    if (!bootApplied) { session = sess || null; return; }
+    const previousPage = route.page;
+    // Смена UID завершает контекст чтения предыдущего пользователя.
+    // Снимаем listener и отменяем оба отложенных таймера до смены session.
+    dropReaderScroll();
     session = sess || null;
-    setTimeout(async () => { await loadProfile(); await loadData(); render(); }, 0);
+    profile = null;
+    loading = true;
+    route = { page: 'home' };
+    syncRouteHash(route, true);
+    const transition = ++authTransitionSeq;
+    // Немедленно гасим воспроизведение и убираем DOM предыдущего пользователя.
+    stopAllAudio();
+    if (previousPage === 'demo') demoStop();
+    closeUserMenu();
+    render();
+    setTimeout(async () => {
+      await loadProfile();
+      if (transition !== authTransitionSeq) return;
+      await loadData();
+      if (transition !== authTransitionSeq) return;
+      // Статус администратора перечитывается заново; ошибка RPC закрывает доступ.
+      render();
+    }, 0);
   }
 });
 

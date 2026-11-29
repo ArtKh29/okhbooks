@@ -1,1 +1,1 @@
-v2026-11-19-lectoria-secfix-1
+v2026-11-29-lectoria-3.3.4-profile-privacy
