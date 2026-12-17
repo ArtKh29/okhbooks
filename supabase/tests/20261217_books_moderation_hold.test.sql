@@ -10,6 +10,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
+set local search_path = extensions, public, auth, pg_temp;
 
 select plan(16);
 
