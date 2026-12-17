@@ -1,1 +1,1 @@
-v2026-12-17-lectoria-design-integration-3-catalog-search-fix
+v2026-12-17-lectoria-design-integration-4-mobile-header-fix
