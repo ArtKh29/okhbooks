@@ -21,11 +21,19 @@ values
   ('10000000-0000-4000-8000-000000000002', 'lectoria-author-b@test.invalid'),
   ('10000000-0000-4000-8000-000000000003', 'lectoria-admin@test.invalid');
 
-insert into public.profiles (id, display_name, is_admin)
-values
-  ('10000000-0000-4000-8000-000000000001', 'Test Author A', false),
-  ('10000000-0000-4000-8000-000000000002', 'Test Author B', false),
-  ('10000000-0000-4000-8000-000000000003', 'Test Admin', true);
+-- The production on_auth_user_created trigger creates profiles automatically.
+-- Promote only this disposable fixture account to admin inside the test txn.
+update public.profiles
+set display_name = 'Test Author A', is_admin = false
+where id = '10000000-0000-4000-8000-000000000001';
+
+update public.profiles
+set display_name = 'Test Author B', is_admin = false
+where id = '10000000-0000-4000-8000-000000000002';
+
+update public.profiles
+set display_name = 'Test Admin', is_admin = true
+where id = '10000000-0000-4000-8000-000000000003';
 
 insert into public.books (id, owner_id, title, status)
 values
