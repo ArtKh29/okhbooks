@@ -11,7 +11,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(15);
+select plan(16);
 
 -- Fixed fixture IDs keep assertions readable. The transaction rollback removes
 -- these rows after the test suite completes.
