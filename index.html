@@ -2475,7 +2475,7 @@ async function studioInsertMedia(input) {
   const url = await uploadFile(file);
   if (!url) return;
   const kind = mediaKindOf(file);
-  let title = (file.name || '').replace(/\\.[^.]+$/, '').slice(0,60).replace(/[|\\]]/g,' ');
+  let title = (file.name || '').replace(/\.[^.]+$/, '').slice(0,60).replace(/[|\]]/g,' ');
   if (/^[\\d\\s._-]+$/.test(title)) title = '';
   insertAtCursor(ta,'\\n[[media:'+url+'|'+kind+'|'+title+']]\\n');
   toast('Файл загружен и добавлен в текст');
