@@ -624,6 +624,18 @@ img,video{max-width:100%}
 @media(max-width:560px){.catalog-nav{padding:0 9px}.logo-word{font-size:16px}.logo-mark{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.cover:before,.loading-skeleton{animation:none!important;transition:none!important}}
 
+
+/* Fix: шапка не должна сжимать и перекрывать кнопки на планшетной/узкой ширине */
+@media(max-width:760px){
+  .hdr-in{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .hdr-in .logo{order:1;min-width:0}
+  .hdr-in .authbar{order:2;margin-left:auto;min-width:0;max-width:calc(100% - 112px);flex-wrap:wrap;justify-content:flex-end}
+  .hdr-in .authbar .pill,.hdr-in .userchip{flex:0 0 auto;max-width:100%}
+  .hdr-in .theme-btn{order:3}
+  .hdr-in .hsearch{order:4;position:relative;left:auto;transform:none;flex:1 1 180px;width:auto;min-width:0;max-width:none;margin:0}
+  .hdr-in .catalog-nav{order:5;flex:0 0 auto;margin-left:auto}
+}
+
 </style>
 </head>
 <body>
@@ -668,7 +680,7 @@ const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
 const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-12-17-lectoria-design-integration-2-author-studio';
+const APP_VERSION = 'v2026-12-17-lectoria-design-integration-4-mobile-header-fix';
 
 async function checkVersion() {
   try {
