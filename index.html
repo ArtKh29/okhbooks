@@ -1244,7 +1244,7 @@ document.addEventListener('keydown', function (event) {
 });
 
 function updateNav() {
-  const map = { home: 'nav-home', book: 'nav-home', chapter: 'nav-home', admin: 'nav-admin', author: 'nav-author', studio: 'nav-studio', profile: 'nav-studio' };
+  const map = { home: 'nav-home', book: 'nav-home', chapter: 'nav-home', admin: 'nav-admin', author: 'nav-author', studio: 'nav-studio' };
   $$('.hnav .pill').forEach(p => p.classList.remove('on'));
   const id = map[route.page];
   const el = id ? document.getElementById(id) : null;
@@ -1303,7 +1303,7 @@ function renderAuthBar() {
   const av = isAdmin() ? '<span class="av-admin">' + avInner + '</span>' : avInner;
   // secfix-2 (A2/A4): пункт «Мои книги» в верхней панели — только администратору.
   const adminPill = isAdmin()
-    ? '<span class="pill" onclick="navigate(\'admin\')" id="nav-admin">Мои книги</span>'
+    ? '<span class="pill" onclick="navigate(\'admin\')" id="nav-admin">Администрирование</span>'
     : '';
   const authorPill = !isAdmin() && canEditManuscript()
     ? '<span class="pill" onclick="navigate(\'author\')" id="nav-author">Моя рукопись</span>'
@@ -2383,6 +2383,7 @@ const ouid = () => 'o' + Date.now().toString(36) + Math.random().toString(36).sl
 let studioTab = 'books';
 let studioBookId = null;
 let studioChapterId = null;
+let studioChapterBookId = null;
 
 function ownStudioBooks() {
   return (data.books || []).filter(b => b.ownerId === myId()).sort((a,b) => (a.sortOrder || 0) - (b.sortOrder || 0));
@@ -2437,12 +2438,13 @@ function studioStartChapter(id, bookId) {
     const c = getChapter(id);
     if (!c || !canEditOwnedBook(c.bookId)) { toast('Можно редактировать только главы своих книг','err'); return; }
     studioChapterId = id;
-    bookId = c.bookId;
-  } else studioChapterId = null;
-  const sel = $('#st-c-book');
-  if (sel && bookId) sel.value = bookId;
+    studioChapterBookId = c.bookId;
+  } else {
+    studioChapterId = null;
+    studioChapterBookId = canEditOwnedBook(bookId) ? bookId : (ownStudioBooks()[0]?.id || null);
+  }
+  studioTab = 'chapters';
   render();
-  if (bookId) { const next = $('#st-c-book'); if (next) next.value = bookId; }
 }
 async function studioSaveChapter() {
   if (!authed()) { toast('Нужно войти', 'err'); return; }
@@ -2499,7 +2501,7 @@ function renderStudio() {
       +'<div class="list studio-book-list">'+(mine.length?mine.map(x=>'<div class="item"><div class="studio-book-cover" style="background:'+coverOf(x)+'">'+(coverImg(x)?'<img src="'+esc(coverImg(x))+'" alt="">':'')+'</div><div class="studio-book-meta"><div class="t">'+esc(x.title)+'</div><div class="s">'+esc(x.genre||'без жанра')+' · '+chaptersOf(x.id).length+' глав · '+(x.status==='published'?'опубликована':'черновик')+'</div></div><div class="acts"><button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\''+x.id+'\'})">Открыть</button><button class="btn-ghost btn-sm" onclick="studioStartBook(\''+x.id+'\')">Правка</button></div></div>').join(''):'<div class="empty"><p>У тебя пока нет книг. Создай первую выше.</p></div>')+'</div>';
   } else if (studioTab === 'chapters') {
     const ch = studioChapterId ? getChapter(studioChapterId) : null;
-    const selectedBook = ch ? ch.bookId : (mine[0]?.id||'');
+    const selectedBook = ch ? ch.bookId : (canEditOwnedBook(studioChapterBookId) ? studioChapterBookId : (mine[0]?.id||''));
     body = mine.length ? '<div class="form-card"><h3>'+(ch?'Редактировать главу':'Новая глава')+'</h3><div class="row2"><div class="field"><label>Книга</label><select id="st-c-book">'+mine.map(b=>'<option value="'+b.id+'" '+(b.id===selectedBook?'selected':'')+'>'+esc(b.title)+'</option>').join('')+'</select></div><div class="field"><label>Номер главы</label><input id="st-c-num" type="number" min="1" value="'+(ch?.num||chaptersOf(selectedBook)[chaptersOf(selectedBook).length-1]?.num+1||1)+'"></div></div><div class="field"><label>Название главы</label><input id="st-c-title" value="'+esc(ch?.title||'')+'" placeholder="Название главы"></div><div class="field"><label>Текст</label><textarea id="st-c-content" style="min-height:260px" placeholder="Пиши текст главы">'+esc(ch?.content||'')+'</textarea><div class="studio-upload-row"><label class="btn-ghost btn-sm" style="cursor:pointer">＋ Вставить фото / аудио / видео<input type="file" accept="image/*,audio/*,video/*" style="display:none" onchange="studioInsertMedia(this)"></label><span class="fnote">Файл загрузится в твою папку и будет доступен по публичной ссылке.</span></div></div><div class="studio-actions"><button class="btn-primary" onclick="studioSaveChapter()">'+(ch?'Сохранить главу':'Добавить главу')+'</button>'+(ch?'<button class="btn-ghost" onclick="studioStartChapter(null,\''+selectedBook+'\')">Отмена</button>':'')+'</div></div><div class="list">'+mine.map(b=>{const rows=chaptersOf(b.id);return '<div class="ord-h">'+esc(b.title)+'</div>'+(rows.length?rows.map(c=>'<div class="item"><div style="min-width:0"><div class="t">Гл. '+c.num+' · '+esc(c.title)+'</div><div class="s">'+(c.content||'').length+' символов</div></div><div class="acts"><button class="btn-ghost btn-sm" onclick="navigate(\'chapter\',{chapterId:\''+c.id+'\'})">Читать</button><button class="btn-ghost btn-sm" onclick="studioStartChapter(\''+c.id+'\')">Правка</button></div></div>').join(''):'<p class="fnote">Глав пока нет.</p>');}).join('')+'</div>' : '<div class="empty"><p>Сначала создай книгу.</p></div>';
   } else {
     body = mine.length ? renderAdminOutline(mine) : '<div class="empty"><p>Сначала создай книгу, затем сможешь составить план и сюжет.</p></div>';
