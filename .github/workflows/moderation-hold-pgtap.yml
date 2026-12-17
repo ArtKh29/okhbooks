@@ -1,0 +1,53 @@
+name: Moderation hold pgTAP
+
+on:
+  push:
+    branches: [feature/design-integration]
+    paths:
+      - 'supabase/candidates/2026-12-17-books-moderation-hold.sql'
+      - 'supabase/tests/**'
+      - '.github/workflows/moderation-hold-pgtap.yml'
+      - '.github/test-db/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  moderation-hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build isolated PostgreSQL + pgTAP image
+        run: docker build -t lectest -f .github/test-db/Dockerfile .
+
+      - name: Start disposable test database
+        run: |
+          docker run -d --name lect-test-db \
+            -e POSTGRES_PASSWORD=test-only \
+            -e POSTGRES_DB=lectoria_test \
+            -p 54329:5432 lectest
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in {1..30}; do
+            if docker exec lect-test-db pg_isready -U postgres -d lectoria_test; then exit 0; fi
+            sleep 2
+          done
+          docker logs lect-test-db
+          exit 1
+
+      - name: Install isolated LECTORIA policy fixture
+        run: docker exec -i lect-test-db psql -v ON_ERROR_STOP=1 -U postgres -d lectoria_test < .github/test-db/lectoria_schema.sql
+
+      - name: Apply moderation-hold candidate to disposable database
+        run: docker exec -i lect-test-db psql -v ON_ERROR_STOP=1 -U postgres -d lectoria_test < supabase/candidates/2026-12-17-books-moderation-hold.sql
+
+      - name: Run 16 pgTAP assertions
+        run: docker exec -i lect-test-db psql -v ON_ERROR_STOP=1 -U postgres -d lectoria_test < supabase/tests/20261217_books_moderation_hold.test.sql
+
+      - name: Stop and remove disposable database
+        if: always()
+        run: docker rm -f lect-test-db || true
