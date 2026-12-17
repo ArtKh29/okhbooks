@@ -591,6 +591,7 @@ img,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){#app.home-enter .home-section,#app.home-enter .home-catalog{animation:none!important}}
 
 
+.catalog-page{padding-bottom:54px}.catalog-intro{padding:34px 0 18px}.catalog-intro h1{font:600 clamp(30px,5vw,46px)/1.12 var(--f-display);margin:8px 0}.catalog-intro p{max-width:620px;color:var(--muted);line-height:1.65}.catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.catalog-toolbar b{color:var(--ink)}.catalog-view{display:flex;gap:5px}.page-btn{min-width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);cursor:pointer}.page-btn.active{border-color:var(--accent);color:var(--ink);background:var(--panel2)}.catalog-list .grid{display:flex;flex-direction:column;gap:10px}.catalog-list .card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:14px;padding:10px}.catalog-list .cover{height:120px;min-height:120px}.catalog-pagination{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:24px 0}@media(max-width:560px){.catalog-intro{padding-top:22px}.catalog-list .card{grid-template-columns:76px minmax(0,1fr)}.catalog-list .cover{height:104px;min-height:104px}}
 /* LECTORIA design-3 integration · visual layer only */
 :root{--f-display:'Playfair Display',Georgia,serif}
 .logo{gap:10px}
@@ -628,7 +629,7 @@ img,video{max-width:100%}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Поиск книг" autocomplete="off" oninput="filterBooks()">
     </div>
-    <button class="pill catalog-nav" type="button" onclick="navigate('home');setTimeout(homeScrollCatalog,80)">Каталог</button>
+    <button class="pill catalog-nav" type="button" onclick="navigate('catalog')">Каталог</button>
     <div id="authbar" class="authbar"></div>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">☀</button>
   </div>
@@ -1118,7 +1119,7 @@ async function loadProfile() {
 // ---------- роутер ----------
 // URL-схема: #/book/<id>, #/chapter/<id>?jumpTo=42, #/marks?status=reading.
 // Сегменты кодируются отдельно; неизвестные маршруты безопасно возвращаются домой.
-const ROUTE_PAGES = new Set(['home', 'book', 'chapter', 'demo', 'login', 'profile', 'settings', 'marks', 'friends', 'admin', 'author']);
+const ROUTE_PAGES = new Set(['home', 'catalog', 'book', 'chapter', 'demo', 'login', 'profile', 'settings', 'marks', 'friends', 'admin', 'author']);
 function parseRouteHash(hash) {
   try {
     const raw = String(hash || '').replace(/^#/, '');
@@ -1246,6 +1247,7 @@ function render() {
   stopAllAudio();
   switch (route.page) {
     case 'home': app.innerHTML = renderHome(); break;
+    case 'catalog': app.innerHTML = renderCatalog(); break;
     case 'book': app.innerHTML = renderBook(); break;
     case 'chapter': app.innerHTML = renderChapter(); break;
     case 'demo': app.innerHTML = renderDemo(); break;
@@ -1342,6 +1344,9 @@ let searchQuery = '';
 let genreFilter = '';
 let statusFilter = '';
 let sortBy = 'new';
+let catalogView = 'grid';
+let catalogPage = 1;
+const CATALOG_PAGE_SIZE = 12;
 
 function myMark(bookId) {
   if (!authed()) return null;
@@ -1364,13 +1369,17 @@ function visibleBooks() {
       const rx = MARK_RANK[myMark(x.id)]; const ry = MARK_RANK[myMark(y.id)];
       return (rx === undefined ? 9 : rx) - (ry === undefined ? 9 : ry) || new Date(y.createdAt || 0) - new Date(x.createdAt || 0);
     }
+    if (sortBy === 'rating') { const rx = ratingOf(x.id); const ry = ratingOf(y.id); return (ry ? ry.avg : -1) - (rx ? rx.avg : -1) || new Date(y.createdAt || 0) - new Date(x.createdAt || 0); }
     return new Date(y.createdAt || 0) - new Date(x.createdAt || 0);
   });
   return list;
 }
 
-function setStatus(s) { statusFilter = s; render(); }
-function setSort(v) { sortBy = v; render(); }
+function setStatus(s) { statusFilter = s; catalogPage = 1; render(); }
+function setSort(v) { sortBy = v; catalogPage = 1; render(); }
+function setCatalogView(v) { if (!['grid','list'].includes(v)) return; catalogView = v; render(); }
+function setCatalogPage(v) { const total = Math.max(1, Math.ceil(visibleBooks().length / CATALOG_PAGE_SIZE)); catalogPage = Math.max(1, Math.min(total, Number(v) || 1)); render(); }
+function resetCatalogFilters() { searchQuery = ''; genreFilter = ''; statusFilter = ''; sortBy = 'new'; catalogPage = 1; const q = document.getElementById('search'); if (q) q.value = ''; render(); }
 
 // жанры считаем по опубликованным книгам; если жанр один — фильтр не нужен
 function genreBar() {
@@ -1395,6 +1404,7 @@ function filterBooks() {
   const el = document.getElementById('search');
   searchQuery = el ? el.value : '';
   if (route.page !== 'home') { navigate('home'); return; }
+  if (route.page === 'catalog') { catalogPage = 1; render(); return; }
   const grid = document.getElementById('booksGrid');
   if (!grid) return;
   const books = visibleBooks();
@@ -1670,6 +1680,14 @@ function renderBooks(books) {
       + (authed() ? 'Опубликовать книгу' : 'Войти') + '</button></p></div>';
   }
   return '<div class="grid">' + books.map(bookCard).join('') + '</div>';
+}
+
+function renderCatalog() {
+  const all = visibleBooks(), totalPages = Math.max(1, Math.ceil(all.length / CATALOG_PAGE_SIZE));
+  catalogPage = Math.max(1, Math.min(catalogPage, totalPages));
+  const shown = all.slice((catalogPage - 1) * CATALOG_PAGE_SIZE, catalogPage * CATALOG_PAGE_SIZE);
+  const pagination = totalPages > 1 ? '<nav class="catalog-pagination" aria-label="Страницы каталога"><button class="btn-ghost btn-sm" ' + (catalogPage === 1 ? 'disabled' : '') + ' onclick="setCatalogPage(' + (catalogPage - 1) + ')">Назад</button>' + Array.from({length:totalPages},(_,i)=>i+1).map(p=>'<button class="page-btn' + (p===catalogPage?' active':'') + '" onclick="setCatalogPage(' + p + ')">' + p + '</button>').join('') + '<button class="btn-ghost btn-sm" ' + (catalogPage===totalPages?'disabled':'') + ' onclick="setCatalogPage(' + (catalogPage+1) + ')">Далее</button></nav>' : '';
+  return '<div class="wrap catalog-page"><div class="breadcrumbs"><a onclick="navigate(\'home\')">Главная</a><span>/</span><span>Каталог</span></div><section class="catalog-intro"><div class="home-eyebrow">LECTORIA · БИБЛИОТЕКА</div><h1>Найди свою историю</h1><p>Все опубликованные книги в одном месте. Выбирай по жанру, рейтингу или настроению.</p></section><div class="catalog-toolbar"><div><b>' + all.length + '</b> ' + pluralRu(all.length,'книга','книги','книг') + '</div><div class="catalog-view"><button class="page-btn' + (catalogView==='grid'?' active':'') + '" onclick="setCatalogView(\'grid\')" aria-label="Плитка">▦</button><button class="page-btn' + (catalogView==='list'?' active':'') + '" onclick="setCatalogView(\'list\')" aria-label="Список">☷</button></div></div>' + (pubBooks().length ? libTools() + genreBar() : '') + '<div id="catalogBooks" class="' + (catalogView==='list'?'catalog-list':'') + '">' + renderBooks(shown) + '</div>' + (all.length ? pagination : '<div class="empty"><h3>Ничего не найдено</h3><p>Измени запрос или сбрось фильтры.</p><button class="btn-ghost" onclick="resetCatalogFilters()">Сбросить фильтры</button></div>') + '</div>';
 }
 
 function renderBook() {
@@ -3483,7 +3501,7 @@ function libTools() {
     + (authed() ? chips.map(c => '<button class="chipfilter' + (statusFilter === c[0] ? ' on' : '') + '" onclick="setStatus(\'' + c[0] + '\')">' + c[1] + '</button>').join('') : '')
     + '<span style="flex:1"></span>'
     + '<select class="lsel" onchange="setSort(this.value)">'
-    + opts.map(o => '<option value="' + o[0] + '"' + (sortBy === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('')
+    + opts.concat([['rating','По рейтингу']]).map(o => '<option value="' + o[0] + '"' + (sortBy === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('')
     + '</select></div>';
 }
 
