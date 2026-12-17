@@ -120,8 +120,8 @@ select results_eq(
 
 -- An author must not be able to set the moderation flag themselves.
 select throws_ok(
-  $update public.books set moderation_hold = true
-    where id = '20000000-0000-4000-8000-000000000002'$,
+  $$update public.books set moderation_hold = true
+    where id = '20000000-0000-4000-8000-000000000002'$$
   '42501',
   null,
   'Author A cannot place a moderation hold on own book'
