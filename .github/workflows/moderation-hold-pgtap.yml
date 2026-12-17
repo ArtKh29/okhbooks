@@ -80,7 +80,7 @@ jobs:
           parser.feed(Path("index.html").read_text(encoding="utf-8"))
           if not parser.parts:
               raise SystemExit("No inline JavaScript found")
-          Path("/tmp/lectoria-inline.js").write_text("\\n".join(parser.parts), encoding="utf-8")
+          Path("/tmp/lectoria-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
           print(f"Extracted {len(parser.parts)} inline script(s)")
           PY
           node --check /tmp/lectoria-inline.js
