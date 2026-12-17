@@ -2510,7 +2510,8 @@ async function studioUploadCover(input) {
   const file=input.files&&input.files[0]; input.value=''; if(!file)return;
   const url=await uploadFile(file); if(url){const el=$('#st-b-cover');if(el)el.value=url;toast('Обложка загружена');}
 }
-\n// ---------- кабинет владельца рукописи (secfix-3-author) ----------
+
+// ---------- кабинет владельца рукописи (secfix-3-author) ----------
 let authorTab = 'book';
 let authorChapterId = null;
 let authorChapterDraft = null;
