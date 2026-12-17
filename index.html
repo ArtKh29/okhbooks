@@ -1421,8 +1421,9 @@ function setGenre(g) {
 function filterBooks() {
   const el = document.getElementById('search');
   searchQuery = el ? el.value : '';
-  if (route.page !== 'home') { navigate('home'); return; }
+  // Каталог обрабатывает поиск на своей странице: не отправляем пользователя домой.
   if (route.page === 'catalog') { catalogPage = 1; render(); return; }
+  if (route.page !== 'home') { navigate('home'); return; }
   const grid = document.getElementById('booksGrid');
   if (!grid) return;
   const books = visibleBooks();
