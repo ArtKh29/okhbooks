@@ -1,0 +1,82 @@
+name: Frontend static checks
+
+on:
+  push:
+    branches: [feature/design-integration]
+    paths:
+      - "index.html"
+      - ".github/workflows/frontend-static-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Extract inline JavaScript and check syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_script = False
+                  self.parts = []
+                  self.current = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      self.in_script = "src" not in attrs
+                      self.current = []
+
+              def handle_data(self, data):
+                  if self.in_script:
+                      self.current.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.in_script:
+                      self.parts.append("".join(self.current))
+                      self.in_script = False
+
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          if not parser.parts:
+              raise SystemExit("No inline JavaScript found")
+          Path("/tmp/lectoria-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
+          print(f"Extracted {len(parser.parts)} inline script(s)")
+          PY
+          node --check /tmp/lectoria-inline.js
+      - name: Check critical route and ownership guards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s = Path("index.html").read_text(encoding="utf-8")
+          checks = {
+              "catalog search handled before home fallback":
+                  s.index("if (route.page === 'catalog') { catalogPage = 1; render(); return; }", s.index("function filterBooks()"))
+                  < s.index("if (route.page !== 'home') { navigate('home'); return; }", s.index("function filterBooks()")),
+              "admin route has render-time guard":
+                  "if (!isAdmin()) { route = { page: 'home' }; app.innerHTML = renderHome(); }" in s,
+              "Studio book update scoped by owner":
+                  ".eq('id', studioBookId).eq('owner_id', myId())" in s,
+              "new Studio books default to draft":
+                  "owner_id:myId(),status:'draft'" in s,
+              "outline save checks owned book":
+                  "route.page === 'studio' && !canEditOwnedBook(outlineBookId)" in s,
+              "no eval or Function constructor":
+                  "eval(" not in s and "new Function(" not in s,
+          }
+          for label, ok in checks.items():
+              print(("PASS" if ok else "FAIL") + " - " + label)
+          if not all(checks.values()):
+              raise SystemExit(1)
+          PY
