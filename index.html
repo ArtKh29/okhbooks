@@ -20,6 +20,10 @@
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/exo-2@latest/latin-700-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/merriweather@latest/cyrillic-400-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/merriweather@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/cyrillic-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/cyrillic-600-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-600-normal.css" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -586,6 +590,25 @@ img,video{max-width:100%}
 @keyframes homeFadeIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#app.home-enter .home-section,#app.home-enter .home-catalog{animation:none!important}}
 
+
+/* LECTORIA design-3 integration · visual layer only */
+:root{--f-display:'Playfair Display',Georgia,serif}
+.logo{gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:4px;font-family:var(--f-display);font-size:18px;font-weight:700}
+.logo-word{display:inline-flex;align-items:baseline;font-family:var(--f-display);font-size:21px;font-style:italic;font-weight:600;letter-spacing:-.045em}
+.logo-word i{color:#d85b62;font-style:italic}
+.logo-word>span{color:var(--ink)}
+.home-hero h1,.section-head h2,.home-section-head h2,.book-info h1,.reader h1,.admin-head h2{font-family:var(--f-display);font-weight:600;letter-spacing:-.025em}
+.home-hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.04}
+.cover:before{content:'';position:absolute;z-index:3;inset:-30% auto -30% -75%;width:45%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:left .65s var(--ease);pointer-events:none}
+.card:hover .cover:before{left:135%}
+.catalog-nav{flex:0 0 auto}
+.loading-skeleton{height:20px;width:min(220px,70%);border-radius:8px;background:linear-gradient(90deg,var(--panel) 25%,var(--panel2) 45%,var(--panel) 65%);background-size:220% 100%;animation:lectoriaShimmer 1.25s linear infinite}
+@keyframes lectoriaShimmer{to{background-position:-220% 0}}
+@media(max-width:760px){.catalog-nav{height:34px;padding:0 11px;font-size:12px}.logo-word{font-size:18px}.hdr-in{gap:8px}}
+@media(max-width:560px){.catalog-nav{padding:0 9px}.logo-word{font-size:16px}.logo-mark{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.cover:before,.loading-skeleton{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -599,12 +622,13 @@ img,video{max-width:100%}
   <div class="hdr-in">
     <div class="logo" onclick="navigate('home')">
       <span class="logo-mark">L</span>
-      <span class="full">LECTORIA</span>
+      <span class="logo-word"><i>Le</i><span>ctoria</span></span>
     </div>
     <div class="hsearch">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Поиск книг" autocomplete="off" oninput="filterBooks()">
     </div>
+    <button class="pill catalog-nav" type="button" onclick="navigate('home');setTimeout(homeScrollCatalog,80)">Каталог</button>
     <div id="authbar" class="authbar"></div>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">☀</button>
   </div>
@@ -629,7 +653,7 @@ const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
 const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-11-29-lectoria-secfix-3.2.8-book-page-polish-r1';
+const APP_VERSION = 'v2026-12-17-lectoria-design-integration-1';
 
 async function checkVersion() {
   try {
@@ -1215,7 +1239,7 @@ function updateNav() {
 function render() {
   const app = $('#app');
   if (loading) {
-    app.innerHTML = '<div class="wrap"><div class="empty"><h3>Загружаю…</h3></div></div>';
+    app.innerHTML = '<div class="wrap"><div class="empty"><div class="loading-skeleton" role="status" aria-label="Загрузка"></div></div></div>';
     renderAuthBar();
     return;
   }
@@ -1392,7 +1416,7 @@ function homeHeroArt() {
 function homeGuestHero() {
   return '<section class="home-hero"><div class="home-hero-copy">'
     + '<div class="home-eyebrow">LECTORIA · библиотека историй</div>'
-    + '<h1>Библиотека, где у каждой главы есть голос</h1>'
+    + '<h1>Книги, которые звучат</h1>'
     + '<p>Читай истории, возвращайся к любимым главам и открывай книги, в которых текст встречается с музыкой, фотографиями и видео.</p>'
     + '<div class="home-hero-actions"><button class="btn-primary" onclick="homeScrollCatalog()">Открыть библиотеку</button>'
     + '<button class="btn-ghost" onclick="navigate(\'login\')">Войти или зарегистрироваться</button></div>'
