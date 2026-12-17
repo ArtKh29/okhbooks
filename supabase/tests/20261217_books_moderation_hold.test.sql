@@ -119,13 +119,11 @@ select results_eq(
 );
 
 -- An author must not be able to set the moderation flag themselves.
-select results_eq(
-  $$with changed as (
-      update public.books set moderation_hold = true
-      where id = '20000000-0000-4000-8000-000000000002'
-      returning id
-    ) select count(*)::bigint from changed$$,
-  $$values (0::bigint)$$,
+select throws_ok(
+  $update public.books set moderation_hold = true
+    where id = '20000000-0000-4000-8000-000000000002'$,
+  '42501',
+  null,
   'Author A cannot place a moderation hold on own book'
 );
 
