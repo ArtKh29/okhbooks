@@ -15,7 +15,9 @@
 --   * Does not alter chapters or book_outline policies.
 --   * Existing owners retain SELECT access to their own drafts and book_outline.
 --   * Existing published-book visibility policy is retained.
---   * Does not decide hard-delete vs archive.
+--   * Does not decide hard-delete vs archive; the existing owner DELETE policy
+--     is deliberately unchanged. A held owner may still be able to delete their
+--     own book under that pre-existing policy; see the limitation below.
 --
 -- Prerequisites verified read-only against the current project:
 --   public.books.owner_id uuid NOT NULL
@@ -150,12 +152,19 @@ commit;
 --       not readable or editable.
 --    C. Author A: can set own unheld book status to 'published'.
 --    D. Admin: can read another author's draft and set moderation_hold=true.
---    E. Author A: after hold is enabled, UPDATE of the book returns no row /
---       is rejected; cannot clear moderation_hold or set status='published'.
+--    E. Author A: cannot set moderation_hold=true on an unheld row; after the
+--       admin enables a hold, UPDATE of the book returns no row / is rejected;
+--       cannot clear moderation_hold or set status='published'.
 --    F. Admin: can still edit the held book and clear moderation_hold.
 --    G. Existing unpublished ordinary-user book and its book_outline remain
 --       owned by the same owner and accessible to that owner.
 --    H. Chapters and book_outline owner policies remain unchanged.
+--
+-- LIMITATION KEPT EXPLICITLY:
+--   The existing books delete-own policy is not changed. Until the product
+--   decision on hard delete vs archive is made, an owner may still delete their
+--   own held book if that existing policy permits it. This candidate only locks
+--   UPDATE; it does not claim to make a moderation hold undeletable.
 --
 -- SQL Editor tests alone are insufficient: its auth.uid() is normally NULL.
 -- Test via PostgREST with the corresponding user's access token.
