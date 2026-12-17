@@ -1,0 +1,105 @@
+name: Moderation hold pgTAP
+
+on:
+  push:
+    branches: [feature/design-integration]
+    paths:
+      - 'supabase/candidates/2026-12-17-books-moderation-hold.sql'
+      - 'supabase/tests/**'
+      - '.github/workflows/moderation-hold-pgtap.yml'
+      - '.github/test-db/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  moderation-hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build isolated PostgreSQL + pgTAP image
+        run: docker build -t lectest -f .github/test-db/Dockerfile .
+
+      - name: Start disposable test database
+        run: |
+          docker run -d --name lect-test-db \
+            -e POSTGRES_PASSWORD=test-only \
+            -e POSTGRES_DB=lectoria_test \
+            -p 54329:5432 lectest
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in {1..30}; do
+            if docker exec lect-test-db pg_isready -U postgres -d lectoria_test; then exit 0; fi
+            sleep 2
+          done
+          docker logs lect-test-db
+          exit 1
+
+      - name: Install isolated LECTORIA policy fixture
+        run: docker exec -i lect-test-db psql -v ON_ERROR_STOP=1 -U postgres -d lectoria_test < .github/test-db/lectoria_schema.sql
+
+      - name: Apply moderation-hold candidate to disposable database
+        run: docker exec -i lect-test-db psql -v ON_ERROR_STOP=1 -U postgres -d lectoria_test < supabase/candidates/2026-12-17-books-moderation-hold.sql
+
+      - name: Run 16 pgTAP assertions
+        run: docker exec -i lect-test-db psql -v ON_ERROR_STOP=1 -U postgres -d lectoria_test < supabase/tests/20261217_books_moderation_hold.test.sql
+
+      - name: Stop and remove disposable database
+        if: always()
+        run: docker rm -f lect-test-db || true
+
+      - name: Check frontend JavaScript syntax and critical guards
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      self.active = "src" not in dict(attrs)
+                      self.current = []
+              def handle_data(self, data):
+                  if self.active:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.active:
+                      self.parts.append("".join(self.current))
+                      self.active = False
+
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          if not parser.parts:
+              raise SystemExit("No inline JavaScript found")
+          Path("/tmp/lectoria-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
+          print(f"Extracted {len(parser.parts)} inline script(s)")
+          PY
+          node --check /tmp/lectoria-inline.js
+          python3 - <<'PY'
+          from pathlib import Path
+          s = Path("index.html").read_text(encoding="utf-8")
+          start = s.index("function filterBooks()")
+          catalog = s.index("if (route.page === 'catalog') { catalogPage = 1; render(); return; }", start)
+          fallback = s.index("if (route.page !== 'home') { navigate('home'); return; }", start)
+          checks = {
+              "catalog search stays on catalog": catalog < fallback,
+              "admin route has render-time guard": "if (!isAdmin()) { route = { page: 'home' }; app.innerHTML = renderHome(); }" in s,
+              "Studio book update is owner-scoped": ".eq('id', studioBookId).eq('owner_id', myId())" in s,
+              "new Studio books are drafts": "owner_id:myId(),status:'draft'" in s,
+              "outline save checks book ownership": "route.page === 'studio' && !canEditOwnedBook(outlineBookId)" in s,
+              "no eval or Function constructor": "eval(" not in s and "new Function(" not in s,
+          }
+          for label, ok in checks.items():
+              print(("PASS" if ok else "FAIL") + " - " + label)
+          if not all(checks.values()):
+              raise SystemExit(1)
+          PY

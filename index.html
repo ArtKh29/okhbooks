@@ -20,6 +20,10 @@
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/exo-2@latest/latin-700-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/merriweather@latest/cyrillic-400-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/merriweather@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/cyrillic-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/cyrillic-600-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-600-normal.css" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -586,6 +590,40 @@ img,video{max-width:100%}
 @keyframes homeFadeIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#app.home-enter .home-section,#app.home-enter .home-catalog{animation:none!important}}
 
+
+.catalog-page{padding-bottom:54px}.catalog-intro{padding:34px 0 18px}.catalog-intro h1{font:600 clamp(30px,5vw,46px)/1.12 var(--f-display);margin:8px 0}.catalog-intro p{max-width:620px;color:var(--muted);line-height:1.65}.catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.catalog-toolbar b{color:var(--ink)}.catalog-view{display:flex;gap:5px}.page-btn{min-width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);cursor:pointer}.page-btn.active{border-color:var(--accent);color:var(--ink);background:var(--panel2)}.catalog-list .grid{display:flex;flex-direction:column;gap:10px}.catalog-list .card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:14px;padding:10px}.catalog-list .cover{height:120px;min-height:120px}.catalog-pagination{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:24px 0}@media(max-width:560px){.catalog-intro{padding-top:22px}.catalog-list .card{grid-template-columns:76px minmax(0,1fr)}.catalog-list .cover{height:104px;min-height:104px}}
+/* LECTORIA reading surfaces · second visual pass */
+.book-head{gap:clamp(18px,3vw,34px);padding:14px 0 30px}
+.book-cover{box-shadow:0 18px 42px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.09)}
+.book-info h1,.reader h1,.profile-card h2{font-family:var(--f-display);letter-spacing:-.025em}
+.book-info .desc{font-size:15px;line-height:1.78;max-width:66ch}
+.book-info .genre{backdrop-filter:blur(8px)}
+.reader{padding-top:32px}
+.reader h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.16}
+.reader .sub{margin:8px 0 30px}
+.reader-content{font-size:clamp(17px,1.35vw,19px);line-height:1.92;letter-spacing:.006em}
+.reader-content p{margin-bottom:1.35em}
+.profile-card{border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.10)}
+@media(max-width:560px){.hdr-in .catalog-nav{order:5;flex:0 0 auto;margin-left:auto}.hdr-in .hsearch{order:4}.book-head{gap:18px}.book-cover{width:min(42vw,150px)}.book-info{min-width:0}.reader{padding:18px 0 54px}.reader-content{font-size:17px;line-height:1.82}.profile-card{padding:15px}}
+.studio-page{padding-bottom:64px}.studio-shell{padding-top:30px;max-width:980px;margin:0 auto}.studio-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.studio-heading h1{font:600 clamp(30px,4vw,42px)/1.12 var(--f-display);margin:7px 0}.studio-heading p{color:var(--muted);margin:0}.studio-count{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;height:74px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.studio-count b{font:600 24px var(--f-display);color:var(--ink)}.studio-count span{font-size:11px;color:var(--muted)}.studio-cover-row{display:flex;gap:10px;align-items:center}.studio-cover-row input{flex:1;min-width:0}.studio-actions,.studio-upload-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.studio-book-list{margin-top:22px}.studio-book-list .item{align-items:center}.studio-book-cover{width:46px;height:64px;flex:none;border-radius:7px;overflow:hidden;background:var(--cover);position:relative}.studio-book-cover img{width:100%;height:100%;object-fit:cover}.studio-book-meta{min-width:0;flex:1}.studio-upload-row{margin-top:9px}.studio-page .tabs{margin-bottom:18px}@media(max-width:560px){.studio-shell{padding-top:18px}.studio-heading{align-items:flex-start}.studio-count{min-width:60px;height:60px}.studio-cover-row{align-items:stretch}.studio-book-list .item{flex-wrap:wrap}.studio-book-list .acts{width:100%;justify-content:flex-end}}
+/* LECTORIA design-3 integration · visual layer only */
+:root{--f-display:'Playfair Display',Georgia,serif}
+.logo{gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:4px;font-family:var(--f-display);font-size:18px;font-weight:700}
+.logo-word{display:inline-flex;align-items:baseline;font-family:var(--f-display);font-size:21px;font-style:italic;font-weight:600;letter-spacing:-.045em}
+.logo-word i{color:#d85b62;font-style:italic}
+.logo-word>span{color:var(--ink)}
+.home-hero h1,.section-head h2,.home-section-head h2,.book-info h1,.reader h1,.admin-head h2{font-family:var(--f-display);font-weight:600;letter-spacing:-.025em}
+.home-hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.04}
+.cover:before{content:'';position:absolute;z-index:3;inset:-30% auto -30% -75%;width:45%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:left .65s var(--ease);pointer-events:none}
+.card:hover .cover:before{left:135%}
+.catalog-nav{flex:0 0 auto}
+.loading-skeleton{height:20px;width:min(220px,70%);border-radius:8px;background:linear-gradient(90deg,var(--panel) 25%,var(--panel2) 45%,var(--panel) 65%);background-size:220% 100%;animation:lectoriaShimmer 1.25s linear infinite}
+@keyframes lectoriaShimmer{to{background-position:-220% 0}}
+@media(max-width:760px){.catalog-nav{height:34px;padding:0 11px;font-size:12px}.logo-word{font-size:18px}.hdr-in{gap:8px}}
+@media(max-width:560px){.catalog-nav{padding:0 9px}.logo-word{font-size:16px}.logo-mark{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.cover:before,.loading-skeleton{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -599,12 +637,13 @@ img,video{max-width:100%}
   <div class="hdr-in">
     <div class="logo" onclick="navigate('home')">
       <span class="logo-mark">L</span>
-      <span class="full">LECTORIA</span>
+      <span class="logo-word"><i>Le</i><span>ctoria</span></span>
     </div>
     <div class="hsearch">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Поиск книг" autocomplete="off" oninput="filterBooks()">
     </div>
+    <button class="pill catalog-nav" type="button" onclick="navigate('catalog')">Каталог</button>
     <div id="authbar" class="authbar"></div>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">☀</button>
   </div>
@@ -629,7 +668,7 @@ const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
 const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-11-29-lectoria-secfix-3.2.8-book-page-polish-r1';
+const APP_VERSION = 'v2026-12-17-lectoria-design-integration-2-author-studio';
 
 async function checkVersion() {
   try {
@@ -1094,7 +1133,7 @@ async function loadProfile() {
 // ---------- роутер ----------
 // URL-схема: #/book/<id>, #/chapter/<id>?jumpTo=42, #/marks?status=reading.
 // Сегменты кодируются отдельно; неизвестные маршруты безопасно возвращаются домой.
-const ROUTE_PAGES = new Set(['home', 'book', 'chapter', 'demo', 'login', 'profile', 'settings', 'marks', 'friends', 'admin', 'author']);
+const ROUTE_PAGES = new Set(['home', 'catalog', 'book', 'chapter', 'demo', 'login', 'profile', 'settings', 'marks', 'friends', 'studio', 'admin', 'author']);
 function parseRouteHash(hash) {
   try {
     const raw = String(hash || '').replace(/^#/, '');
@@ -1160,6 +1199,7 @@ function navigate(page, params = {}, options = {}) {
     if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true);
     return;
   }
+  if (page === 'studio' && !authed()) { toast('Войди, чтобы открыть Студию', 'err'); if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true); return; }
   if (page === 'author' && !canEditManuscript()) {
     toast('Кабинет рукописи недоступен', 'err');
     if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true);
@@ -1204,7 +1244,7 @@ document.addEventListener('keydown', function (event) {
 });
 
 function updateNav() {
-  const map = { home: 'nav-home', book: 'nav-home', chapter: 'nav-home', admin: 'nav-admin', author: 'nav-author', profile: 'nav-admin' };
+  const map = { home: 'nav-home', book: 'nav-home', chapter: 'nav-home', admin: 'nav-admin', author: 'nav-author', studio: 'nav-studio' };
   $$('.hnav .pill').forEach(p => p.classList.remove('on'));
   const id = map[route.page];
   const el = id ? document.getElementById(id) : null;
@@ -1215,13 +1255,14 @@ function updateNav() {
 function render() {
   const app = $('#app');
   if (loading) {
-    app.innerHTML = '<div class="wrap"><div class="empty"><h3>Загружаю…</h3></div></div>';
+    app.innerHTML = '<div class="wrap"><div class="empty"><div class="loading-skeleton" role="status" aria-label="Загрузка"></div></div></div>';
     renderAuthBar();
     return;
   }
   stopAllAudio();
   switch (route.page) {
     case 'home': app.innerHTML = renderHome(); break;
+    case 'catalog': app.innerHTML = renderCatalog(); break;
     case 'book': app.innerHTML = renderBook(); break;
     case 'chapter': app.innerHTML = renderChapter(); break;
     case 'demo': app.innerHTML = renderDemo(); break;
@@ -1230,6 +1271,7 @@ function render() {
     case 'settings': app.innerHTML = renderSettings(); break;
     case 'marks': app.innerHTML = renderMarks(); break;
     case 'friends': app.innerHTML = renderFriends(); break;
+    case 'studio': app.innerHTML = authed() ? renderStudio() : renderLogin(); break;
     case 'admin':
       // secfix-2: defense in depth — даже если гейт в navigate() обойдут,
       // панель «Мои книги» не отрисуется не-администратору.
@@ -1261,12 +1303,13 @@ function renderAuthBar() {
   const av = isAdmin() ? '<span class="av-admin">' + avInner + '</span>' : avInner;
   // secfix-2 (A2/A4): пункт «Мои книги» в верхней панели — только администратору.
   const adminPill = isAdmin()
-    ? '<span class="pill" onclick="navigate(\'admin\')" id="nav-admin">Мои книги</span>'
+    ? '<span class="pill" onclick="navigate(\'admin\')" id="nav-admin">Администрирование</span>'
     : '';
   const authorPill = !isAdmin() && canEditManuscript()
     ? '<span class="pill" onclick="navigate(\'author\')" id="nav-author">Моя рукопись</span>'
     : '';
-  box.innerHTML = authorPill + adminPill
+  const studioPill = '<span class="pill" onclick="navigate(\'studio\')" id="nav-studio">Студия</span>';
+  box.innerHTML = studioPill + authorPill + adminPill
     + '<span class="userchip" onclick="toggleUserMenu(event)">' + av + '<span>' + esc(name) + '</span></span>';
 }
 
@@ -1284,7 +1327,8 @@ function toggleUserMenu(e) {
   m.style.top = (r.bottom + 8) + 'px';
   m.innerHTML = '<div class="um-head"><b>' + esc(name) + '</b><small>' + esc(email) + '</small></div>'
     + '<button onclick="closeUserMenu();navigate(\'profile\')">Профиль</button>'
-    + (isAdmin() ? '<button onclick="closeUserMenu();navigate(\'admin\')">Мои книги</button>' : '')
+    + '<button onclick="closeUserMenu();navigate(\'studio\')">Студия автора</button>'
+    + (isAdmin() ? '<button onclick="closeUserMenu();navigate(\'admin\')">Администрирование</button>' : '')
     + (!isAdmin() && canEditManuscript() ? '<button onclick="closeUserMenu();navigate(\'author\')">Моя рукопись</button>' : '')
     + '<button onclick="closeUserMenu();navigate(\'marks\',{status:\'reading\'})">Закладки</button>'
     + '<button onclick="closeUserMenu();navigate(\'friends\')">Друзья</button>'
@@ -1318,6 +1362,9 @@ let searchQuery = '';
 let genreFilter = '';
 let statusFilter = '';
 let sortBy = 'new';
+let catalogView = 'grid';
+let catalogPage = 1;
+const CATALOG_PAGE_SIZE = 12;
 
 function myMark(bookId) {
   if (!authed()) return null;
@@ -1340,13 +1387,17 @@ function visibleBooks() {
       const rx = MARK_RANK[myMark(x.id)]; const ry = MARK_RANK[myMark(y.id)];
       return (rx === undefined ? 9 : rx) - (ry === undefined ? 9 : ry) || new Date(y.createdAt || 0) - new Date(x.createdAt || 0);
     }
+    if (sortBy === 'rating') { const rx = ratingOf(x.id); const ry = ratingOf(y.id); return (ry ? ry.avg : -1) - (rx ? rx.avg : -1) || new Date(y.createdAt || 0) - new Date(x.createdAt || 0); }
     return new Date(y.createdAt || 0) - new Date(x.createdAt || 0);
   });
   return list;
 }
 
-function setStatus(s) { statusFilter = s; render(); }
-function setSort(v) { sortBy = v; render(); }
+function setStatus(s) { statusFilter = s; catalogPage = 1; render(); }
+function setSort(v) { sortBy = v; catalogPage = 1; render(); }
+function setCatalogView(v) { if (!['grid','list'].includes(v)) return; catalogView = v; render(); }
+function setCatalogPage(v) { const total = Math.max(1, Math.ceil(visibleBooks().length / CATALOG_PAGE_SIZE)); catalogPage = Math.max(1, Math.min(total, Number(v) || 1)); render(); }
+function resetCatalogFilters() { searchQuery = ''; genreFilter = ''; statusFilter = ''; sortBy = 'new'; catalogPage = 1; const q = document.getElementById('search'); if (q) q.value = ''; render(); }
 
 // жанры считаем по опубликованным книгам; если жанр один — фильтр не нужен
 function genreBar() {
@@ -1370,6 +1421,8 @@ function setGenre(g) {
 function filterBooks() {
   const el = document.getElementById('search');
   searchQuery = el ? el.value : '';
+  // Каталог обрабатывает поиск на своей странице: не отправляем пользователя домой.
+  if (route.page === 'catalog') { catalogPage = 1; render(); return; }
   if (route.page !== 'home') { navigate('home'); return; }
   const grid = document.getElementById('booksGrid');
   if (!grid) return;
@@ -1392,7 +1445,7 @@ function homeHeroArt() {
 function homeGuestHero() {
   return '<section class="home-hero"><div class="home-hero-copy">'
     + '<div class="home-eyebrow">LECTORIA · библиотека историй</div>'
-    + '<h1>Библиотека, где у каждой главы есть голос</h1>'
+    + '<h1>Книги, которые звучат</h1>'
     + '<p>Читай истории, возвращайся к любимым главам и открывай книги, в которых текст встречается с музыкой, фотографиями и видео.</p>'
     + '<div class="home-hero-actions"><button class="btn-primary" onclick="homeScrollCatalog()">Открыть библиотеку</button>'
     + '<button class="btn-ghost" onclick="navigate(\'login\')">Войти или зарегистрироваться</button></div>'
@@ -1646,6 +1699,14 @@ function renderBooks(books) {
       + (authed() ? 'Опубликовать книгу' : 'Войти') + '</button></p></div>';
   }
   return '<div class="grid">' + books.map(bookCard).join('') + '</div>';
+}
+
+function renderCatalog() {
+  const all = visibleBooks(), totalPages = Math.max(1, Math.ceil(all.length / CATALOG_PAGE_SIZE));
+  catalogPage = Math.max(1, Math.min(catalogPage, totalPages));
+  const shown = all.slice((catalogPage - 1) * CATALOG_PAGE_SIZE, catalogPage * CATALOG_PAGE_SIZE);
+  const pagination = totalPages > 1 ? '<nav class="catalog-pagination" aria-label="Страницы каталога"><button class="btn-ghost btn-sm" ' + (catalogPage === 1 ? 'disabled' : '') + ' onclick="setCatalogPage(' + (catalogPage - 1) + ')">Назад</button>' + Array.from({length:totalPages},(_,i)=>i+1).map(p=>'<button class="page-btn' + (p===catalogPage?' active':'') + '" onclick="setCatalogPage(' + p + ')">' + p + '</button>').join('') + '<button class="btn-ghost btn-sm" ' + (catalogPage===totalPages?'disabled':'') + ' onclick="setCatalogPage(' + (catalogPage+1) + ')">Далее</button></nav>' : '';
+  return '<div class="wrap catalog-page"><div class="breadcrumbs"><a onclick="navigate(\'home\')">Главная</a><span>/</span><span>Каталог</span></div><section class="catalog-intro"><div class="home-eyebrow">LECTORIA · БИБЛИОТЕКА</div><h1>Найди свою историю</h1><p>Все опубликованные книги в одном месте. Выбирай по жанру, рейтингу или настроению.</p></section><div class="catalog-toolbar"><div><b>' + all.length + '</b> ' + pluralRu(all.length,'книга','книги','книг') + '</div><div class="catalog-view"><button class="page-btn' + (catalogView==='grid'?' active':'') + '" onclick="setCatalogView(\'grid\')" aria-label="Плитка">▦</button><button class="page-btn' + (catalogView==='list'?' active':'') + '" onclick="setCatalogView(\'list\')" aria-label="Список">☷</button></div></div>' + (pubBooks().length ? libTools() + genreBar() : '') + (all.length ? '<div id="catalogBooks" class="' + (catalogView==='list'?'catalog-list':'') + '">' + renderBooks(shown) + '</div>' + pagination : '<div class="empty"><h3>' + (pubBooks().length ? 'Ничего не найдено' : 'Библиотека пока пуста') + '</h3><p>' + (pubBooks().length ? 'Измени запрос или сбрось фильтры.' : 'Опубликованные книги появятся здесь.') + '</p>' + (pubBooks().length ? '<button class="btn-ghost" onclick="resetCatalogFilters()">Сбросить фильтры</button>' : '') + '</div>') + '</div>';
 }
 
 function renderBook() {
@@ -2318,6 +2379,141 @@ const OUTLINE_KINDS = ['сюжет', 'сцена', 'герой', 'мир', 'ре
 const ouid = () => 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 
+
+// ---------- Студия автора: собственные книги любого пользователя ----------
+let studioTab = 'books';
+let studioBookId = null;
+let studioChapterId = null;
+let studioChapterBookId = null;
+
+function ownStudioBooks() {
+  return (data.books || []).filter(b => b.ownerId === myId()).sort((a,b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+}
+function canEditOwnedBook(id) {
+  return !!(authed() && id && ownStudioBooks().some(b => b.id === id));
+}
+function setStudioTab(t) {
+  if (!['books','chapters','outline'].includes(t) || !authed()) return;
+  studioTab = t;
+  if (t === 'outline' && !canEditOwnedBook(outlineBookId)) outlineBookId = ownStudioBooks()[0]?.id || null;
+  render();
+}
+function studioStartBook(id) {
+  if (id && !canEditOwnedBook(id)) { toast('Можно редактировать только свои книги', 'err'); return; }
+  studioBookId = id || null;
+  render();
+}
+function studioSaveBook() {
+  return studioSaveBookAsync();
+}
+async function studioSaveBookAsync() {
+  if (!authed()) { toast('Нужно войти', 'err'); return; }
+  const title = ($('#st-b-title').value || '').trim();
+  if (!title) { toast('Введите название книги', 'err'); return; }
+  const payload = {
+    title,
+    author: ($('#st-b-author').value || '').trim() || null,
+    genre: ($('#st-b-genre').value || '').trim() || null,
+    description: ($('#st-b-desc').value || '').trim() || null,
+    cover_url: ($('#st-b-cover').value || '').trim() || null,
+    stage: $('#st-b-stage').value
+  };
+  let q;
+  if (studioBookId) {
+    if (!canEditOwnedBook(studioBookId)) { toast('Книга больше не принадлежит вашему аккаунту', 'err'); return; }
+    q = sb.from('books').update(payload).eq('id', studioBookId).eq('owner_id', myId()).select();
+  } else {
+    q = sb.from('books').insert(Object.assign({owner_id:myId(),status:'draft'},payload)).select();
+  }
+  const r = await q;
+  if (r.error) { toast('Не удалось сохранить: '+r.error.message,'err'); return; }
+  if (!r.data || !r.data.length) { toast('Книга не сохранена: нет прав или запись не найдена','err'); return; }
+  studioBookId = null;
+  await loadData();
+  studioTab = 'books';
+  render();
+  toast('Книга сохранена');
+}
+function studioStartChapter(id, bookId) {
+  if (id) {
+    const c = getChapter(id);
+    if (!c || !canEditOwnedBook(c.bookId)) { toast('Можно редактировать только главы своих книг','err'); return; }
+    studioChapterId = id;
+    studioChapterBookId = c.bookId;
+  } else {
+    studioChapterId = null;
+    studioChapterBookId = canEditOwnedBook(bookId) ? bookId : (ownStudioBooks()[0]?.id || null);
+  }
+  studioTab = 'chapters';
+  render();
+}
+async function studioSaveChapter() {
+  if (!authed()) { toast('Нужно войти', 'err'); return; }
+  const bookId = $('#st-c-book').value;
+  const title = ($('#st-c-title').value || '').trim();
+  if (!canEditOwnedBook(bookId)) { toast('Выбери свою книгу', 'err'); return; }
+  if (!title) { toast('Введите название главы', 'err'); return; }
+  const payload = {book_id:bookId,num:Math.max(1,parseInt($('#st-c-num').value,10)||1),title,content:$('#st-c-content').value||''};
+  let r;
+  if (studioChapterId) {
+    const old = getChapter(studioChapterId);
+    if (!old || old.bookId !== bookId || !canEditOwnedBook(old.bookId)) { toast('Глава больше не принадлежит вашей книге','err'); return; }
+    r = await sb.from('chapters').update(payload).eq('id',studioChapterId).eq('book_id',bookId).select();
+  } else {
+    const siblings = chaptersOf(bookId);
+    if (siblings.some(c=>c.sortOrder)) payload.sort_order = Math.max(0,...siblings.map(c=>c.sortOrder||0))+1;
+    r = await sb.from('chapters').insert(payload).select();
+  }
+  if (r.error) { toast('Глава не сохранена: '+r.error.message,'err'); return; }
+  if (!r.data || !r.data.length) { toast('Глава не сохранена: нет прав или запись не найдена','err'); return; }
+  studioChapterId = null;
+  await loadData();
+  render();
+  toast('Глава сохранена');
+}
+async function studioInsertMedia(input) {
+  const file = input.files && input.files[0]; input.value = '';
+  const ta = $('#st-c-content');
+  if (!file || !ta) return;
+  const url = await uploadFile(file);
+  if (!url) return;
+  const kind = mediaKindOf(file);
+  let title = (file.name || '').replace(/\.[^.]+$/, '').slice(0,60).replace(/[|\]]/g,' ');
+  if (/^[\d\s._-]+$/.test(title)) title = '';
+  insertAtCursor(ta,'\n[[media:'+url+'|'+kind+'|'+title+']]\n');
+  toast('Файл загружен и добавлен в текст');
+}
+function renderStudio() {
+  if (!authed()) return renderLogin();
+  const mine = ownStudioBooks();
+  if (!mine.some(b=>b.id===studioBookId)) studioBookId = null;
+  if (!mine.some(b=>b.id===outlineBookId)) outlineBookId = mine[0]?.id || null;
+  const tabs = [['books','Мои книги'],['chapters','Главы'],['outline','План и сюжет']];
+  let body = '';
+  if (studioTab === 'books') {
+    const b = studioBookId ? getBook(studioBookId) : null;
+    body = '<div class="form-card"><h3>'+(b?'Редактировать книгу':'Новая книга')+'</h3>'
+      +'<div class="row2"><div class="field"><label>Название</label><input id="st-b-title" value="'+esc(b?.title||'')+'" placeholder="Название книги"></div><div class="field"><label>Автор</label><input id="st-b-author" value="'+esc(b?.author||'')+'" placeholder="Имя автора"></div></div>'
+      +'<div class="row2"><div class="field"><label>Жанр</label><input id="st-b-genre" value="'+esc(b?.genre||'')+'" placeholder="Фэнтези, роман"></div><div class="field"><label>Состояние</label><select id="st-b-stage"><option value="writing" '+(!b||b.stage!=='finished'?'selected':'')+'>Пишется</option><option value="finished" '+(b?.stage==='finished'?'selected':'')+'>Завершена</option></select></div></div>'
+      +'<div class="field"><label>Описание</label><textarea id="st-b-desc" placeholder="Кратко расскажи о книге">'+esc(b?.desc||'')+'</textarea></div>'
+      +'<div class="field"><label>Обложка — URL или загрузка</label><div class="studio-cover-row"><input id="st-b-cover" value="'+esc(b?.cover_url||'')+'" placeholder="https://…"><label class="btn-ghost" style="cursor:pointer">Загрузить<input type="file" accept="image/*" style="display:none" onchange="studioUploadCover(this)"></label></div></div>'
+      +'<p class="fnote">Новая книга сохраняется как черновик. Статус публикации пока не меняется из Студии: сначала нужно добавить серверную блокировку модерации, чтобы автор не мог отменить снятие книги администратором.</p>'
+      +'<div class="studio-actions"><button class="btn-primary" onclick="studioSaveBook()">'+(b?'Сохранить':'Создать книгу')+'</button>'+(b?'<button class="btn-ghost" onclick="studioStartBook(null)">Отмена</button>':'')+'</div></div>'
+      +'<div class="list studio-book-list">'+(mine.length?mine.map(x=>'<div class="item"><div class="studio-book-cover" style="background:'+coverOf(x)+'">'+(coverImg(x)?'<img src="'+esc(coverImg(x))+'" alt="">':'')+'</div><div class="studio-book-meta"><div class="t">'+esc(x.title)+'</div><div class="s">'+esc(x.genre||'без жанра')+' · '+chaptersOf(x.id).length+' глав · '+(x.status==='published'?'опубликована':'черновик')+'</div></div><div class="acts"><button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\''+x.id+'\'})">Открыть</button><button class="btn-ghost btn-sm" onclick="studioStartBook(\''+x.id+'\')">Правка</button></div></div>').join(''):'<div class="empty"><p>У тебя пока нет книг. Создай первую выше.</p></div>')+'</div>';
+  } else if (studioTab === 'chapters') {
+    const ch = studioChapterId ? getChapter(studioChapterId) : null;
+    const selectedBook = ch ? ch.bookId : (canEditOwnedBook(studioChapterBookId) ? studioChapterBookId : (mine[0]?.id||''));
+    body = mine.length ? '<div class="form-card"><h3>'+(ch?'Редактировать главу':'Новая глава')+'</h3><div class="row2"><div class="field"><label>Книга</label><select id="st-c-book">'+mine.map(b=>'<option value="'+b.id+'" '+(b.id===selectedBook?'selected':'')+'>'+esc(b.title)+'</option>').join('')+'</select></div><div class="field"><label>Номер главы</label><input id="st-c-num" type="number" min="1" value="'+(ch?.num||chaptersOf(selectedBook)[chaptersOf(selectedBook).length-1]?.num+1||1)+'"></div></div><div class="field"><label>Название главы</label><input id="st-c-title" value="'+esc(ch?.title||'')+'" placeholder="Название главы"></div><div class="field"><label>Текст</label><textarea id="st-c-content" style="min-height:260px" placeholder="Пиши текст главы">'+esc(ch?.content||'')+'</textarea><div class="studio-upload-row"><label class="btn-ghost btn-sm" style="cursor:pointer">＋ Вставить фото / аудио / видео<input type="file" accept="image/*,audio/*,video/*" style="display:none" onchange="studioInsertMedia(this)"></label><span class="fnote">Файл загрузится в твою папку и будет доступен по публичной ссылке.</span></div></div><div class="studio-actions"><button class="btn-primary" onclick="studioSaveChapter()">'+(ch?'Сохранить главу':'Добавить главу')+'</button>'+(ch?'<button class="btn-ghost" onclick="studioStartChapter(null,\''+selectedBook+'\')">Отмена</button>':'')+'</div></div><div class="list">'+mine.map(b=>{const rows=chaptersOf(b.id);return '<div class="ord-h">'+esc(b.title)+'</div>'+(rows.length?rows.map(c=>'<div class="item"><div style="min-width:0"><div class="t">Гл. '+c.num+' · '+esc(c.title)+'</div><div class="s">'+(c.content||'').length+' символов</div></div><div class="acts"><button class="btn-ghost btn-sm" onclick="navigate(\'chapter\',{chapterId:\''+c.id+'\'})">Читать</button><button class="btn-ghost btn-sm" onclick="studioStartChapter(\''+c.id+'\')">Правка</button></div></div>').join(''):'<p class="fnote">Глав пока нет.</p>');}).join('')+'</div>' : '<div class="empty"><p>Сначала создай книгу.</p></div>';
+  } else {
+    body = mine.length ? renderAdminOutline(mine) : '<div class="empty"><p>Сначала создай книгу, затем сможешь составить план и сюжет.</p></div>';
+  }
+  return '<div class="wrap studio-page"><section class="studio-shell"><div class="studio-heading"><div><div class="home-eyebrow">LECTORIA · АВТОРСКОЕ ПРОСТРАНСТВО</div><h1>Студия автора</h1><p>Твои книги, главы и идеи — в одном рабочем месте.</p></div><div class="studio-count"><b>'+mine.length+'</b><span>книг</span></div></div><div class="tabs">'+tabs.map(t=>'<button class="tab '+(studioTab===t[0]?'active':'')+'" onclick="setStudioTab(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>'+body+'</section></div>';
+}
+async function studioUploadCover(input) {
+  const file=input.files&&input.files[0]; input.value=''; if(!file)return;
+  const url=await uploadFile(file); if(url){const el=$('#st-b-cover');if(el)el.value=url;toast('Обложка загружена');}
+}
+
 // ---------- кабинет владельца рукописи (secfix-3-author) ----------
 let authorTab = 'book';
 let authorChapterId = null;
@@ -2558,9 +2754,8 @@ async function uploadCover(input) {
 
 async function uploadFile(file) {
   if (!authed()) { toast('Нужно войти', 'err'); return null; }
-  // SQL v3.7.2 разрешает запись в media только администратору.
-  // Не отправляем заведомо запрещённый запрос от обычного пользователя.
-  if (!isAdmin()) { toast('Загрузка файлов доступна только администратору', 'err'); return null; }
+  // Storage policy допускает INSERT только в собственную папку: {auth.uid()}/... .
+  // Путь ниже всегда строится из текущего пользователя; чужие папки недоступны.
   if (!/^(image|audio|video)\//i.test(file.type || '')) { toast('Можно загружать только изображения, аудио и видео', 'err'); return null; }
   if (file.size > 60 * 1024 * 1024) { toast('Файл больше 60 МБ', 'err'); return null; }
   const safe = file.name.replace(/[^\w.\-]+/g, '_');
@@ -3058,6 +3253,7 @@ async function outlineSave() {
   if (route.page === 'author' && (!canEditManuscript() || outlineBookId !== OWNER_MANUSCRIPT_ID)) {
     toast('Нет доступа к сюжету этой рукописи', 'err'); return;
   }
+  if (route.page === 'studio' && !canEditOwnedBook(outlineBookId)) { toast('Нет доступа к сюжету этой книги', 'err'); return; }
   const res = await sb.from('book_outline').upsert({
     book_id: outlineBookId, data: outlineOf(outlineBookId), updated_at: new Date().toISOString()
   });
@@ -3459,7 +3655,7 @@ function libTools() {
     + (authed() ? chips.map(c => '<button class="chipfilter' + (statusFilter === c[0] ? ' on' : '') + '" onclick="setStatus(\'' + c[0] + '\')">' + c[1] + '</button>').join('') : '')
     + '<span style="flex:1"></span>'
     + '<select class="lsel" onchange="setSort(this.value)">'
-    + opts.map(o => '<option value="' + o[0] + '"' + (sortBy === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('')
+    + opts.concat([['rating','По рейтингу']]).map(o => '<option value="' + o[0] + '"' + (sortBy === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('')
     + '</select></div>';
 }
 
