@@ -1091,7 +1091,7 @@ function coverArt(b) {
 function bookCard(b) {
   const ch = chaptersOf(b.id);
   const mediaCount = ch.reduce((n, c) => n + ((c.media || []).length), 0);
-  return '<article class="card" role="button" tabindex="0" onclick="navigate(\'book\',{bookId:\'' + b.id + '\'})">'
+  return '<article class="card" role="button" tabindex="0" aria-label="Открыть книгу: ' + esc(b.title) + '" onclick="navigate(\'book\',{bookId:\'' + b.id + '\'})" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();navigate(\'book\',{bookId:\'' + b.id + '\'})}">'
     + '<div class="cover" style="--cover:' + esc(coverOf(b)) + ';background:' + coverArt(b) + '">'
     + (coverImg(b) ? '<img class="covimg" src="' + esc(coverImg(b)) + '" alt="" loading="lazy">' : '')
     + '<h3>' + esc(b.title) + '</h3></div>'
