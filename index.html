@@ -1489,7 +1489,7 @@ function homeGuestFeatures() {
     ['studio', 'Студия автора', 'Создавай книги, редактируй главы, добавляй изображения, аудио и видео.', 'Посмотреть студию', 'studio', false]
   ];
   return '<section class="guest-features"><div class="home-section-head"><div><div class="home-eyebrow">ЗНАКОМСТВО С LECTORIA</div><h2>Что можно делать на сайте</h2><p>Читать опубликованные книги можно сразу. Для личных инструментов понадобится аккаунт.</p></div></div><div class="guest-feature-grid">'
-    + items.map(x => '<article class="guest-feature"><div class="guest-feature-mark">' + (x[5] ? 'ОТКРЫТО' : 'АККАУНТ') + '</div><h3>' + x[1] + '</h3><p>' + x[2] + '</p><button class="btn-ghost btn-sm" onclick="navigate(\\'' + x[4] + '\\')">' + x[3] + ' →</button></article>').join('')
+    + items.map(x => '<article class="guest-feature"><div class="guest-feature-mark">' + (x[5] ? 'ОТКРЫТО' : 'АККАУНТ') + '</div><h3>' + x[1] + '</h3><p>' + x[2] + '</p><button class="btn-ghost btn-sm" onclick="navigate(\'' + x[4] + '\')">' + x[3] + ' →</button></article>').join('')
     + '</div></section>';
 }
 function renderGuestFeature(kind) {
@@ -1501,11 +1501,11 @@ function renderGuestFeature(kind) {
     studio: ['Студия автора', 'Авторское пространство для собственных книг и материалов. Черновики доступны только их владельцам.', ['Создание и редактирование книг', 'Главы и план/сюжет книги', 'Загрузка обложек, фото, аудио и видео']]
   };
   const x = info[kind] || info.profile;
-  return '<div class="wrap guest-preview-page"><div class="breadcrumbs"><a onclick="navigate(\\'home\\')">Главная</a><span>/</span><span>' + x[0] + '</span></div>'
+  return '<div class="wrap guest-preview-page"><div class="breadcrumbs"><a onclick="navigate(\'home\')">Главная</a><span>/</span><span>' + x[0] + '</span></div>'
     + '<section class="guest-preview"><div class="home-eyebrow">ВОЗМОЖНОСТИ LECTORIA</div><h1>' + x[0] + '</h1><p class="guest-preview-lead">' + x[1] + '</p>'
     + '<div class="guest-preview-list">' + x[2].map((v,i) => '<div class="guest-preview-row"><span>' + (i+1) + '</span><b>' + v + '</b></div>').join('') + '</div>'
     + '<div class="guest-preview-note"><b>Сейчас ты просматриваешь сайт как гость.</b><p>Эта страница показывает назначение раздела, но не открывает личные данные и не создаёт тестовые записи. После входа здесь появятся твои собственные данные и инструменты.</p></div>'
-    + '<div class="home-hero-actions"><button class="btn-primary" onclick="navigate(\\'login\\')">Войти или зарегистрироваться</button><button class="btn-ghost" onclick="navigate(\\'catalog\\')">Продолжить просмотр книг</button></div></section></div>';
+    + '<div class="home-hero-actions"><button class="btn-primary" onclick="navigate(\'login\')">Войти или зарегистрироваться</button><button class="btn-ghost" onclick="navigate(\'catalog\')">Продолжить просмотр книг</button></div></section></div>';
 }
 
 function homeReaderHero() {
