@@ -1562,8 +1562,10 @@ function renderSettings() {
   const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   const seg = (t, l) => '<button class="stab' + (theme === t ? ' on' : '') + '" onclick="setThemeTo(\'' + t + '\')">' + l + '</button>';
   const appearance = '<div class="settings-sec"><h3>Внешний вид</h3><span class="set-lb">Тема сайта</span><div class="set-seg">' + seg('dark', 'Тёмная') + seg('light', 'Светлая') + '</div><div class="hint" style="margin-top:10px">Тема сохраняется в этом браузере.</div></div>';
+  const rp = readPrefs();
+  const previewFont = rp.serif ? 'var(--f-read)' : 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
   const reading = '<div class="settings-sec"><h3>Чтение</h3><div id="setReadBox">' + readerPanelHtml() + '</div><span class="set-lb" style="margin-top:16px">Так будет выглядеть текст</span>'
-    + '<div class="rpreview" id="readPreview">Соль осела на плечах, как пыль на старых пластинках. Он стоял у самой кромки и слушал, как вода разбирает берег по кусочкам.</div>'
+    + '<div class="rpreview' + (rp.paper ? ' paper' : '') + '" id="readPreview" style="--rw:' + rp.w + 'px;font-size:' + rp.fs + 'px;line-height:' + rp.lh + ';font-family:' + previewFont + '">Соль осела на плечах, как пыль на старых пластинках. Он стоял у самой кромки и слушал, как вода разбирает берег по кусочкам.</div>'
     + '<div class="hint" style="margin-top:10px">Те же настройки доступны в читалке. Они сохраняются в этом браузере.</div></div>';
   const account = '<div class="settings-sec"><h3>Аккаунт</h3><div class="pemail" style="margin-bottom:12px">' + esc(session.user.email || '') + '</div><div class="prof-act">'
     + '<button class="btn-ghost" onclick="navigate(\'profile\')">Открыть профиль</button>'
