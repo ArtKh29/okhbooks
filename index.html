@@ -1896,7 +1896,7 @@ function renderBook() {
         + Object.keys(MARK_LABELS).map(k =>
           '<button class="pill ' + (markOf(book.id) === k ? 'on' : '') + '" onclick="setMark(\'' + book.id + '\',\'' + k + '\')">' + MARK_LABELS[k] + '</button>').join('')
         + '</div>'
-      : '<div class="fnote" style="margin:0 0 14px">Войди, чтобы отметить: «Читаю», «Прочитано», «В планах».</div>')
+      : '<div class="fnote" style="margin:0 0 14px">Личная полка доступна после входа. <button class="btn-ghost btn-sm" onclick="navigate(\\'marks\\')">Посмотреть возможности</button></div>')
     + '<div class="stats">'
     + '<div class="stat"><b>' + ch.length + '</b><span>глав</span></div>'
     + '<div class="stat"><b>' + words + '</b><span>слов</span></div>'
@@ -4017,7 +4017,7 @@ function currentReadPercent() {
   return max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0;
 }
 async function addBookmark() {
-  if (!authed()) { toast('Войди, чтобы ставить закладки', 'err'); return; }
+  if (!authed()) { navigate('marks'); return; }
   const ch = chapterById(route.chapterId);
   if (!ch) return;
   const pct = Math.round(currentReadPercent() * 100) / 100;
@@ -4098,7 +4098,7 @@ function reviewsHtml(book) {
   if (reviewDraft.bookId !== book.id) reviewDraft = { bookId: book.id, rating: mine ? (mine.rating || 0) : 0, text: mine ? (mine.text || '') : '' };
   const own = book.ownerId === myId();
   let form;
-  if (!authed()) form = '<div class="fnote" style="margin-bottom:16px">Войди, чтобы оставить оценку и отзыв.</div>';
+  if (!authed()) form = '<div class="fnote" style="margin-bottom:16px">Оставлять оценки и отзывы можно после входа. <button class="btn-ghost btn-sm" onclick="navigate(\\'login\\')">Войти</button></div>';
   else if (own) form = '<div class="fnote" style="margin-bottom:16px">Свою книгу оценивать нельзя.</div>';
   else form = '<div class="rv-form"><div class="rv-stars">'
     + [1, 2, 3, 4, 5].map(i => '<button type="button" class="' + (i <= reviewDraft.rating ? 'on' : '') + '" aria-label="Оценка ' + i + '" onclick="setReviewRating(' + i + ')">★</button>').join('')
