@@ -1515,17 +1515,17 @@ function renderProfile() {
   const reading = by('reading'), done = by('read'), planned = by('planned');
   const since = session.user.created_at ? fmtDate(session.user.created_at) : '';
   const stat = (n, l) => '<div class="prof-stat"><b>' + n + '</b><span>' + l + '</span></div>';
-  const row = (title, list, st) => list.length ? '<div class="home-section-head" style="margin-top:26px"><h2>' + title + '</h2><a onclick="navigate(\\'marks\\',{status:\\'' + st + '\\'})">Вся библиотека →</a></div><div class="grid">' + list.slice(0, 6).map(b => bookCard(b)).join('') + '</div>' : '';
+  const row = (title, list, st) => list.length ? '<div class="home-section-head" style="margin-top:26px"><h2>' + title + '</h2><a onclick="navigate(\'marks\',{status:\'' + st + '\'})">Вся библиотека →</a></div><div class="grid">' + list.slice(0, 6).map(b => bookCard(b)).join('') + '</div>' : '';
   const reviewCount = (data.reviews || []).filter(r => r.user_id === myId()).length;
-  const acts = '<button class="btn-primary" onclick="openSettings(\\'profile\\')">Настройки</button>'
-    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\\'admin\\')">Студия</button>' : '')
-    + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\\'author\\')">Моя рукопись</button>' : '');
+  const acts = '<button class="btn-primary" onclick="openSettings(\'profile\')">Настройки</button>'
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Студия</button>' : '')
+    + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\'author\')">Моя рукопись</button>' : '');
   const vis = (profile && profile.is_public === false) ? 'профиль скрыт' : 'профиль виден другим';
   return '<div class="wrap"><div class="admin" style="padding-top:26px;max-width:980px"><div class="prof-card">' + av
     + '<div class="prof-main"><div class="prof-name">' + esc(name) + '</div><div class="prof-meta">' + (since ? 'с нами с ' + esc(since) + ' · ' : '') + vis + '</div></div><div class="prof-act">' + acts + '</div></div>'
     + '<div class="prof-stats">' + stat(reading.length, 'читаю') + stat(done.length, 'прочитано') + stat(planned.length, 'в планах') + stat(reviewCount, 'отзывов') + stat((data.bookmarks || []).length, 'закладок') + '</div>'
     + row('Читаю сейчас', reading, 'reading') + row('Прочитано', done, 'read')
-    + (!reading.length && !done.length ? '<div class="prof-empty"><span>Здесь появятся книги, которые ты читаешь и прочитал.</span><button class="btn-ghost" onclick="navigate(\\'catalog\\')">Открыть каталог</button></div>' : '')
+    + (!reading.length && !done.length ? '<div class="prof-empty"><span>Здесь появятся книги, которые ты читаешь и прочитал.</span><button class="btn-ghost" onclick="navigate(\'catalog\')">Открыть каталог</button></div>' : '')
     + renderProfileReviews() + '</div></div>';
 }
 let settingsTab = 'profile';
@@ -1560,15 +1560,15 @@ function renderSettings() {
   const by = { profile: '', security: '', site: '' };
   sp.secs.forEach(x => { const k = /Безопас|Пароль/i.test(x.title) ? 'security' : /Сайт/i.test(x.title) ? 'site' : 'profile'; by[k] += x.html; });
   const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-  const seg = (t, l) => '<button class="stab' + (theme === t ? ' on' : '') + '" onclick="setThemeTo(\\'' + t + '\\')">' + l + '</button>';
+  const seg = (t, l) => '<button class="stab' + (theme === t ? ' on' : '') + '" onclick="setThemeTo(\'' + t + '\')">' + l + '</button>';
   const appearance = '<div class="settings-sec"><h3>Внешний вид</h3><span class="set-lb">Тема сайта</span><div class="set-seg">' + seg('dark', 'Тёмная') + seg('light', 'Светлая') + '</div><div class="hint" style="margin-top:10px">Тема сохраняется в этом браузере.</div></div>';
   const reading = '<div class="settings-sec"><h3>Чтение</h3><div id="setReadBox">' + readerPanelHtml() + '</div><span class="set-lb" style="margin-top:16px">Так будет выглядеть текст</span>'
     + '<div class="rpreview" id="readPreview">Соль осела на плечах, как пыль на старых пластинках. Он стоял у самой кромки и слушал, как вода разбирает берег по кусочкам.</div>'
     + '<div class="hint" style="margin-top:10px">Те же настройки доступны в читалке. Они сохраняются в этом браузере.</div></div>';
   const account = '<div class="settings-sec"><h3>Аккаунт</h3><div class="pemail" style="margin-bottom:12px">' + esc(session.user.email || '') + '</div><div class="prof-act">'
-    + '<button class="btn-ghost" onclick="navigate(\\'profile\\')">Открыть профиль</button>'
-    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\\'admin\\')">Студия</button>' : '')
-    + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\\'author\\')">Моя рукопись</button>' : '')
+    + '<button class="btn-ghost" onclick="navigate(\'profile\')">Открыть профиль</button>'
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Студия</button>' : '')
+    + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\'author\')">Моя рукопись</button>' : '')
     + '<button class="btn-danger" onclick="signOut()">Выйти</button></div></div>';
   const tabs = [['profile', 'Профиль'], ['security', 'Безопасность'], ['appearance', 'Внешний вид'], ['reading', 'Чтение'], ['account', 'Аккаунт']];
   if (by.site) tabs.push(['site', 'Сайт']);
