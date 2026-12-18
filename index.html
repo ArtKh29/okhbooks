@@ -1856,7 +1856,7 @@ function renderBooks(books) {
         ? 'Первая книга появится здесь сразу после публикации. Загрузи текст, трек и фото — и глава зазвучит.'
         : 'Автор ещё раскладывает треки по главам. Пока послушай демо-сцену — она работает без базы.')
       + '</p><p style="margin-top:14px"><button class="btn-primary" onclick="navigate(\'demo\')">Послушать демо-сцену</button> '
-      + '<button class="btn-ghost" onclick="navigate(\'' + (authed() ? 'admin' : 'login') + '\')">'
+      + '<button class="btn-ghost" onclick="navigate(\'' + (authed() ? 'studio' : 'login') + '\')">'
       + (authed() ? 'Опубликовать книгу' : 'Войти') + '</button></p></div>';
   }
   return '<div class="grid">' + books.map(bookCard).join('') + '</div>';
