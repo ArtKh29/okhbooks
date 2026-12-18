@@ -1518,7 +1518,7 @@ function renderProfile() {
   const row = (title, list, st) => list.length ? '<div class="home-section-head" style="margin-top:26px"><h2>' + title + '</h2><a onclick="navigate(\'marks\',{status:\'' + st + '\'})">Вся библиотека →</a></div><div class="grid">' + list.slice(0, 6).map(b => bookCard(b)).join('') + '</div>' : '';
   const reviewCount = (data.reviews || []).filter(r => r.user_id === myId()).length;
   const acts = '<button class="btn-primary" onclick="openSettings(\'profile\')">Настройки</button>'
-    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Студия</button>' : '')
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Администрирование</button>' : '')
     + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\'author\')">Моя рукопись</button>' : '');
   const vis = (profile && profile.is_public === false) ? 'профиль скрыт' : 'профиль виден другим';
   return '<div class="wrap"><div class="admin" style="padding-top:26px;max-width:980px"><div class="prof-card">' + av
@@ -1569,7 +1569,7 @@ function renderSettings() {
     + '<div class="hint" style="margin-top:10px">Те же настройки доступны в читалке. Они сохраняются в этом браузере.</div></div>';
   const account = '<div class="settings-sec"><h3>Аккаунт</h3><div class="pemail" style="margin-bottom:12px">' + esc(session.user.email || '') + '</div><div class="prof-act">'
     + '<button class="btn-ghost" onclick="navigate(\'profile\')">Открыть профиль</button>'
-    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Студия</button>' : '')
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\'admin\')">Администрирование</button>' : '')
     + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\'author\')">Моя рукопись</button>' : '')
     + '<button class="btn-danger" onclick="signOut()">Выйти</button></div></div>';
   const tabs = [['profile', 'Профиль'], ['security', 'Безопасность'], ['appearance', 'Внешний вид'], ['reading', 'Чтение'], ['account', 'Аккаунт']];
