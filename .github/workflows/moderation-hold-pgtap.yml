@@ -116,6 +116,9 @@ jobs:
               "guest Studio preview does not expose author editor": "authed() ? renderStudio() : renderGuestFeature('studio')" in s,
               "guest preview links to sign-in and public catalog": "navigate(\\'login\\')" in s and "navigate(\\'catalog\\')" in s,
               "guest book listing remains published-only": "data.books.filter(b => b.status === 'published')" in s,
+              "guest bookmark action opens the guest feature preview": "if (!authed()) { navigate('marks'); return; }" in s,
+              "book page explains the personal-library gate": "Личная полка доступна после входа." in s,
+              "guest review form links to sign-in": "Оставлять оценки и отзывы можно после входа." in s,
           }
           for label, ok in checks.items():
               print(("PASS" if ok else "FAIL") + " - " + label)
