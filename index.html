@@ -1524,8 +1524,8 @@ function renderProfile() {
   return '<div class="wrap"><div class="admin" style="padding-top:26px;max-width:980px"><div class="prof-card">' + av
     + '<div class="prof-main"><div class="prof-name">' + esc(name) + '</div><div class="prof-meta">' + (since ? 'с нами с ' + esc(since) + ' · ' : '') + vis + '</div></div><div class="prof-act">' + acts + '</div></div>'
     + '<div class="prof-stats">' + stat(reading.length, 'читаю') + stat(done.length, 'прочитано') + stat(planned.length, 'в планах') + stat(reviewCount, 'отзывов') + stat((data.bookmarks || []).length, 'закладок') + '</div>'
-    + row('Читаю сейчас', reading, 'reading') + row('Прочитано', done, 'read')
-    + (!reading.length && !done.length ? '<div class="prof-empty"><span>Здесь появятся книги, которые ты читаешь и прочитал.</span><button class="btn-ghost" onclick="navigate(\'catalog\')">Открыть каталог</button></div>' : '')
+    + row('Читаю сейчас', reading, 'reading') + row('Прочитано', done, 'read') + row('В планах', planned, 'planned')
+    + (!reading.length && !done.length && !planned.length ? '<div class="prof-empty"><span>Здесь появятся книги, которые ты читаешь, прочитал или добавил в планы.</span><button class="btn-ghost" onclick="navigate(\'catalog\')">Открыть каталог</button></div>' : '')
     + renderProfileReviews() + '</div></div>';
 }
 let settingsTab = 'profile';
