@@ -106,6 +106,19 @@ jobs:
               "new Studio books are drafts": "owner_id:myId(),status:'draft'" in s,
               "outline save checks book ownership": "route.page === 'studio' && !canEditOwnedBook(outlineBookId)" in s,
               "no eval or Function constructor": "eval(" not in s and "new Function(" not in s,
+              "design-2 profile keeps legacy public-profile fallback": "function renderProfileLegacy()" in s and "function renderProfile()" in s and "return renderProfileLegacy();" in s,
+              "design-2 settings preserve legacy account controls": "function renderSettingsLegacy()" in s and "function renderSettings()" in s and "saveProfileVisibility(this.checked)" in s and "changePassword()" in s,
+              "design-2 friends preserve all three legacy sections": "function renderFriendsLegacy()" in s and "function renderFriends()" in s and "Входящие заявки" in s and "Мои друзья" in s and "Найти людей" in s,
+              "design-2 tab controls have visible active styling": ".stab.on{" in s and "function setSettingsTab(k)" in s and "function setFriendsTab(k)" in s,
+              "design-2 profile shows planned books and avoids false empty state": "row('В планах', planned, 'planned')" in s and "!reading.length && !done.length && !planned.length" in s,
+              "guest home explains available and account-only features": "function homeGuestFeatures()" in s and "ЗНАКОМСТВО С LECTORIA" in s and "ОТКРЫТО" in s and "АККАУНТ" in s,
+              "guest private sections show informative previews": all(x in s for x in ["renderGuestFeature('profile')", "renderGuestFeature('marks')", "renderGuestFeature('friends')", "renderGuestFeature('settings')"]),
+              "guest Studio preview does not expose author editor": "authed() ? renderStudio() : renderGuestFeature('studio')" in s,
+              "guest preview links to sign-in and public catalog": "navigate(\\'login\\')" in s and "navigate(\\'catalog\\')" in s,
+              "guest book listing remains published-only": "data.books.filter(b => b.status === 'published')" in s,
+              "guest bookmark action opens the guest feature preview": "if (!authed()) { navigate('marks'); return; }" in s,
+              "book page explains the personal-library gate": "Личная полка доступна после входа." in s,
+              "guest review form links to sign-in": "Оставлять оценки и отзывы можно после входа." in s,
           }
           for label, ok in checks.items():
               print(("PASS" if ok else "FAIL") + " - " + label)
