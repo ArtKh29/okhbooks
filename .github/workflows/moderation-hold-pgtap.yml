@@ -2,8 +2,17 @@ name: Moderation hold pgTAP
 
 on:
   push:
-    branches: [feature/design-integration]
+    branches: [main, feature/design-integration]
     paths:
+      - 'index.html'
+      - 'supabase/candidates/2026-12-17-books-moderation-hold.sql'
+      - 'supabase/tests/**'
+      - '.github/workflows/moderation-hold-pgtap.yml'
+      - '.github/test-db/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
       - 'supabase/candidates/2026-12-17-books-moderation-hold.sql'
       - 'supabase/tests/**'
       - '.github/workflows/moderation-hold-pgtap.yml'
