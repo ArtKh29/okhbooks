@@ -3867,7 +3867,7 @@ document.addEventListener('click', function (e) {
   if (p && p.classList.contains('open') && !p.contains(e.target) && !e.target.closest('.rtools')) p.classList.remove('open');
 });
 
-let readerScrollHandler = null, readerLsTimer = null, readerDbTimer = null;
+let readerScrollHandler = null, readerLsTimer = null, readerDbTimer = null, readerFlushHandler = null;
 function initReader() {
   dropReaderScroll();
   applyReadPrefs();
@@ -3906,10 +3906,23 @@ function initReader() {
     clearTimeout(readerDbTimer);
     readerDbTimer = setTimeout(function () { saveProgressToDb(chId, pct, readerUserId); }, 1500);
   };
+  readerFlushHandler = function () {
+    const d = document.documentElement;
+    const max = d.scrollHeight - innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0;
+    try { localStorage.setItem(key, String(pct)); } catch (e) {}
+    saveProgressToDb(chId, pct, readerUserId);
+  };
   addEventListener('scroll', readerScrollHandler, { passive: true });
   readerScrollHandler();
 }
 function dropReaderScroll() {
+  // Сохраняем текущую позицию до снятия обработчика: переход по главам
+  // не должен терять последние секунды чтения.
+  if (readerFlushHandler) {
+    try { readerFlushHandler(); } catch (e) { console.warn('reader flush:', e); }
+    readerFlushHandler = null;
+  }
   if (readerScrollHandler) { removeEventListener('scroll', readerScrollHandler); readerScrollHandler = null; }
   clearTimeout(readerLsTimer); clearTimeout(readerDbTimer);
 }
