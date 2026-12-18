@@ -650,6 +650,7 @@ img,video{max-width:100%}
 .rpreview{max-width:var(--rw,720px);margin-top:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card,var(--panel));transition:max-width .3s var(--ease),font-size .2s}
 .rpreview.paper{background:#F0E7D8;color:#2B2620;border-color:#d8c9ae}
 @media(max-width:560px){.prof-card{padding:18px}.prof-name{font-size:24px}}
+.guest-features{margin:28px 0 34px}.guest-features .home-section-head{padding-bottom:16px}.guest-features .home-section-head h2{margin:3px 0 4px;font-size:21px}.guest-features .home-section-head p{margin:0;color:var(--muted);font-size:14px}.guest-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.guest-feature{display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.guest-feature-mark{font-size:10px;letter-spacing:.08em;color:var(--accent-hover);font-weight:700}.guest-feature h3{margin:10px 0 5px;font-size:16px}.guest-feature p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.55;flex:1}.guest-preview-page{padding-bottom:60px}.guest-preview{max-width:760px;margin:12px auto 0;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.guest-preview h1{margin:6px 0 8px;font-size:clamp(26px,4vw,36px)}.guest-preview-lead{max-width:62ch;color:var(--muted);font-size:15px}.guest-preview-list{display:grid;gap:10px;margin:24px 0}.guest-preview-row{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.guest-preview-row span{width:28px;height:28px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700}.guest-preview-note{padding:16px;border:1px solid rgba(163,59,67,.35);border-radius:10px;background:rgba(163,59,67,.07)}.guest-preview-note p{margin:5px 0 0;color:var(--muted);font-size:13px}.guest-preview .home-hero-actions{margin-top:20px}@media(max-width:760px){.guest-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guest-preview{padding:22px}}@media(max-width:520px){.guest-feature-grid{grid-template-columns:1fr}.guest-feature{min-height:0}.guest-preview{padding:18px}}
 </style>
 </head>
 <body>
@@ -1100,7 +1101,7 @@ function bookCard(b) {
 }
 
 function renderMarks() {
-  if (!authed()) return renderLogin();
+  if (!authed()) return renderGuestFeature('marks');
   const mm = (data.marks && data.marks[myId()]) || {};
   const keys = ['reading', 'planned', 'read', 'dropped'];
   const cur = route.status === 'places' ? 'places' : (route.status && MARK_LABELS[route.status] ? route.status : 'reading');
@@ -1225,7 +1226,6 @@ function navigate(page, params = {}, options = {}) {
     if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true);
     return;
   }
-  if (page === 'studio' && !authed()) { toast('Войди, чтобы открыть Студию', 'err'); if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true); return; }
   if (page === 'author' && !canEditManuscript()) {
     toast('Кабинет рукописи недоступен', 'err');
     if (options.fromHistory || options.replace) syncRouteHash({ page: 'home' }, true);
@@ -1297,7 +1297,7 @@ function render() {
     case 'settings': app.innerHTML = renderSettings(); break;
     case 'marks': app.innerHTML = renderMarks(); break;
     case 'friends': app.innerHTML = renderFriends(); break;
-    case 'studio': app.innerHTML = authed() ? renderStudio() : renderLogin(); break;
+    case 'studio': app.innerHTML = authed() ? renderStudio() : renderGuestFeature('studio'); break;
     case 'admin':
       // secfix-2: defense in depth — даже если гейт в navigate() обойдут,
       // панель «Мои книги» не отрисуется не-администратору.
@@ -1478,6 +1478,36 @@ function homeGuestHero() {
     + '</div>' + homeHeroArt() + '</section>';
 }
 
+
+function homeGuestFeatures() {
+  const items = [
+    ['catalog', 'Каталог и чтение', 'Смотри опубликованные книги, открывай главы и читай без регистрации.', 'Открыть каталог', 'catalog', true],
+    ['marks', 'Личная библиотека', 'Сохраняй книги в статусах «Читаю», «В планах» и «Прочитано», возвращайся к своему прогрессу.', 'Посмотреть возможности', 'marks', false],
+    ['profile', 'Профиль читателя', 'Настрой имя и аватар, собери публичную витрину прочитанного и отзывов.', 'Что будет в профиле', 'profile', false],
+    ['friends', 'Друзья и сообщество', 'Находи читателей, добавляй друзей и следи за их публичными отзывами.', 'Как устроено общение', 'friends', false],
+    ['settings', 'Настройки чтения', 'Меняй тему, шрифт, ширину строки и фон страницы.', 'Посмотреть настройки', 'settings', false],
+    ['studio', 'Студия автора', 'Создавай книги, редактируй главы, добавляй изображения, аудио и видео.', 'Посмотреть студию', 'studio', false]
+  ];
+  return '<section class="guest-features"><div class="home-section-head"><div><div class="home-eyebrow">ЗНАКОМСТВО С LECTORIA</div><h2>Что можно делать на сайте</h2><p>Читать опубликованные книги можно сразу. Для личных инструментов понадобится аккаунт.</p></div></div><div class="guest-feature-grid">'
+    + items.map(x => '<article class="guest-feature"><div class="guest-feature-mark">' + (x[5] ? 'ОТКРЫТО' : 'АККАУНТ') + '</div><h3>' + x[1] + '</h3><p>' + x[2] + '</p><button class="btn-ghost btn-sm" onclick="navigate(\\'' + x[4] + '\\')">' + x[3] + ' →</button></article>').join('')
+    + '</div></section>';
+}
+function renderGuestFeature(kind) {
+  const info = {
+    profile: ['Профиль читателя', 'Личная страница с аватаром, именем, прочитанными книгами, планами и отзывами. Публичность профиля можно настраивать.', ['Витрина прочитанного', 'Список книг и отзывы', 'Настройки видимости профиля']],
+    marks: ['Моя библиотека', 'Сохраняй книги в личные списки, отмечай прогресс и ставь закладки прямо в тексте главы.', ['Статусы «Читаю», «В планах», «Прочитано» и «Брошено»', 'Прогресс чтения между устройствами', 'Закладки с заметками и переходом к месту в главе']],
+    friends: ['Друзья и сообщество', 'Ищи других читателей, отправляй и принимай заявки, смотри их публичные профили и отзывы.', ['Поиск читателей', 'Входящие и исходящие заявки', 'Лента публичной активности друзей']],
+    settings: ['Настройки', 'Подстрой внешний вид сайта и читалки под себя. Настройки чтения сохраняются в браузере.', ['Тёмная и светлая тема', 'Размер и тип шрифта, межстрочный интервал и ширина текста', 'Фон страницы чтения и настройки аккаунта']],
+    studio: ['Студия автора', 'Авторское пространство для собственных книг и материалов. Черновики доступны только их владельцам.', ['Создание и редактирование книг', 'Главы и план/сюжет книги', 'Загрузка обложек, фото, аудио и видео']]
+  };
+  const x = info[kind] || info.profile;
+  return '<div class="wrap guest-preview-page"><div class="breadcrumbs"><a onclick="navigate(\\'home\\')">Главная</a><span>/</span><span>' + x[0] + '</span></div>'
+    + '<section class="guest-preview"><div class="home-eyebrow">ВОЗМОЖНОСТИ LECTORIA</div><h1>' + x[0] + '</h1><p class="guest-preview-lead">' + x[1] + '</p>'
+    + '<div class="guest-preview-list">' + x[2].map((v,i) => '<div class="guest-preview-row"><span>' + (i+1) + '</span><b>' + v + '</b></div>').join('') + '</div>'
+    + '<div class="guest-preview-note"><b>Сейчас ты просматриваешь сайт как гость.</b><p>Эта страница показывает назначение раздела, но не открывает личные данные и не создаёт тестовые записи. После входа здесь появятся твои собственные данные и инструменты.</p></div>'
+    + '<div class="home-hero-actions"><button class="btn-primary" onclick="navigate(\\'login\\')">Войти или зарегистрироваться</button><button class="btn-ghost" onclick="navigate(\\'catalog\\')">Продолжить просмотр книг</button></div></section></div>';
+}
+
 function homeReaderHero() {
   const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
   const h = new Date().getHours();
@@ -1506,7 +1536,8 @@ function tabsBar(items, cur, fn) {
   return '<div class="set-tabs" role="tablist">' + items.map(t => '<button class="stab' + (cur === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (cur === t[0]) + '" onclick="' + fn + '(this.dataset.k)" data-k="' + t[0] + '">' + esc(t[1]) + (t[2] ? '<span class="bdg">' + t[2] + '</span>' : '') + '</button>').join('') + '</div>';
 }
 function renderProfile() {
-  if (!authed() || (route.userId && route.userId !== myId())) return renderProfileLegacy();
+  if (!authed()) return renderGuestFeature('profile');
+  if (route.userId && route.userId !== myId()) return renderProfileLegacy();
   const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
   const avUrl = (profile && profile.avatar_url) || '';
   const av = avUrl ? '<img class="prof-av" src="' + esc(avUrl) + '" alt="">' : '<span class="prof-av" aria-hidden="true">' + esc(name.slice(0, 1).toUpperCase()) + '</span>';
@@ -1553,8 +1584,8 @@ function refreshSettingsRead() {
 }
 (function () { const orig = setRead; setRead = function () { const r = orig.apply(this, arguments); refreshSettingsRead(); return r; }; })();
 function renderSettings() {
+  if (!authed()) return renderGuestFeature('settings');
   const legacy = renderSettingsLegacy();
-  if (!authed()) return legacy;
   const sp = splitSections(legacy);
   if (!sp) return legacy;
   const by = { profile: '', security: '', site: '' };
@@ -1581,8 +1612,8 @@ function renderSettings() {
 let friendsTab = 'friends';
 function setFriendsTab(k) { friendsTab = k; render(); }
 function renderFriends() {
+  if (!authed()) return renderGuestFeature('friends');
   const legacy = renderFriendsLegacy();
-  if (!authed()) return legacy;
   const sp = splitSections(legacy);
   if (!sp) return legacy;
   const by = {}; sp.secs.forEach(x => { by[x.title] = x.html; });
@@ -1733,6 +1764,7 @@ function renderHome() {
   const isReader = authed();
   return '<div class="wrap">'
     + (isReader ? homeReaderHero() : homeGuestHero())
+     + (!isReader ? homeGuestFeatures() : '')
     + customBlock
     + (isReader ? homeContinue() + homeReaderShelf() + homeReaderUpdates() + homeReaderBookmarks()
       : '<section class="home-section"><div class="home-section-head"><h2>Новые главы</h2></div>' + homeLatestChapters(null, 6) + '</section>' + homeTopRated() + homeRecent())
