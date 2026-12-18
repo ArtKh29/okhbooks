@@ -110,6 +110,7 @@ jobs:
               "design-2 settings preserve legacy account controls": "function renderSettingsLegacy()" in s and "function renderSettings()" in s and "saveProfileVisibility(this.checked)" in s and "changePassword()" in s,
               "design-2 friends preserve all three legacy sections": "function renderFriendsLegacy()" in s and "function renderFriends()" in s and "Входящие заявки" in s and "Мои друзья" in s and "Найти людей" in s,
               "design-2 tab controls have visible active styling": ".stab.on{" in s and "function setSettingsTab(k)" in s and "function setFriendsTab(k)" in s,
+              "design-2 profile shows planned books and avoids false empty state": "row('В планах', planned, 'planned')" in s and "!reading.length && !done.length && !planned.length" in s,
           }
           for label, ok in checks.items():
               print(("PASS" if ok else "FAIL") + " - " + label)
