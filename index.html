@@ -636,6 +636,20 @@ img,video{max-width:100%}
   .hdr-in .catalog-nav{order:5;flex:0 0 auto;margin-left:auto}
 }
 
+
+/* design-2 merge: profile, settings and friends */
+.prof-card{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.prof-av{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;background:var(--accent);display:grid;place-items:center;font-size:32px;font-weight:700;color:#fff}
+.prof-main{flex:1;min-width:200px}.prof-name{font-family:var(--f-head);font-style:italic;font-weight:700;font-size:30px;line-height:1.15;overflow-wrap:anywhere}
+.prof-meta{color:var(--dim);font-size:13px;margin-top:6px}.prof-act{display:flex;gap:8px;flex-wrap:wrap}
+.prof-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 0 6px}
+.prof-stat{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.prof-stat b{display:block;font-size:22px;font-family:var(--f-head)}.prof-stat span{color:var(--muted);font-size:12.5px}
+.prof-empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.set-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;overflow-x:auto}.set-tabs .stab{flex:none}.stab .bdg{display:inline-block;min-width:18px;padding:0 6px;margin-left:8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;line-height:18px}
+.set-seg{display:flex;gap:6px;flex-wrap:wrap}.set-lb{display:block;font-size:12.5px;color:var(--dim);margin:0 0 6px}
+.rpreview{max-width:var(--rw,720px);margin-top:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card,var(--panel));transition:max-width .3s var(--ease),font-size .2s}
+.rpreview.paper{background:#F0E7D8;color:#2B2620;border-color:#d8c9ae}
+@media(max-width:560px){.prof-card{padding:18px}.prof-name{font-size:24px}}
 </style>
 </head>
 <body>
@@ -680,7 +694,7 @@ const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
 const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-12-17-lectoria-design-integration-4-mobile-header-fix';
+const APP_VERSION = 'v2026-12-18-lectoria-profile-settings-friends';
 
 async function checkVersion() {
   try {
@@ -926,7 +940,7 @@ function friendRowHtml(id, actions) {
     + '<div class="acts">' + actions + '</div></div>';
 }
 
-function renderFriends() {
+function renderFriendsLegacy() {
   if (!authed()) return renderLogin();
   const me = myId();
   const all = data.friends || [];
@@ -964,7 +978,7 @@ function renderFriends() {
     + '<div class="settings-sec"><h3>Мои друзья</h3>'
     + (friends.length ? '<div class="list">' + friends.map(f => friendRowHtml(f.requester_id === me ? f.addressee_id : f.requester_id,
         '<button class="btn-ghost btn-sm" onclick="removeFriendship(\'' + f.id + '\')">Убрать</button>')).join('') + '</div>'
-      : '<div class="hint">Пока никого — найди людей выше и добавь.</div>')
+      : '<div class="hint">Пока никого — открой вкладку «Найти людей» и добавь.</div>')
     + '</div>'
     + '</div></div>';
 }
@@ -1476,6 +1490,107 @@ function homeReaderHero() {
     + '<div class="home-hero-actions"><button class="btn-primary" onclick="homeScrollCatalog()">Найти следующую историю</button>'
     + '<button class="btn-ghost" onclick="navigate(\'marks\',{status:\'reading\'})">Моя полка</button></div>'
     + '</div>' + homeHeroArt() + '</section>';
+}
+
+// ---------- design-2 merge: profile, settings, friends ----------
+function splitSections(html) {
+  const parts = html.split('<div class="settings-sec">'), tail = '</div></div>';
+  if (parts.length < 2) return null;
+  const last = parts[parts.length - 1];
+  if (!last.endsWith(tail)) return null;
+  parts[parts.length - 1] = last.slice(0, -tail.length);
+  const secs = parts.slice(1).map(x => { const m = x.match(/^<h3>([^<]*)<\/h3>/); return { title: m ? m[1] : '', html: '<div class="settings-sec">' + x }; });
+  return { head: parts[0], secs: secs, tail: tail };
+}
+function tabsBar(items, cur, fn) {
+  return '<div class="set-tabs" role="tablist">' + items.map(t => '<button class="stab' + (cur === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (cur === t[0]) + '" onclick="' + fn + '(this.dataset.k)" data-k="' + t[0] + '">' + esc(t[1]) + (t[2] ? '<span class="bdg">' + t[2] + '</span>' : '') + '</button>').join('') + '</div>';
+}
+function renderProfile() {
+  if (!authed() || (route.userId && route.userId !== myId())) return renderProfileLegacy();
+  const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
+  const avUrl = (profile && profile.avatar_url) || '';
+  const av = avUrl ? '<img class="prof-av" src="' + esc(avUrl) + '" alt="">' : '<span class="prof-av" aria-hidden="true">' + esc(name.slice(0, 1).toUpperCase()) + '</span>';
+  const mm = (data.marks && data.marks[myId()]) || {};
+  const by = st => pubBooks().filter(b => mm[b.id] === st);
+  const reading = by('reading'), done = by('read'), planned = by('planned');
+  const since = session.user.created_at ? fmtDate(session.user.created_at) : '';
+  const stat = (n, l) => '<div class="prof-stat"><b>' + n + '</b><span>' + l + '</span></div>';
+  const row = (title, list, st) => list.length ? '<div class="home-section-head" style="margin-top:26px"><h2>' + title + '</h2><a onclick="navigate(\\'marks\\',{status:\\'' + st + '\\'})">Вся библиотека →</a></div><div class="grid">' + list.slice(0, 6).map(b => bookCard(b)).join('') + '</div>' : '';
+  const reviewCount = (data.reviews || []).filter(r => r.user_id === myId()).length;
+  const acts = '<button class="btn-primary" onclick="openSettings(\\'profile\\')">Настройки</button>'
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\\'admin\\')">Студия</button>' : '')
+    + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\\'author\\')">Моя рукопись</button>' : '');
+  const vis = (profile && profile.is_public === false) ? 'профиль скрыт' : 'профиль виден другим';
+  return '<div class="wrap"><div class="admin" style="padding-top:26px;max-width:980px"><div class="prof-card">' + av
+    + '<div class="prof-main"><div class="prof-name">' + esc(name) + '</div><div class="prof-meta">' + (since ? 'с нами с ' + esc(since) + ' · ' : '') + vis + '</div></div><div class="prof-act">' + acts + '</div></div>'
+    + '<div class="prof-stats">' + stat(reading.length, 'читаю') + stat(done.length, 'прочитано') + stat(planned.length, 'в планах') + stat(reviewCount, 'отзывов') + stat((data.bookmarks || []).length, 'закладок') + '</div>'
+    + row('Читаю сейчас', reading, 'reading') + row('Прочитано', done, 'read')
+    + (!reading.length && !done.length ? '<div class="prof-empty"><span>Здесь появятся книги, которые ты читаешь и прочитал.</span><button class="btn-ghost" onclick="navigate(\\'catalog\\')">Открыть каталог</button></div>' : '')
+    + renderProfileReviews() + '</div></div>';
+}
+let settingsTab = 'profile';
+function setSettingsTab(k) { settingsTab = k; render(); }
+function openSettings(k) { if (k) settingsTab = k; navigate('settings'); }
+function setThemeTo(t) {
+  const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  if (cur !== t) toggleTheme();
+  else render();
+}
+function applyReadPreview() {
+  const el = document.getElementById('readPreview');
+  if (!el) return;
+  const p = readPrefs();
+  el.style.setProperty('--rw', p.w + 'px');
+  el.style.fontSize = p.fs + 'px';
+  el.style.lineHeight = String(p.lh);
+  el.style.fontFamily = p.serif ? 'var(--f-read)' : 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  el.classList.toggle('paper', !!p.paper);
+}
+function refreshSettingsRead() {
+  const box = document.getElementById('setReadBox');
+  if (box) box.innerHTML = readerPanelHtml();
+  applyReadPreview();
+}
+(function () { const orig = setRead; setRead = function () { const r = orig.apply(this, arguments); refreshSettingsRead(); return r; }; })();
+function renderSettings() {
+  const legacy = renderSettingsLegacy();
+  if (!authed()) return legacy;
+  const sp = splitSections(legacy);
+  if (!sp) return legacy;
+  const by = { profile: '', security: '', site: '' };
+  sp.secs.forEach(x => { const k = /Безопас|Пароль/i.test(x.title) ? 'security' : /Сайт/i.test(x.title) ? 'site' : 'profile'; by[k] += x.html; });
+  const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const seg = (t, l) => '<button class="stab' + (theme === t ? ' on' : '') + '" onclick="setThemeTo(\\'' + t + '\\')">' + l + '</button>';
+  const appearance = '<div class="settings-sec"><h3>Внешний вид</h3><span class="set-lb">Тема сайта</span><div class="set-seg">' + seg('dark', 'Тёмная') + seg('light', 'Светлая') + '</div><div class="hint" style="margin-top:10px">Тема сохраняется в этом браузере.</div></div>';
+  const reading = '<div class="settings-sec"><h3>Чтение</h3><div id="setReadBox">' + readerPanelHtml() + '</div><span class="set-lb" style="margin-top:16px">Так будет выглядеть текст</span>'
+    + '<div class="rpreview" id="readPreview">Соль осела на плечах, как пыль на старых пластинках. Он стоял у самой кромки и слушал, как вода разбирает берег по кусочкам.</div>'
+    + '<div class="hint" style="margin-top:10px">Те же настройки доступны в читалке. Они сохраняются в этом браузере.</div></div>';
+  const account = '<div class="settings-sec"><h3>Аккаунт</h3><div class="pemail" style="margin-bottom:12px">' + esc(session.user.email || '') + '</div><div class="prof-act">'
+    + '<button class="btn-ghost" onclick="navigate(\\'profile\\')">Открыть профиль</button>'
+    + (isAdmin() ? '<button class="btn-ghost" onclick="navigate(\\'admin\\')">Студия</button>' : '')
+    + (canEditManuscript() ? '<button class="btn-ghost" onclick="navigate(\\'author\\')">Моя рукопись</button>' : '')
+    + '<button class="btn-danger" onclick="signOut()">Выйти</button></div></div>';
+  const tabs = [['profile', 'Профиль'], ['security', 'Безопасность'], ['appearance', 'Внешний вид'], ['reading', 'Чтение'], ['account', 'Аккаунт']];
+  if (by.site) tabs.push(['site', 'Сайт']);
+  if (!tabs.some(t => t[0] === settingsTab)) settingsTab = 'profile';
+  const body = { profile: by.profile, security: by.security, appearance, reading, account, site: by.site };
+  return sp.head + tabsBar(tabs, settingsTab, 'setSettingsTab') + (body[settingsTab] || by.profile) + sp.tail;
+}
+let friendsTab = 'friends';
+function setFriendsTab(k) { friendsTab = k; render(); }
+function renderFriends() {
+  const legacy = renderFriendsLegacy();
+  if (!authed()) return legacy;
+  const sp = splitSections(legacy);
+  if (!sp) return legacy;
+  const by = {}; sp.secs.forEach(x => { by[x.title] = x.html; });
+  const me = myId(), all = data.friends || [];
+  const nf = all.filter(f => f.status === 'accepted').length;
+  const inc = all.filter(f => f.status === 'pending' && f.addressee_id === me).length;
+  const tabs = [['friends', 'Друзья' + (nf ? ' · ' + nf : '')], ['requests', 'Заявки', inc || ''], ['find', 'Найти людей']];
+  if (!tabs.some(t => t[0] === friendsTab)) friendsTab = 'friends';
+  const body = { friends: by['Мои друзья'] || '', requests: (by['Входящие заявки'] || '') + (by['Исходящие'] || ''), find: by['Найти людей'] || '' };
+  return sp.head + tabsBar(tabs, friendsTab, 'setFriendsTab') + (body[friendsTab] || legacy) + sp.tail;
 }
 
 function homeScrollCatalog() {
@@ -2182,7 +2297,7 @@ function renderFriendProfile(uid) {
   return '<div class="wrap"><div class="reader" style="max-width:620px"><a class="back" onclick="navigate(\'friends\')">← Друзья</a><h1 style="margin-top:20px">Профиль читателя</h1><div class="profile-card">' + avatar + '<div><strong>' + esc(name) + '</strong><div class="pmeta">Друг</div></div></div><section class="profile-reviews"><div class="section-head"><h2>Публичные отзывы</h2><span class="count">' + mine.length + '</span></div>' + (mine.length ? mine.map(r => { const b=getBook(r.book_id); return '<article class="profile-review"><div class="profile-review-head">' + (r.rating ? '★ ' + Number(r.rating) + '/5 · ' : '') + esc(homeRelativeTime(r.updated_at || r.created_at)) + '</div><div class="profile-review-title">' + esc(b.title) + '</div>' + (r.text ? '<div class="profile-review-text">' + esc(r.text.length > 420 ? r.text.slice(0,420).trimEnd() + '…' : r.text) + '</div>' : '') + '<div class="profile-review-actions"><button class="btn-ghost btn-sm" onclick="navigate(\'book\',{bookId:\'' + esc(b.id) + '\'})">Открыть книгу</button></div></article>'; }).join('') : '<div class="empty"><p>Пока нет публичных отзывов.</p></div>') + '</section></div></div>';
 }
 
-function renderProfile() {
+function renderProfileLegacy() {
   if (!authed()) return renderLogin();
   if (route.userId && route.userId !== myId()) return renderFriendProfile(route.userId);
   const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
@@ -2283,7 +2398,7 @@ async function signOut() {
   toast('Вы вышли');
 }
 
-function renderSettings() {
+function renderSettingsLegacy() {
   if (!authed()) return renderLogin();
   const name = (profile && profile.display_name) || (session.user.email || '').split('@')[0];
   const avUrl = (profile && profile.avatar_url) || '';
