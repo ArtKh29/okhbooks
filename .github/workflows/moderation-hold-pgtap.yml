@@ -119,6 +119,9 @@ jobs:
               "guest bookmark action opens the guest feature preview": "if (!authed()) { navigate('marks'); return; }" in s,
               "book page explains the personal-library gate": "Личная полка доступна после входа." in s,
               "guest review form links to sign-in": "Оставлять оценки и отзывы можно после входа." in s,
+              "reader local progress stores a timestamp": "function writeLocalReaderProgress(key, percent)" in s and "updatedAt: new Date().toISOString()" in s,
+              "reader restore compares local and cloud timestamps": "remoteTime >= localTime" in s and "function readLocalReaderProgress(key)" in s,
+              "reader scroll and navigation flush use timestamped local saves": s.count("writeLocalReaderProgress(key, pct)") >= 2,
           }
           for label, ok in checks.items():
               print(("PASS" if ok else "FAIL") + " - " + label)
