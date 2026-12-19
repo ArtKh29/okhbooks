@@ -320,7 +320,7 @@ html[data-theme="light"] .hero p{color:#e9e9ee}
 .nav2 .chapter-nav-btn{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:auto;min-height:54px;padding:9px 14px;text-align:left}
 .nav2 .chapter-nav-btn.next{text-align:right;align-items:flex-end}
 .nav2 .chapter-nav-btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--dim)}
-.nav2 .chapter-nav-index{align-self:center;white-space:nowrap;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:none;padding:8px 4px}
+.nav2 .chapter-nav-index{align-self:center;white-space:nowrap;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:none;padding:8px 4px;border:0;background:transparent;font:inherit}.nav2 .chapter-nav-index:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .nav2 .chapter-nav-index:hover{color:var(--ink)}
 @media(max-width:560px){.nav2{gap:6px}.nav2 .chapter-nav-btn{padding:8px 10px}.nav2 .chapter-nav-index{font-size:11px}}
 /* защита от горизонтальной прокрутки */
@@ -695,7 +695,7 @@ const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
 const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-12-18-lectoria-profile-settings-friends';
+const APP_VERSION = 'v2026-12-19-lectoria-reader-progress-sync';
 
 async function checkVersion() {
   try {
@@ -2008,7 +2008,7 @@ function renderChapter() {
       + '</div></div>' : '')
     + '<div class="nav2">'
     + '<button class="chapter-nav-btn prev" ' + (prev ? 'onclick="navigate(\'chapter\',{chapterId:\'' + prev.id + '\'})" aria-label="Предыдущая глава: ' + esc(prev.title) + '"' : 'disabled aria-label="Это первая глава"') + '><span>← Предыдущая</span>' + (prev ? '<small>' + esc(prev.title) + '</small>' : '<small>Начало книги</small>') + '</button>'
-    + '<a class="chapter-nav-index" onclick="navigate(\'book\',{bookId:\'' + chapter.bookId + '\'})">Оглавление</a>'
+    + '<button type="button" class="chapter-nav-index" onclick="navigate(\'book\',{bookId:\'' + chapter.bookId + '\'})">Оглавление</button>'
     + '<button class="chapter-nav-btn next" ' + (next ? 'onclick="navigate(\'chapter\',{chapterId:\'' + next.id + '\'})" aria-label="Следующая глава: ' + esc(next.title) + '"' : 'disabled aria-label="Это последняя глава"') + '><span>Следующая →</span>' + (next ? '<small>' + esc(next.title) + '</small>' : '<small>Конец книги</small>') + '</button>'
     + '</div></div></div>';
 }
@@ -3868,6 +3868,32 @@ document.addEventListener('click', function (e) {
 });
 
 let readerScrollHandler = null, readerLsTimer = null, readerDbTimer = null, readerFlushHandler = null;
+
+// Локальная позиция хранится с меткой времени. Числовые значения из старых версий
+// читаются как legacy без даты и не перетирают более свежий прогресс из БД.
+function readLocalReaderProgress(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && Number.isFinite(Number(parsed.percent))) {
+        return { percent: Math.max(0, Math.min(100, Number(parsed.percent))), updatedAt: parsed.updatedAt || null };
+      }
+    } catch (e) {}
+    const legacy = Number(raw);
+    return Number.isFinite(legacy) ? { percent: Math.max(0, Math.min(100, legacy)), updatedAt: null } : null;
+  } catch (e) { return null; }
+}
+function writeLocalReaderProgress(key, percent) {
+  try {
+    localStorage.setItem(key, JSON.stringify({
+      percent: Math.max(0, Math.min(100, Number(percent) || 0)),
+      updatedAt: new Date().toISOString()
+    }));
+  } catch (e) {}
+}
+
 function initReader() {
   dropReaderScroll();
   applyReadPrefs();
@@ -3875,16 +3901,21 @@ function initReader() {
   if (!chId) return;
   const readerUserId = myId();
   const key = 'okh_pos_' + (readerUserId || 'guest') + '_' + chId;
-  // позиция: localStorage этого браузера, иначе — из базы (другое устройство)
+  // Для авторизованного пользователя выбираем более свежую позицию между устройством и БД.
   let saved = 0;
   const jump = route.jumpTo;
   route.jumpTo = null;
   if (jump != null) saved = jump;
-  else try { saved = parseFloat(localStorage.getItem(key) || '0') || 0; } catch (e) {}
-  if (!saved && jump == null) {
+  else {
+    const local = readLocalReaderProgress(key);
     const ch0 = chapterById(chId);
-    const pr = ch0 ? myProgressMap()[ch0.bookId] : null;
-    if (pr && pr.chapterId === chId) saved = pr.percent || 0;
+    const remote = ch0 ? myProgressMap()[ch0.bookId] : null;
+    const remoteMatches = !!(remote && remote.chapterId === chId);
+    if (remoteMatches) {
+      const localTime = local && local.updatedAt ? (Date.parse(local.updatedAt) || 0) : 0;
+      const remoteTime = remote.updatedAt ? (Date.parse(remote.updatedAt) || 0) : 0;
+      saved = (!local || remoteTime >= localTime) ? (remote.percent || 0) : local.percent;
+    } else if (local) saved = local.percent;
   }
   if (saved > 2 || jump != null) setTimeout(function () {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -3902,7 +3933,7 @@ function initReader() {
     // первый вызов — просто отрисовка: он не должен затирать сохранённое место нулём
     if (first) { first = false; if (saved > 2) return; }
     clearTimeout(readerLsTimer);
-    readerLsTimer = setTimeout(function () { try { localStorage.setItem(key, String(pct)); } catch (e) {} }, 220);
+    readerLsTimer = setTimeout(function () { writeLocalReaderProgress(key, pct); }, 220);
     clearTimeout(readerDbTimer);
     readerDbTimer = setTimeout(function () { saveProgressToDb(chId, pct, readerUserId); }, 1500);
   };
@@ -3910,7 +3941,7 @@ function initReader() {
     const d = document.documentElement;
     const max = d.scrollHeight - innerHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0;
-    try { localStorage.setItem(key, String(pct)); } catch (e) {}
+    writeLocalReaderProgress(key, pct);
     saveProgressToDb(chId, pct, readerUserId);
   };
   addEventListener('scroll', readerScrollHandler, { passive: true });
