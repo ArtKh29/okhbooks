@@ -695,7 +695,7 @@ const SUPA_URL = 'https://qaxtkvqtskxpwmhfodah.supabase.co';
 const SUPA_KEY = 'sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H'; // publishable-ключ проекта
 const SITE = 'LECTORIA';
 // ВАЖНО: при каждом деплое менять APP_VERSION и файл version.txt одинаково.
-const APP_VERSION = 'v2026-12-18-lectoria-profile-settings-friends';
+const APP_VERSION = 'v2026-12-19-lectoria-reader-progress-sync';
 
 async function checkVersion() {
   try {
@@ -3868,6 +3868,32 @@ document.addEventListener('click', function (e) {
 });
 
 let readerScrollHandler = null, readerLsTimer = null, readerDbTimer = null, readerFlushHandler = null;
+
+// Локальная позиция хранится с меткой времени. Числовые значения из старых версий
+// читаются как legacy без даты и не перетирают более свежий прогресс из БД.
+function readLocalReaderProgress(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && Number.isFinite(Number(parsed.percent))) {
+        return { percent: Math.max(0, Math.min(100, Number(parsed.percent))), updatedAt: parsed.updatedAt || null };
+      }
+    } catch (e) {}
+    const legacy = Number(raw);
+    return Number.isFinite(legacy) ? { percent: Math.max(0, Math.min(100, legacy)), updatedAt: null } : null;
+  } catch (e) { return null; }
+}
+function writeLocalReaderProgress(key, percent) {
+  try {
+    localStorage.setItem(key, JSON.stringify({
+      percent: Math.max(0, Math.min(100, Number(percent) || 0)),
+      updatedAt: new Date().toISOString()
+    }));
+  } catch (e) {}
+}
+
 function initReader() {
   dropReaderScroll();
   applyReadPrefs();
@@ -3875,16 +3901,21 @@ function initReader() {
   if (!chId) return;
   const readerUserId = myId();
   const key = 'okh_pos_' + (readerUserId || 'guest') + '_' + chId;
-  // позиция: localStorage этого браузера, иначе — из базы (другое устройство)
+  // Для авторизованного пользователя выбираем более свежую позицию между устройством и БД.
   let saved = 0;
   const jump = route.jumpTo;
   route.jumpTo = null;
   if (jump != null) saved = jump;
-  else try { saved = parseFloat(localStorage.getItem(key) || '0') || 0; } catch (e) {}
-  if (!saved && jump == null) {
+  else {
+    const local = readLocalReaderProgress(key);
     const ch0 = chapterById(chId);
-    const pr = ch0 ? myProgressMap()[ch0.bookId] : null;
-    if (pr && pr.chapterId === chId) saved = pr.percent || 0;
+    const remote = ch0 ? myProgressMap()[ch0.bookId] : null;
+    const remoteMatches = !!(remote && remote.chapterId === chId);
+    if (remoteMatches) {
+      const localTime = local && local.updatedAt ? (Date.parse(local.updatedAt) || 0) : 0;
+      const remoteTime = remote.updatedAt ? (Date.parse(remote.updatedAt) || 0) : 0;
+      saved = (!local || remoteTime >= localTime) ? (remote.percent || 0) : local.percent;
+    } else if (local) saved = local.percent;
   }
   if (saved > 2 || jump != null) setTimeout(function () {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -3902,7 +3933,7 @@ function initReader() {
     // первый вызов — просто отрисовка: он не должен затирать сохранённое место нулём
     if (first) { first = false; if (saved > 2) return; }
     clearTimeout(readerLsTimer);
-    readerLsTimer = setTimeout(function () { try { localStorage.setItem(key, String(pct)); } catch (e) {} }, 220);
+    readerLsTimer = setTimeout(function () { writeLocalReaderProgress(key, pct); }, 220);
     clearTimeout(readerDbTimer);
     readerDbTimer = setTimeout(function () { saveProgressToDb(chId, pct, readerUserId); }, 1500);
   };
