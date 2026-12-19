@@ -320,7 +320,7 @@ html[data-theme="light"] .hero p{color:#e9e9ee}
 .nav2 .chapter-nav-btn{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:auto;min-height:54px;padding:9px 14px;text-align:left}
 .nav2 .chapter-nav-btn.next{text-align:right;align-items:flex-end}
 .nav2 .chapter-nav-btn small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--dim)}
-.nav2 .chapter-nav-index{align-self:center;white-space:nowrap;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:none;padding:8px 4px}
+.nav2 .chapter-nav-index{align-self:center;white-space:nowrap;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:none;padding:8px 4px;border:0;background:transparent;font:inherit}.nav2 .chapter-nav-index:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .nav2 .chapter-nav-index:hover{color:var(--ink)}
 @media(max-width:560px){.nav2{gap:6px}.nav2 .chapter-nav-btn{padding:8px 10px}.nav2 .chapter-nav-index{font-size:11px}}
 /* защита от горизонтальной прокрутки */
@@ -2008,7 +2008,7 @@ function renderChapter() {
       + '</div></div>' : '')
     + '<div class="nav2">'
     + '<button class="chapter-nav-btn prev" ' + (prev ? 'onclick="navigate(\'chapter\',{chapterId:\'' + prev.id + '\'})" aria-label="Предыдущая глава: ' + esc(prev.title) + '"' : 'disabled aria-label="Это первая глава"') + '><span>← Предыдущая</span>' + (prev ? '<small>' + esc(prev.title) + '</small>' : '<small>Начало книги</small>') + '</button>'
-    + '<a class="chapter-nav-index" onclick="navigate(\'book\',{bookId:\'' + chapter.bookId + '\'})">Оглавление</a>'
+    + '<button type="button" class="chapter-nav-index" onclick="navigate(\'book\',{bookId:\'' + chapter.bookId + '\'})">Оглавление</button>'
     + '<button class="chapter-nav-btn next" ' + (next ? 'onclick="navigate(\'chapter\',{chapterId:\'' + next.id + '\'})" aria-label="Следующая глава: ' + esc(next.title) + '"' : 'disabled aria-label="Это последняя глава"') + '><span>Следующая →</span>' + (next ? '<small>' + esc(next.title) + '</small>' : '<small>Конец книги</small>') + '</button>'
     + '</div></div></div>';
 }
