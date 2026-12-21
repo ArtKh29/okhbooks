@@ -1,1 +1,1 @@
-v2026-12-19-lectoria-reader-progress-sync
+v2026-12-21-lectoria-4.25-transition
