@@ -29,7 +29,7 @@ const chapterRow={id:chapter,book_id:book,num:1,title:'Первая глава',
  await page.getByLabel('Моя оценка').selectOption('5');await page.getByLabel('Мой отзыв').fill('Проверочный отзыв');await page.getByRole('button',{name:'Сохранить отзыв'}).click();await page.getByText('Отзыв сохранён').waitFor();
  await page.getByRole('link',{name:'Начать читать'}).click();await page.getByRole('button',{name:'Сохранить позицию'}).click();await page.getByText('Позиция сохранена').waitFor();
  await page.getByRole('link',{name:'Моя полка',exact:true}).click();await page.getByRole('link',{name:'Тестовая книга',exact:true}).waitFor();
- await page.getByRole('link',{name:'Студия автора',exact:true}).click();await page.getByRole('link',{name:/Тестовая книга/}).click();await page.getByText('1. Первая глава').waitFor();
+ await page.getByRole('link',{name:'Студия автора',exact:true}).click();await page.getByRole('link',{name:'Тестовая книга · Опубликовано',exact:true}).click();await page.getByText('1. Первая глава').waitFor();
  await page.getByRole('link',{name:'Профиль',exact:true}).click();await page.getByRole('button',{name:'Выйти',exact:true}).click();await page.getByRole('link',{name:'Войти',exact:true}).waitFor();
  assert.deepEqual([...new Set(writes)].sort(),['book_marks','reading_progress','reviews']);assert.deepEqual(errors,[]);console.log('PASS: SDK login, shelf, review, progress, studio list, sign-out (mocked network)');
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
