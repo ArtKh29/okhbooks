@@ -11,6 +11,7 @@
     return null;
   }
   if(typeof module!=='undefined'&&module.exports){module.exports={target};return}
-  const next=target(root.location.href);
-  if(next){root.lectoriaRedirecting=true;root.location.replace(next)}
+  function redirect(){const next=target(root.location.href);if(next&&!root.lectoriaRedirecting){root.lectoriaRedirecting=true;root.location.replace(next)}}
+  root.addEventListener('hashchange',redirect);
+  redirect();
 })(globalThis);
