@@ -51,7 +51,7 @@ async function documentText(file,onProgress){
  if(/\.docx$/i.test(file.name)){if(file.size>12000000)throw Error('DOCX до 12 МБ');const xml=await docxXml(await file.arrayBuffer());if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('Недопустимый XML');const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('Повреждён XML');const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';const lines=[...doc.getElementsByTagNameNS(ns,'p')].map(p=>[...p.getElementsByTagNameNS(ns,'t')].map(t=>t.textContent).join(''));return lines.join('\n\n')}
  if(!/\.(txt|md)$/i.test(file.name)||file.size>4000000)throw Error('Поддерживаются TXT, MD, DOCX и PDF');return file.text();
 }
-function findReplace(text,query,replacement){if(!query)return {text,count:0};const pieces=text.split(query),count=pieces.length-1;return {text:pieces.join(replacement),count}}
+function findReplace(text,query,replacement){if(!query)return {text,count:0};const pieces=text.split(query),count=pieces.length-1;if(text.length+count*(replacement.length-query.length)>max)throw Error('Текст слишком длинный');return {text:pieces.join(replacement),count}}
 function quoteSelection(text){return text.split('\n').map(l=>l.trim()?'«'+l.trim()+'»':l).join('\n')}
 const api={findReplace,quoteSelection,key,read,write,remove,marker,dialogue,paragraphs,validateMedia,documentText,docxXml,max};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LectoriaStudio=Object.freeze(api);

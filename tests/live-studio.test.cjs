@@ -9,3 +9,4 @@ test('DOCX extracts only bounded main XML part',async()=>{const xml='<w:document
 test('oversized DOCX is rejected before loading bytes',async()=>{let called=false;await assert.rejects(S.documentText({name:'large.docx',size:12000001,arrayBuffer(){called=true;return new ArrayBuffer(0)}}));assert.equal(called,false)});
 test('literal replace counts occurrences and does not interpret regex',()=>{assert.deepEqual(S.findReplace('a.b.a','.', '!'),{text:'a!b!a',count:2});assert.deepEqual(S.findReplace('abc','','z'),{text:'abc',count:0});assert.equal(S.quoteSelection('Текст\n\nЕщё'),'«Текст»\n\n«Ещё»')});
 test('oversized PDF rejected before loading parser',async()=>{let called=false;await assert.rejects(S.documentText({name:'large.pdf',size:16000001,arrayBuffer(){called=true}}));assert.equal(called,false)});
+test('replace rejects oversized output before building it',()=>{assert.throws(()=>S.findReplace('a'.repeat(10000),'a','b'.repeat(200)),/слишком длинный/)});
