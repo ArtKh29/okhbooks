@@ -37,6 +37,7 @@ return {
    if(typeof url!=='string'||!url.startsWith(PROJECT+'/storage/v1/object/public/media/'+id+'/'))throw Error('Не удалось получить ссылку');
    return {url,kind:meta.kind};
  },
+ chapterReads:book=>scoped(id=>client.from('chapter_reads').select('chapter_id,chapters!inner(book_id)').eq('user_id',id).eq('chapters.book_id',uuid(book)).limit(1000)),
  chapterRead:chapter=>scoped(id=>client.from('chapter_reads').select('chapter_id').eq('user_id',id).eq('chapter_id',uuid(chapter)).maybeSingle()),
  completeChapter:chapter=>scoped(id=>client.from('chapter_reads').upsert({user_id:id,chapter_id:uuid(chapter)},{onConflict:'user_id,chapter_id',ignoreDuplicates:true})),
  chapterLike:chapter=>scoped(id=>client.from('chapter_likes').select('chapter_id').eq('user_id',id).eq('chapter_id',uuid(chapter)).maybeSingle()),

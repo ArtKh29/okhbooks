@@ -47,7 +47,7 @@ async function docxXml(bytes){
  throw Error('В DOCX не найден текст');
 }
 async function documentText(file){
- if(/\.docx$/i.test(file.name)){const xml=await docxXml(await file.arrayBuffer());if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('Недопустимый XML');const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('Повреждён XML');const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';const lines=[...doc.getElementsByTagNameNS(ns,'p')].map(p=>[...p.getElementsByTagNameNS(ns,'t')].map(t=>t.textContent).join(''));return lines.join('\n\n')}
+ if(/\.docx$/i.test(file.name)){if(file.size>12000000)throw Error('DOCX до 12 МБ');const xml=await docxXml(await file.arrayBuffer());if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('Недопустимый XML');const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('Повреждён XML');const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';const lines=[...doc.getElementsByTagNameNS(ns,'p')].map(p=>[...p.getElementsByTagNameNS(ns,'t')].map(t=>t.textContent).join(''));return lines.join('\n\n')}
  if(!/\.(txt|md)$/i.test(file.name)||file.size>4000000)throw Error('Поддерживаются TXT, MD и DOCX');return file.text();
 }
 const api={key,read,write,remove,marker,dialogue,paragraphs,validateMedia,documentText,docxXml,max};
