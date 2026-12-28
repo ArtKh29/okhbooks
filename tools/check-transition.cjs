@@ -18,3 +18,16 @@ assert.ok(html.includes("object-src 'none'"));
 assert.ok(fs.existsSync('legacy.html'));
 assert.ok(fs.existsSync('version.txt'));
 console.log('PASS: external assets, JS syntax, CSP, SRI and legacy fallback');
+const path = require('node:path');
+for(const [file,source] of [['assets/lectoria.css',css],['assets/lectoria.js',js]]){
+  assert.ok(!/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]{1000,}/.test(source),'Embedded resource remains: '+file);
+  for(const match of source.matchAll(/(?:assets\/)?media\/([a-f0-9]{20}\.(?:webp|woff|mp3|mp4))/g)){
+    const resource=path.join('assets/media',match[1]);
+    const digest=crypto.createHash('sha256').update(fs.readFileSync(resource)).digest('hex');
+    assert.equal(digest.slice(0,20),match[1].split('.')[0],'Asset content hash mismatch');
+  }
+}
+new vm.Script(fs.readFileSync('assets/live-data.js','utf8'));
+new vm.Script(fs.readFileSync('assets/live.js','utf8'));
+assert.ok(fs.existsSync('library.html'));
+console.log('PASS: extracted asset checks, guest catalogue scripts');

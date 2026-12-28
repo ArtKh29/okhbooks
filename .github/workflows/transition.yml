@@ -15,3 +15,19 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-transition.cjs
+      - run: node --test tests/live-data.test.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/library.html >/dev/null && break; sleep 1; done
+          node tests/browser-smoke.cjs
