@@ -24,8 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
-      - run: cmp assets/vendor/supabase.js node_modules/@supabase/supabase-js/dist/umd/supabase.js
+      - run: npm ci --ignore-scripts --omit=optional
+      - run: |
+          cmp assets/vendor/supabase.js node_modules/@supabase/supabase-js/dist/umd/supabase.js
+          cmp assets/vendor/pdfjs/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.min.mjs
+          cmp assets/vendor/pdfjs/pdf.worker.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
@@ -43,6 +46,6 @@ jobs:
           docker run -d --name draft-test -e POSTGRES_PASSWORD=test-only postgres:16
           trap 'docker rm -f draft-test' EXIT
           for i in {1..30}; do docker exec draft-test pg_isready -U postgres && break; sleep 1; done
-          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql supabase/tests/chapter_community_fixture.sql supabase/candidates/2026-12-28-chapter-community.sql supabase/tests/chapter_community_assert.sql; do
+          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql supabase/tests/chapter_community_fixture.sql supabase/candidates/2026-12-28-chapter-community.sql supabase/tests/chapter_community_assert.sql supabase/tests/comment_moderation_fixture.sql supabase/candidates/2026-12-28-comment-moderation.sql supabase/tests/comment_moderation_assert.sql; do
             docker exec -i draft-test psql -v ON_ERROR_STOP=1 -U postgres < "$file"
           done

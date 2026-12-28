@@ -43,6 +43,12 @@ return {
  chapterLike:chapter=>scoped(id=>client.from('chapter_likes').select('chapter_id').eq('user_id',id).eq('chapter_id',uuid(chapter)).maybeSingle()),
  setChapterLike:(chapter,liked)=>scoped(id=>liked?client.from('chapter_likes').upsert({user_id:id,chapter_id:uuid(chapter)},{onConflict:'user_id,chapter_id',ignoreDuplicates:true}):client.from('chapter_likes').delete().eq('user_id',id).eq('chapter_id',uuid(chapter))),
  async addComment(chapter,body){const value=String(body).trim();if(!value||value.length>2000)throw Error('Комментарий от 1 до 2000 символов');return scoped(id=>client.from('chapter_comments').insert({user_id:id,chapter_id:uuid(chapter),body:value}))},
+ isAdmin:()=>scoped(()=>client.rpc('get_my_admin_status')),
+ authorNotices:()=>scoped(id=>client.from('chapter_comments').select('id,user_id,body,created_at,chapters!inner(id,title,book_id,books!inner(id,title,owner_id))').eq('chapters.books.owner_id',id).neq('user_id',id).is('hidden_at',null).order('created_at',{ascending:false}).limit(50)),
+ reportComment:(comment,reason)=>{if(!['spam','abuse','other'].includes(reason))throw Error('Выберите причину');return scoped(id=>client.from('chapter_comment_reports').upsert({reporter_id:id,comment_id:uuid(comment),reason},{onConflict:'reporter_id,comment_id',ignoreDuplicates:true}))},
+ moderationReports:()=>scoped(()=>client.from('chapter_comment_reports').select('id,reason,status,created_at,chapter_comments(id,body,hidden_at,chapter_id)').order('created_at',{ascending:false}).limit(100)),
+ moderateComment:(comment,hide)=>scoped(()=>client.from('chapter_comments').update({hidden_at:hide?new Date().toISOString():null}).eq('id',uuid(comment)).select('id,hidden_at').single()),
+ resolveReport:report=>scoped(()=>client.from('chapter_comment_reports').update({status:'resolved'}).eq('id',uuid(report)).select('id,status').single()),
  deleteComment:comment=>scoped(id=>client.from('chapter_comments').delete().eq('id',uuid(comment)).eq('user_id',id)),
  draftChapter:(book,chapter)=>scoped(id=>client.from('chapters').select('id,book_id,num,title,content,books!inner(owner_id,status)').eq('book_id',uuid(book)).eq('id',uuid(chapter)).eq('books.owner_id',id).maybeSingle()),
  async saveDraft(book,chapter,createNew,title,content,baseTitle,baseContent){
