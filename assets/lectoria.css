@@ -476,3 +476,23 @@ button:hover,a:hover{background:var(--hover);color:var(--text)}.mainbtn,.mainbtn
 
 
 .previewNotice{display:none}body:not(.inbook):not(.writerFocus64):not(:has(#overlay .shade)):not(.accountOpen46) .previewNotice{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px;background:var(--pan);color:var(--dim);border-bottom:1px solid var(--line);font-size:12px}.previewNotice a{color:var(--red);text-decoration:underline}
+/* Profile images are opt-in. Empty profile surfaces follow the active palette. */
+.profileFace47.emptyProfileFace47{background-image:none;background-color:var(--soft);color:var(--dim);border:1px solid var(--line);box-shadow:none}
+.emptyProfileFace47 svg{width:48%;height:48%}
+.prof43.blankProfileBanner47,.setprofile.blankProfileBanner47{background:var(--pan);color:var(--text);border:1px solid var(--line)}
+.prof43.blankProfileBanner47{min-height:210px}
+.prof43.blankProfileBanner47 p,.setprofile.blankProfileBanner47 p{color:inherit;opacity:.8}
+.prof43.blankProfileBanner47 .btn43,.setprofile.blankProfileBanner47 .btn43{background:var(--soft);color:var(--text);border-color:var(--line)}
+.profilePreviewCover47{background-color:var(--soft);border:1px solid var(--line)}
+.profileUploadCover47{display:grid;place-items:center;color:var(--dim);margin:8px 0}
+.profileEdit47 .uploadLabel47{display:inline-flex;margin:8px 8px 8px 0;align-items:center}
+.profileEdit47 .card>small{display:block;color:var(--dim)}
+/* Light theme: coherent surfaces, readable selection, inputs, and focus. */
+body.light44{--bg:#f4f3f1;--pan:#fff;--line:#d5d6db;--soft:#eceef1;--dim:#535761;--text:#20232b;--bar:#fff;--hover:#e6e8ed;--active:#f4dce1;--active-line:#af6876;--active-text:#8b2539;--red:#a12e45;--primary:#a12e45}
+.light44 button:not(.mainbtn):not(.redbtn):hover,.light44 a:not(.mainbtn):hover{background:var(--hover);color:var(--text);border-color:var(--active-line)}
+.light44 .chips .on,.light44 .selected,.light44 .badge{background:var(--active)!important;color:var(--active-text)!important;border-color:var(--active-line)!important}
+.light44 input:not([type=checkbox]):not([type=range]),.light44 select,.light44 textarea{background:var(--pan);color:var(--text);border-color:var(--line)}
+.light44 input::placeholder,.light44 textarea::placeholder{color:var(--dim);opacity:1}
+.light44 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.light44 .prof43.hasProfileBanner47,.light44 .setprofile.hasProfileBanner47{color:white;--dim:#e3e1e6;--red:#ffa4aa}
+.light44 .prof43.hasProfileBanner47 .btn43,.light44 .setprofile.hasProfileBanner47 .btn43{background:#121318c4;color:white;border-color:#fff6}

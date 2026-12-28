@@ -29,3 +29,16 @@ html[data-live-theme=light]{color-scheme:light;--bg:#f4efe8;--pan:#fffaf4;--soft
 /* The shared demo stylesheet declares variables directly on body. Override
    at that same element so actual controls and backgrounds change too. */
 html[data-live-theme=light] body{color-scheme:light;--bg:#f4efe8;--pan:#fffaf4;--soft:#ece4dc;--line:#cfc5bd;--dim:#625b55;--red:#a12c3b;--primary:#a12c3b;--text:#292020;--bar:#fffaf4;--hover:#e7ddd4;--active:#f2d9d8;--active-line:#a12c3b;--active-text:#8a2530;color:var(--text);background:var(--bg)}
+.live-profile-images{position:relative;padding-bottom:48px}
+.live-profile-banner{height:clamp(110px,22vw,200px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--dim)}
+.live-profile-avatar{position:absolute;bottom:0;left:16px;width:92px;height:92px;border:4px solid var(--pan);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--soft);color:var(--dim);font-size:30px}
+.live-profile-banner img,.live-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.live-profile-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live-profile-field{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--pan);align-items:center}
+.live-profile-field label{width:100%;min-width:0}.live-profile-field small{color:var(--dim)}
+@media(max-width:600px){.live-profile-controls{grid-template-columns:1fr}}
+html[data-live-theme=light] body{--bg:#f4f3f1;--pan:#fff;--soft:#eceef1;--line:#d5d6db;--dim:#535761;--red:#a12e45;--primary:#a12e45;--text:#20232b;--bar:#fff;--hover:#e6e8ed;--active:#f4dce1;--active-line:#af6876;--active-text:#8b2539}
+html[data-live-theme=light] input,html[data-live-theme=light] textarea,html[data-live-theme=light] select{background:var(--pan);color:var(--text);border-color:var(--line)}
+html[data-live-theme=light] input::placeholder,html[data-live-theme=light] textarea::placeholder{color:var(--dim);opacity:1}
+html[data-live-theme=light] button:not(.mainbtn):hover,html[data-live-theme=light] a:not(.mainbtn):hover{background:var(--hover);color:var(--text)}
+html[data-live-theme=light] :focus-visible{outline:2px solid var(--red);outline-offset:3px}

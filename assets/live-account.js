@@ -19,6 +19,17 @@ return {
  async logout(){const {error}=await client.auth.signOut({scope:'local'});if(error)throw Error('Не удалось выйти');serial++;set(null)},
  profile:()=>scoped(id=>client.from('profiles').select('id,display_name,avatar_url,is_public').eq('id',id).maybeSingle()),
  async setDisplayName(value){const display_name=String(value).trim();if(!display_name||display_name.length>80)throw Error('Имя должно содержать от 1 до 80 символов');return scoped(id=>client.from('profiles').update({display_name}).eq('id',id).select('id,display_name').single())},
+ profileBanner:()=>scoped(id=>client.from('profiles').select('banner_url').eq('id',id).maybeSingle()),
+ async setProfileImage(type,file){
+   const columns={avatar:'avatar_url',banner:'banner_url'};if(!Object.hasOwn(columns,type))throw Error('Неизвестный тип изображения');
+   const id=uid(),column=columns[type];let url=null;
+   if(file){if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('JPG, PNG или WebP до 5 МБ');const meta=await root.LectoriaStudio.validateMedia(file);if(meta.kind!=='photo')throw Error('Выберите изображение');if(uid()!==id)throw Error('Аккаунт изменился');
+     const path=id+'/'+crypto.randomUUID()+'.'+meta.ext,bucket=client.storage.from('media');
+     await checked(bucket.upload(path,file,{upsert:false,contentType:meta.type,cacheControl:'3600'}));if(uid()!==id)throw Error('Аккаунт изменился');
+     url=bucket.getPublicUrl(path).data?.publicUrl;if(typeof url!=='string'||!url.startsWith(PROJECT+'/storage/v1/object/public/media/'+id+'/'))throw Error('Не удалось получить ссылку');
+   }
+   return scoped(owner=>{if(owner!==id)throw Error('Аккаунт изменился');return client.from('profiles').update({[column]:url}).eq('id',id).select('id,'+column).single()})
+ },
  shelf:()=>scoped(id=>client.from('book_marks').select('book_id,status,updated_at,books(id,title,author,cover_url,status)').eq('user_id',id).order('updated_at',{ascending:false}).limit(100)),
  progressList:()=>scoped(id=>client.from('reading_progress').select('book_id,chapter_id,scroll_percent,updated_at,books(id,title,status)').eq('user_id',id).order('updated_at',{ascending:false}).limit(100)),
  async mark(book){return scoped(id=>client.from('book_marks').select('status').eq('user_id',id).eq('book_id',uuid(book)).maybeSingle())},

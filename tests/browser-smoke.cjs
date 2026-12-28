@@ -21,6 +21,16 @@ for(const width of [320,375,768,1280]){
   await p.goto(origin+'/index.html#38');await p.waitForURL('**/preview-ui.html#38');await p.locator('#app').waitFor();
   await p.waitForFunction(()=>document.querySelector('#app')?.textContent.trim().length>20);
   for(const n of [38,31,40,33,41,42,43]){await p.evaluate(n=>location.hash=n,n);await p.waitForTimeout(150);assert.ok((await p.locator('#app').innerText()).trim(),'empty screen '+n)}
+  if(width===375){
+    await p.evaluate(()=>location.hash=39);await p.locator('.blankProfileBanner47').waitFor();assert.equal(await p.locator('.prof43').evaluate(n=>getComputedStyle(n).backgroundImage),'none');assert.ok(await p.locator('.prof43 .emptyProfileFace47').isVisible());
+    await p.evaluate(()=>location.hash=30);await p.locator('#avatarFile47').waitFor({state:'attached'});assert.equal(await p.locator('.avatarChoice47,.coverChoice47').count(),0);
+    const png=Buffer.from(await p.evaluate(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');x.fillStyle='#387d91';x.fillRect(0,0,64,64);return c.toDataURL('image/png').split(',')[1]}),'base64');
+    await p.locator('#avatarFile47').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:png});await p.getByRole('button',{name:'Убрать аватар'}).waitFor();await p.locator('#bannerFile47').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:png});
+    // File decoding is asynchronous; wait for both independent uploads.
+    await p.getByRole('button',{name:'Убрать аватар'}).waitFor();await p.getByRole('button',{name:'Убрать фон'}).waitFor();
+    await p.getByRole('button',{name:'Сохранить',exact:true}).click();await p.locator('.prof43.hasProfileBanner47').waitFor();await p.reload();await p.locator('.prof43.hasProfileBanner47').waitFor();
+    await p.evaluate(()=>location.hash=30);await p.getByRole('button',{name:'Убрать аватар'}).click();await p.getByRole('button',{name:'Убрать фон'}).click();await p.getByRole('button',{name:'Сохранить',exact:true}).click();await p.locator('.prof43.blankProfileBanner47').waitFor();assert.ok(await p.locator('.prof43 .emptyProfileFace47').isVisible());
+  }
   assert.deepEqual(errors,[]);await p.close();
 }
 console.log('PASS: responsive prototype and live catalogue with mocked REST');
