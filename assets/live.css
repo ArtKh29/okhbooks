@@ -26,3 +26,6 @@ html[data-live-theme=light]{color-scheme:light;--bg:#f4efe8;--pan:#fffaf4;--soft
 .live-reader,.live-form,.live-account,.live-list,.studio-panel{min-width:0}
 .live-form input,.studio-panel input,.live-account input{max-width:100%;box-sizing:border-box}
 @media(max-width:600px){#live{width:calc(100% - 24px);margin-top:20px}.live-header{padding-inline:12px;gap:8px}.live-header nav{margin-left:auto}.live-header nav a{padding:7px}.live-header .brand{font-size:23px}#account-trigger{padding:7px 8px}}
+/* The shared demo stylesheet declares variables directly on body. Override
+   at that same element so actual controls and backgrounds change too. */
+html[data-live-theme=light] body{color-scheme:light;--bg:#f4efe8;--pan:#fffaf4;--soft:#ece4dc;--line:#cfc5bd;--dim:#625b55;--red:#a12c3b;--primary:#a12c3b;--text:#292020;--bar:#fffaf4;--hover:#e7ddd4;--active:#f2d9d8;--active-line:#a12c3b;--active-text:#8a2530;color:var(--text);background:var(--bg)}
