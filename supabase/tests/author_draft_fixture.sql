@@ -1,0 +1,14 @@
+create role anon;
+create role authenticated;
+create schema auth;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true),'')::uuid $$;
+grant usage on schema auth to authenticated,anon;
+create table public.books(id uuid primary key,owner_id uuid not null,status text not null);
+create table public.chapters(id uuid primary key,book_id uuid not null references public.books(id),num integer not null,title text not null,content text not null,sort_order integer not null default 0);
+alter table public.books enable row level security;
+alter table public.chapters enable row level security;
+grant select,insert,update,delete on public.books,public.chapters to authenticated;
+create policy book_select on public.books for select using(status='published' or owner_id=auth.uid());
+create policy book_update on public.books for update using(owner_id=auth.uid()) with check(owner_id=auth.uid());
+create policy chapter_owner on public.chapters for all using(exists(select 1 from public.books b where b.id=book_id and b.owner_id=auth.uid())) with check(exists(select 1 from public.books b where b.id=book_id and b.owner_id=auth.uid()));
+insert into public.books values ('11111111-1111-1111-1111-111111111111','aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','draft'),('22222222-2222-2222-2222-222222222222','bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb','draft'),('33333333-3333-3333-3333-333333333333','aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','published');

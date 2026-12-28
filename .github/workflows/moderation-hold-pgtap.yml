@@ -5,6 +5,7 @@ on:
     branches: [main, feature/design-integration]
     paths:
       - 'index.html'
+      - 'legacy.html'
       - 'supabase/candidates/2026-12-17-books-moderation-hold.sql'
       - 'supabase/tests/**'
       - '.github/workflows/moderation-hold-pgtap.yml'
@@ -13,6 +14,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'legacy.html'
       - 'supabase/candidates/2026-12-17-books-moderation-hold.sql'
       - 'supabase/tests/**'
       - '.github/workflows/moderation-hold-pgtap.yml'
@@ -86,7 +88,7 @@ jobs:
                       self.active = False
 
           parser = Scripts()
-          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          parser.feed(Path("legacy.html").read_text(encoding="utf-8"))
           if not parser.parts:
               raise SystemExit("No inline JavaScript found")
           Path("/tmp/lectoria-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
@@ -95,7 +97,7 @@ jobs:
           node --check /tmp/lectoria-inline.js
           python3 - <<'PY'
           from pathlib import Path
-          s = Path("index.html").read_text(encoding="utf-8")
+          s = Path("legacy.html").read_text(encoding="utf-8")
           start = s.index("function filterBooks()")
           catalog = s.index("if (route.page === 'catalog') { catalogPage = 1; render(); return; }", start)
           fallback = s.index("if (route.page !== 'home') { navigate('home'); return; }", start)
