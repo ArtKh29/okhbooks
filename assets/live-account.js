@@ -28,6 +28,21 @@ return {
  review:book=>scoped(id=>client.from('reviews').select('rating,text').eq('user_id',id).eq('book_id',uuid(book)).maybeSingle()),
  async saveReview(book,rating,body){if(rating!==null&&(!Number.isInteger(rating)||rating<1||rating>5))throw Error('Оценка от 1 до 5');const text=String(body).trim();if(text.length>4000||(!rating&&!text))throw Error('Добавьте оценку или отзыв до 4000 символов');return scoped(id=>client.from('reviews').upsert({user_id:id,book_id:uuid(book),rating,text:text||null,updated_at:new Date().toISOString()},{onConflict:'book_id,user_id'}))},
  draftBooks:()=>scoped(id=>client.from('books').select('id,title,status,stage').eq('owner_id',id).order('sort_order').limit(100)),
+ async uploadMedia(file){
+   const id=uid(),meta=await root.LectoriaStudio.validateMedia(file);if(uid()!==id)throw Error('Аккаунт изменился');
+   const path=id+'/'+crypto.randomUUID()+'.'+meta.ext,bucket=client.storage.from('media');
+   await checked(bucket.upload(path,file,{upsert:false,contentType:meta.type,cacheControl:'3600'}));
+   if(user?.id!==id)throw Error('Аккаунт изменился после загрузки');
+   const url=bucket.getPublicUrl(path).data?.publicUrl;
+   if(typeof url!=='string'||!url.startsWith(PROJECT+'/storage/v1/object/public/media/'+id+'/'))throw Error('Не удалось получить ссылку');
+   return {url,kind:meta.kind};
+ },
+ chapterRead:chapter=>scoped(id=>client.from('chapter_reads').select('chapter_id').eq('user_id',id).eq('chapter_id',uuid(chapter)).maybeSingle()),
+ completeChapter:chapter=>scoped(id=>client.from('chapter_reads').upsert({user_id:id,chapter_id:uuid(chapter)},{onConflict:'user_id,chapter_id',ignoreDuplicates:true})),
+ chapterLike:chapter=>scoped(id=>client.from('chapter_likes').select('chapter_id').eq('user_id',id).eq('chapter_id',uuid(chapter)).maybeSingle()),
+ setChapterLike:(chapter,liked)=>scoped(id=>liked?client.from('chapter_likes').upsert({user_id:id,chapter_id:uuid(chapter)},{onConflict:'user_id,chapter_id',ignoreDuplicates:true}):client.from('chapter_likes').delete().eq('user_id',id).eq('chapter_id',uuid(chapter))),
+ async addComment(chapter,body){const value=String(body).trim();if(!value||value.length>2000)throw Error('Комментарий от 1 до 2000 символов');return scoped(id=>client.from('chapter_comments').insert({user_id:id,chapter_id:uuid(chapter),body:value}))},
+ deleteComment:comment=>scoped(id=>client.from('chapter_comments').delete().eq('id',uuid(comment)).eq('user_id',id)),
  draftChapter:(book,chapter)=>scoped(id=>client.from('chapters').select('id,book_id,num,title,content,books!inner(owner_id,status)').eq('book_id',uuid(book)).eq('id',uuid(chapter)).eq('books.owner_id',id).maybeSingle()),
  async saveDraft(book,chapter,createNew,title,content,baseTitle,baseContent){
    uuid(book);uuid(chapter);const owner=uid();const value=String(title).trim();

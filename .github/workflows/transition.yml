@@ -43,6 +43,6 @@ jobs:
           docker run -d --name draft-test -e POSTGRES_PASSWORD=test-only postgres:16
           trap 'docker rm -f draft-test' EXIT
           for i in {1..30}; do docker exec draft-test pg_isready -U postgres && break; sleep 1; done
-          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql; do
+          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql supabase/tests/chapter_community_fixture.sql supabase/candidates/2026-12-28-chapter-community.sql supabase/tests/chapter_community_assert.sql; do
             docker exec -i draft-test psql -v ON_ERROR_STOP=1 -U postgres < "$file"
           done

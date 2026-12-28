@@ -31,6 +31,8 @@
         return rows.find(c=>c.book_id===bookId&&c.id===chapterId)||null
       },
       async media(chapterId,signal){return read('media',{select:'id,kind,url,title,caption,pos,dur',chapter_id:'eq.'+id(chapterId),order:'pos.asc,id.asc',limit:1000},signal)},
+      async comments(chapterId,signal){return read('chapter_comments',{select:'id,user_id,body,created_at',chapter_id:'eq.'+id(chapterId),order:'created_at.desc,id.desc',limit:50},signal)},
+      async names(ids,signal){if(!Array.isArray(ids)||ids.length===0)return [];return read('profiles',{select:'id,display_name',id:'in.('+ids.slice(0,50).map(id).join(',')+')',limit:50},signal)},
       async reviews(bookId,signal){return read('reviews',{select:'rating,text,created_at',book_id:'eq.'+id(bookId),order:'created_at.desc',limit:50},signal)}
     });
   }
