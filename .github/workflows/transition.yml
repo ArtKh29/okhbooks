@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-transition.cjs
-      - run: node --test tests/live-data.test.cjs tests/live-account.test.cjs
+      - run: node --test tests/live-data.test.cjs tests/live-account.test.cjs tests/live-studio.test.cjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -33,3 +33,16 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/library.html >/dev/null && break; sleep 1; done
           node tests/browser-smoke.cjs
           node tests/account-browser.cjs
+
+  draft-sql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run -d --name draft-test -e POSTGRES_PASSWORD=test-only postgres:16
+          trap 'docker rm -f draft-test' EXIT
+          for i in {1..30}; do docker exec draft-test pg_isready -U postgres && break; sleep 1; done
+          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql; do
+            docker exec -i draft-test psql -v ON_ERROR_STOP=1 -U postgres < "$file"
+          done

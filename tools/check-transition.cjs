@@ -35,3 +35,6 @@ console.log('PASS: extracted asset checks, guest catalogue scripts');
 new vm.Script(fs.readFileSync('assets/live-account.js','utf8'));
 assert.ok(fs.readFileSync('library.html','utf8').includes('assets/vendor/supabase.js'));
 console.log('PASS: account script and local SDK reference');
+new vm.Script(fs.readFileSync('assets/live-studio.js','utf8'));
+assert.ok(fs.readFileSync('library.html','utf8').includes('assets/live-studio.js'));
+console.log('PASS: studio helpers and editor reference');

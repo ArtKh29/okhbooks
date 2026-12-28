@@ -28,6 +28,15 @@ return {
  review:book=>scoped(id=>client.from('reviews').select('rating,text').eq('user_id',id).eq('book_id',uuid(book)).maybeSingle()),
  async saveReview(book,rating,body){if(rating!==null&&(!Number.isInteger(rating)||rating<1||rating>5))throw Error('Оценка от 1 до 5');const text=String(body).trim();if(text.length>4000||(!rating&&!text))throw Error('Добавьте оценку или отзыв до 4000 символов');return scoped(id=>client.from('reviews').upsert({user_id:id,book_id:uuid(book),rating,text:text||null,updated_at:new Date().toISOString()},{onConflict:'book_id,user_id'}))},
  draftBooks:()=>scoped(id=>client.from('books').select('id,title,status,stage').eq('owner_id',id).order('sort_order').limit(100)),
+ draftChapter:(book,chapter)=>scoped(id=>client.from('chapters').select('id,book_id,num,title,content,books!inner(owner_id,status)').eq('book_id',uuid(book)).eq('id',uuid(chapter)).eq('books.owner_id',id).maybeSingle()),
+ async saveDraft(book,chapter,createNew,title,content,baseTitle,baseContent){
+   uuid(book);uuid(chapter);const owner=uid();const value=String(title).trim();
+   if(!value||value.length>200||typeof content!=='string'||content.length>1000000)throw Error('Название до 200 символов, текст до 1 000 000 символов');
+   const r=await client.rpc('save_author_draft_v1',{p_book:book,p_chapter:chapter,p_create:!!createNew,p_title:value,p_content:content,p_base_title:baseTitle,p_base_content:baseContent});
+   if(user?.id!==owner)throw Error('Аккаунт изменился');
+   if(r.error){if(r.error.code==='40001')throw Error('Конфликт версий: глава изменилась на сервере. Локальный текст сохранён; сравните версии.');if(r.error.code==='PGRST202'||r.error.code==='42883')throw Error('Серверное сохранение пока не подключено. Локальная копия сохранена.');throw Error('Сохранение отклонено: проверьте доступ и статус книги.')}
+   if(r.data!==chapter)throw Error('Сервер не подтвердил сохранение');return r.data;
+ },
  draftChapters:book=>scoped(id=>client.from('chapters').select('id,book_id,num,title,books!inner(owner_id)').eq('book_id',uuid(book)).eq('books.owner_id',id).order('sort_order').order('num').limit(1000))
 }}
 const exported={create,statuses};
