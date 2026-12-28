@@ -14,3 +14,15 @@ html[data-live-theme=light]{color-scheme:light;--bg:#f4efe8;--pan:#fffaf4;--soft
 .live-reader[data-size=small]{font-size:16px}.live-reader[data-size=large]{font-size:23px}.live-reader[data-font=sans]{font-family:Manrope,Arial,sans-serif}.live-reader[data-width=narrow]{max-width:580px}.live-reader[data-width=wide]{max-width:980px}.live-reader[data-line=relaxed]{line-height:2}.live-read-tools label{display:grid;gap:4px;min-width:120px}.live-community{max-width:760px;margin:24px auto;display:grid;gap:12px}.live-community textarea{width:100%;min-height:100px;resize:vertical}.live-community button{justify-self:start}
 .chapter-read-label{margin-left:auto;color:var(--dim);font-size:12px}
 .continuous-stack{display:grid;gap:32px}.continuous-chapter{min-width:0}.continuous-chapter:not(:last-child){border-bottom:1px solid var(--line);padding-bottom:24px}.continuous-stack .live-reader{margin:0 auto;width:100%}.continuous-stack .live-nav{max-width:980px;margin:18px auto}.continuous-stack .live-read-tools{max-width:980px;margin:8px auto 20px}
+
+/* Release layout: safe gutters and one compact account menu. */
+#live{width:min(1200px,calc(100% - 32px));min-width:0;overflow-wrap:anywhere}
+.live-header{padding-inline:max(16px,calc((100% - 1200px)/2))}
+#account-menu{position:relative}
+#account-trigger{cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.live-account-menu{position:absolute;z-index:20;right:0;top:calc(100% + 6px);width:min(240px,calc(100vw - 32px));display:grid;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--pan);box-shadow:0 12px 30px #0005}
+.live-header .live-account-menu a{justify-content:flex-start;padding:12px;border-radius:6px}
+#account-trigger:focus-visible,.live-header a:focus-visible,.live-header button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.live-reader,.live-form,.live-account,.live-list,.studio-panel{min-width:0}
+.live-form input,.studio-panel input,.live-account input{max-width:100%;box-sizing:border-box}
+@media(max-width:600px){#live{width:calc(100% - 24px);margin-top:20px}.live-header{padding-inline:12px;gap:8px}.live-header nav{margin-left:auto}.live-header nav a{padding:7px}.live-header .brand{font-size:23px}#account-trigger{padding:7px 8px}}

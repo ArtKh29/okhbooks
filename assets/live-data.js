@@ -19,9 +19,14 @@
     const fields='id,title,author,genre,description,cover_url,status,stage,created_at';
     const bookFilter={select:fields,status:'eq.published'};
     return Object.freeze({
-      async catalog({offset=0,limit=24,signal}={}){
+      async catalog({offset=0,limit=24,query='',genre='',stage='',signal}={}){
         if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1||limit>100)throw new Error('Некорректная страница');
-        const rows=await read('books',{...bookFilter,order:'created_at.desc,id.asc',offset,limit},signal);
+        const params={...bookFilter,order:'created_at.desc,id.asc',offset,limit};
+        const q=String(query).trim().slice(0,100);
+        if(q){const quoted='"*'+q.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'*"';params.or='(title.ilike.'+quoted+',author.ilike.'+quoted+')'}
+        if(genre)params.genre='eq.'+String(genre).slice(0,200);
+        if(['writing','finished'].includes(stage))params.stage='eq.'+stage;
+        const rows=await read('books',params,signal);
         return rows.filter(b=>b.status==='published');
       },
       async book(bookId,signal){const rows=await read('books',{...bookFilter,id:'eq.'+id(bookId),limit:1},signal);return rows.find(b=>b.status==='published'&&b.id===bookId)||null},

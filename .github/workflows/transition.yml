@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-transition.cjs
-      - run: node --test tests/live-data.test.cjs tests/live-account.test.cjs tests/live-studio.test.cjs
+      - run: node --test tests/live-data.test.cjs tests/live-account.test.cjs tests/live-studio.test.cjs tests/live-entry.test.cjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -46,6 +46,6 @@ jobs:
           docker run -d --name draft-test -e POSTGRES_PASSWORD=test-only postgres:16
           trap 'docker rm -f draft-test' EXIT
           for i in {1..30}; do docker exec draft-test pg_isready -U postgres && break; sleep 1; done
-          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql supabase/tests/chapter_community_fixture.sql supabase/candidates/2026-12-28-chapter-community.sql supabase/tests/chapter_community_assert.sql supabase/tests/comment_moderation_fixture.sql supabase/candidates/2026-12-28-comment-moderation.sql supabase/tests/comment_moderation_assert.sql; do
+          for file in supabase/tests/author_draft_fixture.sql supabase/candidates/2026-12-28-author-draft-save.sql supabase/tests/author_draft_assert.sql supabase/tests/chapter_community_fixture.sql supabase/candidates/2026-12-28-chapter-community.sql supabase/tests/chapter_community_assert.sql supabase/tests/comment_moderation_fixture.sql supabase/candidates/2026-12-28-comment-moderation.sql supabase/tests/comment_moderation_assert.sql supabase/release/4.38-postflight.sql supabase/release/4.38-disable-new-writes.sql supabase/tests/release_freeze_assert.sql; do
             docker exec -i draft-test psql -v ON_ERROR_STOP=1 -U postgres < "$file"
           done
