@@ -1,0 +1,17 @@
+name: Lectoria transition checks
+on:
+  push:
+    branches: [lectoria-4.26-integration]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check-transition.cjs
