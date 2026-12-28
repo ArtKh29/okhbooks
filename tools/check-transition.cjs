@@ -31,3 +31,7 @@ new vm.Script(fs.readFileSync('assets/live-data.js','utf8'));
 new vm.Script(fs.readFileSync('assets/live.js','utf8'));
 assert.ok(fs.existsSync('library.html'));
 console.log('PASS: extracted asset checks, guest catalogue scripts');
+
+new vm.Script(fs.readFileSync('assets/live-account.js','utf8'));
+assert.ok(fs.readFileSync('library.html','utf8').includes('assets/vendor/supabase.js'));
+console.log('PASS: account script and local SDK reference');

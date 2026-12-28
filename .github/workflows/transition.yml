@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-transition.cjs
-      - run: node --test tests/live-data.test.cjs
+      - run: node --test tests/live-data.test.cjs tests/live-account.test.cjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -24,10 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --ignore-scripts playwright@1.58.2
+      - run: npm ci --ignore-scripts
+      - run: cmp assets/vendor/supabase.js node_modules/@supabase/supabase-js/dist/umd/supabase.js
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/library.html >/dev/null && break; sleep 1; done
           node tests/browser-smoke.cjs
+          node tests/account-browser.cjs

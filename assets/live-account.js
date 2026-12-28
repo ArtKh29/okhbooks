@@ -1,0 +1,34 @@
+/* Private data is accessed with the official SDK and server-side RLS. */
+(function(root){
+'use strict';
+const PROJECT='https://qaxtkvqtskxpwmhfodah.supabase.co', KEY='sb_publishable_4Y8C8jX7cjXs7ejlAwNdIQ_s1CWPf-H';
+const statuses=Object.freeze({reading:'Читаю',planned:'В планах',read:'Прочитано',dropped:'Брошено'});
+const uuid=v=>{if(typeof v!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v))throw Error('Некорректная ссылка');return v};
+function create(client){
+let user=null,serial=0;
+const listeners=new Set();
+function set(u){const changed=user?.id!==u?.id;user=u;if(changed){serial++;listeners.forEach(f=>f(user))}}
+async function refresh(){const seq=serial;try{const {data,error}=await client.auth.getUser();if(seq===serial)set(error?null:data?.user||null)}catch{if(seq===serial)set(null)}return user}
+client.auth.onAuthStateChange((event,session)=>{if(!session){serial++;set(null)}else if(event!=='TOKEN_REFRESHED'||user?.id!==session.user?.id){if(user&&user.id!==session.user?.id){serial++;set(null)}setTimeout(()=>refresh(),0)}});
+async function checked(result){const r=await result;if(r.error)throw Error('Операция не выполнена. Проверьте соединение и права доступа.');return r.data}
+function uid(){if(!user)throw Error('Войдите в аккаунт');return uuid(user.id)}
+async function scoped(fn){const id=uid();const result=await checked(fn(id));if(user?.id!==id)throw Error('Аккаунт изменился');return result}
+return {
+ get user(){return user},subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},refresh,
+ async login(email,password){const {error}=await client.auth.signInWithPassword({email,password});if(error)throw Error('Не удалось войти. Проверьте email и пароль.');await refresh();if(!user)throw Error('Не удалось подтвердить сессию')},
+ async logout(){const {error}=await client.auth.signOut({scope:'local'});if(error)throw Error('Не удалось выйти');serial++;set(null)},
+ profile:()=>scoped(id=>client.from('profiles').select('id,display_name,username,bio,avatar_url').eq('id',id).maybeSingle()),
+ shelf:()=>scoped(id=>client.from('book_marks').select('book_id,status,updated_at,books(id,title,author,cover_url,status)').eq('user_id',id).order('updated_at',{ascending:false}).limit(100)),
+ progressList:()=>scoped(id=>client.from('reading_progress').select('book_id,chapter_id,scroll_percent,updated_at,books(id,title,status)').eq('user_id',id).order('updated_at',{ascending:false}).limit(100)),
+ async mark(book){return scoped(id=>client.from('book_marks').select('status').eq('user_id',id).eq('book_id',uuid(book)).maybeSingle())},
+ async setMark(book,status){uuid(book);if(status==='')return scoped(id=>client.from('book_marks').delete().eq('user_id',id).eq('book_id',book));if(!Object.hasOwn(statuses,status))throw Error('Неизвестный статус');return scoped(id=>client.from('book_marks').upsert({user_id:id,book_id:book,status,updated_at:new Date().toISOString()},{onConflict:'user_id,book_id'}))},
+ progress:book=>scoped(id=>client.from('reading_progress').select('chapter_id,scroll_percent').eq('user_id',id).eq('book_id',uuid(book)).maybeSingle()),
+ async saveProgress(book,chapter,pct,expected){if(uid()!==expected||typeof pct!=='number'||!Number.isFinite(pct))throw Error('Сессия или позиция изменились');return scoped(id=>client.from('reading_progress').upsert({user_id:id,book_id:uuid(book),chapter_id:uuid(chapter),scroll_percent:Math.round(Math.max(0,Math.min(100,pct))*100)/100,updated_at:new Date().toISOString()},{onConflict:'user_id,book_id'}))},
+ review:book=>scoped(id=>client.from('reviews').select('rating,text').eq('user_id',id).eq('book_id',uuid(book)).maybeSingle()),
+ async saveReview(book,rating,body){if(rating!==null&&(!Number.isInteger(rating)||rating<1||rating>5))throw Error('Оценка от 1 до 5');const text=String(body).trim();if(text.length>4000||(!rating&&!text))throw Error('Добавьте оценку или отзыв до 4000 символов');return scoped(id=>client.from('reviews').upsert({user_id:id,book_id:uuid(book),rating,text:text||null,updated_at:new Date().toISOString()},{onConflict:'book_id,user_id'}))},
+ draftBooks:()=>scoped(id=>client.from('books').select('id,title,status,stage').eq('owner_id',id).order('sort_order').limit(100)),
+ draftChapters:book=>scoped(id=>client.from('chapters').select('id,book_id,num,title,books!inner(owner_id)').eq('book_id',uuid(book)).eq('books.owner_id',id).order('sort_order').order('num').limit(1000))
+}}
+const exported={create,statuses};
+if(typeof module!=='undefined'&&module.exports)module.exports=exported;else {root.LectoriaAccount=exported; if(root.supabase)root.lectoriaAccount=create(root.supabase.createClient(PROJECT,KEY,{auth:{detectSessionInUrl:false}}))}
+})(globalThis);

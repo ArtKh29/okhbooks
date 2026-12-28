@@ -1,0 +1,1 @@
+{"name":"lectoria-integration","private":true,"version":"4.34.0","dependencies":{"@supabase/supabase-js":"2.121.0"},"devDependencies":{"playwright":"1.58.2"}}
